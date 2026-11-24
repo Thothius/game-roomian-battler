@@ -3,7 +3,12 @@
 > Task: NEXT_ROUND_MASTERPLAN #31 / C1–C3. User directive: "more colorpicker
 > palette variety from darks to lights… specials group of 64 amazing special
 > colors that glow/pulse."
-> Status: C1 research complete — awaiting GO for C2 implementation.
+> Status: **SHIPPED 2026-11-25** — C1 doc + C2 implementation + C3 tests all
+> landed in app `8db211e` (analyze 0, suite 1030 green). Deviations from this
+> plan: sheet grew to 540px (not tab-strip replacement — group strip added
+> above the existing curated tabs); HSV dialog left unwired (still dead —
+> logged as follow-up); `glowColors` dedupe deferred; special effects render
+> on the ambient glow layer only (phase-1 scope, per §3 recommendation).
 
 ## 1. Current-state audit — where colors live today
 
