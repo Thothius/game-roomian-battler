@@ -8,6 +8,21 @@
 
 ## Task Queue
 
+> **NEXT SESSION START HERE (2026-12-23 closeout):** all round-2 work
+> shipped, gate green (analyze 0, 1066+12). Priority order for what
+> remains — full detail in `docs/MASTERPLAN_UX_OVERHAUL.md` and
+> `docs/THEME_CREATOR_DESIGN.md`:
+> 1. **TC2 live-mock widget** (row 37) — critical path, spec in design doc §2.2/§7
+> 2. **TC4 direct-edit engine** (row 39) — parallel-safe with TC2
+> 3. **TC3 tab panels** (row 38) — needs TC2 + WS5
+> 4. **TC5 entries + studio retirement** (row 40) — needs TC3+TC4
+> 5. Parallel-safe any time: WS5 terminology (43), WS3 fixed layouts (41),
+>    WS4 perf harness (42), WS6 DPS verification (44), WS11 a11y (49),
+>    WS9 remainder caching+longpress (47), WS7 polish fillers (45)
+> 6. Housekeeping: both repos unpushed (~15 commits ahead), Kotlin
+>    2.3.20 bump due before Flutter forces it
+
+
 Numbered tasks waiting to be done. Agents claim a task by adding their name to "Claimed by".
 When done, mark status as `DONE` and move to Session Log.
 
