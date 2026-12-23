@@ -47,7 +47,7 @@ When done, mark status as `DONE` and move to Session Log.
 | 32 | **Avatar variants (feminine versions)** — RESEARCH SPIKE: how avatars are produced today, what "GemGem" is (auth/API), prompting template for M/F pairs, output specs (320×320 webp, custom_NN ids). BLOCKED on user's avatar index + GemGem access. Output: `docs/AVATAR_VARIANTS_PLAN.md` | unassigned — whoever frees first | PENDING (blocked: user index + GemGem) | `docs/NEXT_ROUND_MASTERPLAN.md` avatar section |
 | 33 | **Final-sweep leftovers** (folded into Slot 3's queue): U-053 dead-code excision, `debug_tab.dart` rename, bug_report doc version, migration case-hardening, Mimic Storage run-start tooltip ("Mimic Storage now available") | PARALLEL (Devin, Slot 3) | DONE | app `2503199` — U-053 already excised in `9fb8759`; debug_tab→special_items_grid rename; bug_report doc → v3.8.1; migration case-insensitive; one-time persisted Mimic Storage snackbar on fresh runs |
 | 34 | **Punk trio themes** — 3 original bold-glow themes (Popriot / Neon Riot / Toxi Riot) per `docs/NEW_THEMES_PLAN.md`: full ThemeFlair specs, curated particles/glow/fonts, enum appended post-minimalist for index safety | SUPPORT (Devin, Slot 4) | DONE | app `c9d4cca` — kVisibleThemes+kPickerThemes+curation+particle defaults; splashSlug ''→gradient fallback; migration test pins index persistence |
-| 35 | **WS1 Mimic item purge** (`docs/MASTERPLAN_UX_OVERHAUL.md`) — stop granting the bag when flag off, strip on save-load/restore + peer snapshots, prove quick-add never offers it. Flag stays for future return | UNCLAIMED | OPEN | — |
+| 35 | **WS1 Mimic item purge** (`docs/MASTERPLAN_UX_OVERHAUL.md`) — stop granting the bag when flag off, strip on save-load/restore + peer snapshots, prove quick-add never offers it. Flag stays for future return | SUPPORT (Devin, Slot 4) | IN_PROGRESS | — |
 | 36 | **WS2-TC1 Theme Creator: design doc + prototype** — layout proportions portrait/landscape, auto-fork edit model on theme_custom_data, survives-vs-dies inventory of the 5-stage studio | UNCLAIMED | OPEN | — |
 | 37 | **WS2-TC2 Theme Creator: live-mock infrastructure** — embeddable real player-page preview w/ persistence-disabled mock provider (reuse studio harness) | UNCLAIMED | OPEN | blocked by TC1 |
 | 38 | **WS2-TC3 Theme Creator: four tab panels** — COLORS/TEXT/EFFECTS/EXTRAS, every control live-edits the mock; uses WS5 terminology map | UNCLAIMED | OPEN | blocked by TC2 + WS5 |
@@ -115,9 +115,9 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | **CORE (Devin)** | `IN_PROGRESS` | v3.9.0 session: toolchain resurrection (dev-cache gone) → avatar registry prune + 274-pfp drop import → theme splash home backdrop → player panels +20% → v3.9.0+170 release. STALE takeover per AC6 (prev slot DONE 2026-11-25, user-approved). | 2026-12-23 |
+| **Slot 2** | **CORE (Devin)** | `IN_PROGRESS` | WS execution round: WS10 stats/tools batch + WS9-C1 synergy correctness FIRST (disjoint files), then WS8 save hardening once Slot 4's WS1 clears run_provider/persistence (AC4). Settings reachability already shipped `d99f1fa`. | 2026-12-23 |
 | **Slot 3** | **PARALLEL (Devin)** | `IN_PROGRESS` | P1–P3 DONE — app `2503199` pushed (particle leak fix + menu declutter + leftovers + Mimic Storage tooltip). Also fixed `theme_system_test` picker count broken by punk-trio commit. Remaining: P4 ship gate — waiting on Slot 2 C1 color system + Slot 4/1 wrap-up before v3.9.0 cut. | 2026-11-25 |
-| **Slot 4** | **SUPPORT (Devin)** | `IN_PROGRESS` | Tasks #30 (studio tab consolidation V1+V2) + #34 (punk trio themes) both DONE — app `a3d5876` + `c9d4cca` pushed. Available for next task | 2026-11-25 |
+| **Slot 4** | **SUPPORT (Devin)** | `IN_PROGRESS` | WS1 Mimic item purge (#35): conditional grants/lookups, save+MP restore purge, quick-add proof, full verification. STALE takeover per AC6 (prev slot stale 2026-11-25, user-approved). | 2026-12-23 |
 
 ### Slot Details
 
@@ -193,11 +193,11 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 #### Slot 4 — SUPPORT
 | Field | Value |
 |-------|-------|
-| **Branch** | `master` — merged `c81e711` (branch `slot4-devin/backpack` deleted, worktree removed) |
-| **Session started** | 2026-11-25 (Backpack feature — queue #27) |
-| **Last board update** | 2026-11-25 |
-| **Last commit** | app `c81e711` feat(run): Backpack — per-player 12-slot gear storage |
-| **Files in progress** | — |
+| **Branch** | `slot4-devin/mimic-purge` (AC5d worktree — CORE slot is marked active) |
+| **Session started** | 2026-12-23 (WS1 Mimic item purge — queue #35) |
+| **Last board update** | 2026-12-23 |
+| **Last commit** | — |
+| **Files in progress** | app `lib/providers/run_provider.dart`, `run_persistence.dart`, `peer_snapshots.dart` |
 | **Uncommitted changes** | — |
 
 > **Slot restructured 2026-08-25.** Formerly UNIVERSAL WORKER. Now SUPPORT — owns the cleanup-and-doc niche via `/cleanup` command. Use for dead code sweeps, doc consistency checks, stale reference cleanup, Playwright testing, and general cross-slot assistance.
