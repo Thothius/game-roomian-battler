@@ -60,7 +60,7 @@ time; it should read as a drawer, not a peer section.
 
 - Centered hero, generous whitespace, max-width ~900px feel.
 - Real screenshots, not mockups: menu backdrop, Ammonomicon, co-op lobby,
-  studio theme gallery, Neo-Skeuo. Capture from design-lab or a debug APK.
+  studio theme gallery, Neo-Skeuo. Capture from a debug APK (the design-lab mirror was removed 2026-12-23).
 - Badge row: version, platform, license, "offline-first", maybe
   `made for Enter the Gungeon`.
 - Emoji: sparse, only where they aid scanning (per current app tone).

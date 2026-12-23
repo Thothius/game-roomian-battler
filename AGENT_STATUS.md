@@ -47,6 +47,17 @@ When done, mark status as `DONE` and move to Session Log.
 | 32 | **Avatar variants (feminine versions)** — RESEARCH SPIKE: how avatars are produced today, what "GemGem" is (auth/API), prompting template for M/F pairs, output specs (320×320 webp, custom_NN ids). BLOCKED on user's avatar index + GemGem access. Output: `docs/AVATAR_VARIANTS_PLAN.md` | unassigned — whoever frees first | PENDING (blocked: user index + GemGem) | `docs/NEXT_ROUND_MASTERPLAN.md` avatar section |
 | 33 | **Final-sweep leftovers** (folded into Slot 3's queue): U-053 dead-code excision, `debug_tab.dart` rename, bug_report doc version, migration case-hardening, Mimic Storage run-start tooltip ("Mimic Storage now available") | PARALLEL (Devin, Slot 3) | DONE | app `2503199` — U-053 already excised in `9fb8759`; debug_tab→special_items_grid rename; bug_report doc → v3.8.1; migration case-insensitive; one-time persisted Mimic Storage snackbar on fresh runs |
 | 34 | **Punk trio themes** — 3 original bold-glow themes (Popriot / Neon Riot / Toxi Riot) per `docs/NEW_THEMES_PLAN.md`: full ThemeFlair specs, curated particles/glow/fonts, enum appended post-minimalist for index safety | SUPPORT (Devin, Slot 4) | DONE | app `c9d4cca` — kVisibleThemes+kPickerThemes+curation+particle defaults; splashSlug ''→gradient fallback; migration test pins index persistence |
+| 35 | **WS1 Mimic item purge** (`docs/MASTERPLAN_UX_OVERHAUL.md`) — stop granting the bag when flag off, strip on save-load/restore + peer snapshots, prove quick-add never offers it. Flag stays for future return | UNCLAIMED | OPEN | — |
+| 36 | **WS2-TC1 Theme Creator: design doc + prototype** — layout proportions portrait/landscape, auto-fork edit model on theme_custom_data, survives-vs-dies inventory of the 5-stage studio | UNCLAIMED | OPEN | — |
+| 37 | **WS2-TC2 Theme Creator: live-mock infrastructure** — embeddable real player-page preview w/ persistence-disabled mock provider (reuse studio harness) | UNCLAIMED | OPEN | blocked by TC1 |
+| 38 | **WS2-TC3 Theme Creator: four tab panels** — COLORS/TEXT/EFFECTS/EXTRAS, every control live-edits the mock; uses WS5 terminology map | UNCLAIMED | OPEN | blocked by TC2 + WS5 |
+| 39 | **WS2-TC4 Theme Creator: direct-edit engine** — auto-fork built-ins to My Theme, in-place overwrite, autosave, SAVE/LOAD preset sheets | UNCLAIMED | OPEN | blocked by TC2 |
+| 40 | **WS2-TC5 Theme Creator: entries + studio retirement** — menu + active-run header menu entries, remove experience_studio 5-stage machinery, dead-code purge, tests migrated | UNCLAIMED | OPEN | blocked by TC3+TC4 |
+| 41 | **WS3 Fixed-layout home+settings** — TextScaler.noScaling chrome pattern, overflow-test matrix (1.0/1.4/2.0 x 320/390/768px), fix casualties, document chrome-vs-content split in DESIGN.md | UNCLAIMED | OPEN | — |
+| 42 | **WS4 Particle/ambiance optimization** — perf harness (frame-budget benchmarks per preset), ticker audit, fix only what measurements condemn, `docs/PERF_BASELINE.md` | UNCLAIMED | OPEN | — |
+| 43 | **WS5 Plain-language terminology** — `docs/TERMINOLOGY_MAP.md` (jargon to plain + tooltips), implement in surviving surfaces; feeds TC3 | UNCLAIMED | OPEN | — |
+| 44 | **WS6 DPS accuracy verification** — truth reference, 239-gun data audit, computed-vs-wiki harness, curated overrides w/ evidence, pinning regression test. Damage-multiplier regex path in scope | UNCLAIMED | OPEN | — |
+| 45 | **WS7 Polish backlog** (claim individually): P1 reduced-motion sweep of 33 `.animate()` sites; P2 player_page vestigial excision; P3 menu grouping gap; P4 backdrop sprite-bank dedup; P5 synergy-scan recompute perf | UNCLAIMED | OPEN | — |
 
 ### 10-Item Rework (2026-08-25) — see `docs/REWORK_PLAN_10_ITEMS.md` for full details
 
@@ -133,12 +144,12 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 #### Slot 2 — CORE (Devin)
 | Field | Value |
 |-------|-------|
-| **Branch** | — SLOT RELEASED 2026-12-23 (assessments done) |
-| **Session started** | — |
+| **Branch** | `master` |
+| **Session started** | 2026-12-23 (UX overhaul masterplanning; design-lab removed; ready to take WS2 Theme Creator) |
 | **Last board update** | 2026-12-23 |
-| **Last commit** | app `61cae4e` (assessment fixes + docs) |
-| **Files in progress** | — none — |
-| **Uncommitted changes** | — none — working tree clean | |
+| **Last commit** | app `4ee0b73` (design-lab removal) |
+| **Files in progress** | — planning artifacts committed; awaiting dispatch — |
+| **Uncommitted changes** | — none — | |
 
 > **2026-12-23 session notes:** Project actually lives at `X:\Studio\Projects\GungeonMate` (docs still say `X:\GungeonMate` — stale). Entire dev toolchain (`X:\dev-cache`: flutter/android-sdk/pub/gradle) was GONE — reinstalling this session. User confirmed the 87 deleted avatar files are intentional curation — prune registry to match, do NOT restore.
 
@@ -235,13 +246,13 @@ Detailed plans for open items. Claim a slot, pick one, work it.
 - **Fix:** (a) add `- assets/data/chapters.json` + `- assets/data/game_modes.json` to pubspec assets after `floors.json`; (b) wrap `_loadData` in try/catch — per-file fallback or error state so one bad asset degrades to an empty category instead of a dead screen.
 - **Verify:** `flutter build web` → Playwright Ammonomicon tab renders category grid (was skeleton-stuck); `flutter analyze`; codex tests. Full plan: `C:\Users\saare\.devin\plans\plan-f0011ef773ed3b88.md`.
 
-### WQ-2 · Codex reference screenshots (unblocked by WQ-1)
+### WQ-2 · Codex reference screenshots (unblocked by WQ-1) — **OBSOLETE (design-lab removed 2026-12-23)**
 - After WQ-1: rebuild web, Playwright 390×844, capture Ammonomicon grid + category + detail → `gungeon_mate/design-lab/reference/ref-09..11-*.png`, update that folder's README table. Method: enable `flt-semantics-placeholder` via `browser_evaluate` click, then snapshot refs (see prior session for technique).
 
 ### WQ-3 · Character-select visual pass
 - New `_GungeoneerPicker` landed untested visually. Check 320dp/390dp + 1.3× text scale on device or web build: tab strip scroll sync, chip wrapping, PICK label shrink, page scroll on short phones. Update `design-lab/` with a `views/character-select.html` mirror next lab pass.
 
-### WQ-4 · Design-lab 1:1 unification pass
+### WQ-4 · Design-lab 1:1 unification pass — **OBSOLETE (design-lab removed 2026-12-23)**
 - Compare `design-lab/reference/*.png` vs matching lab views; adjust `tokens.css`/`base.css` where the mock diverges from real (logo font, button shapes, page-frame). A separate agent is authoring written design instructions — coordinate so they don't overlap.
 
 ### WQ-5 · Housekeeping (low)
