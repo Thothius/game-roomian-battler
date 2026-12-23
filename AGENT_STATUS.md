@@ -115,7 +115,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | **CORE (Devin)** | `DONE` | WS execution round complete — WS10 batch + WS9-C1 + WS8 S1/S2/S3/S5/S6/S8 shipped (6 app commits `058cccc`…`90af10b`); full gate 1049+12 green. Slot released. | 2026-12-23 |
+| **Slot 2** | **CORE (Devin)** | `IN_PROGRESS` | Round 2: WS9 codex/nav batch + WS10 remainder first, then WS2-TC1 Theme Creator design doc (critical path — unblocks TC2-TC5 swarm). | 2026-12-23 |
 | **Slot 3** | **PARALLEL (Devin)** | `IN_PROGRESS` | P1–P3 DONE — app `2503199` pushed (particle leak fix + menu declutter + leftovers + Mimic Storage tooltip). Also fixed `theme_system_test` picker count broken by punk-trio commit. Remaining: P4 ship gate — waiting on Slot 2 C1 color system + Slot 4/1 wrap-up before v3.9.0 cut. | 2026-11-25 |
 | **Slot 4** | **SUPPORT (Devin)** | `DONE` | WS1 Mimic item purge (#35) SHIPPED — app merge `76725f6`; analyze 0, merged full suite 1044 pass +12 skip-gated; slot released. | 2026-12-23 |
 
