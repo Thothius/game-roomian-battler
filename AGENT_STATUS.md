@@ -59,6 +59,11 @@ When done, mark status as `DONE` and move to Session Log.
 | 44 | **WS6 DPS accuracy verification** — truth reference, 239-gun data audit, computed-vs-wiki harness, curated overrides w/ evidence, pinning regression test. Damage-multiplier regex path in scope | UNCLAIMED | OPEN | — |
 | 45 | **WS7 Polish backlog** (claim individually): P1 reduced-motion sweep of 33 `.animate()` sites; P2 player_page vestigial excision; P3 menu grouping gap; P4 backdrop sprite-bank dedup; P5 synergy-scan recompute perf | UNCLAIMED | OPEN | — |
 
+| 46 | **WS8 Save & data hardening** — 8 findings S1-S8 in masterplan: corrupt-save surfacing (P1), background flush (P1), backup validation, tracker atomicity, save serialization, core-JSON salvage + error copy, schema version, shrine cast | UNCLAIMED | OPEN | — |
+| 47 | **WS9 Codex & navigation repair** — 10 findings C1-C10 in masterplan: cross-player synergy badge (P1), all-synergies tap-through, ammonomicon back-model + caching, FAVS staleness, small polish | UNCLAIMED | OPEN | — |
+| 48 | **WS10 Stats & tools bugfix batch** — 7 fixes T1-T7 in masterplan: resetManualStats scoping (P1), slider clamp + log spam, robot cross-slot, quiz skeleton, shrine overflow, effects dead state. Each with regression test | UNCLAIMED | OPEN | — |
+| 49 | **WS11 Accessibility & feedback consistency** — 6 items A1-A6 in masterplan: ScaleButton semantics (56 uses, zero a11y), haptics audit, bug-report consistency, wakelock scoping, avatar cacheWidth | UNCLAIMED | OPEN | — |
+
 ### 10-Item Rework (2026-08-25) — see `docs/REWORK_PLAN_10_ITEMS.md` for full details
 
 > Split into 4 parallel parts (A/B/C/D). All parts are independent — no file overlap.

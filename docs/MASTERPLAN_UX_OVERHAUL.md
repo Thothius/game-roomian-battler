@@ -37,11 +37,15 @@ User verdicts, verbatim intent:
 |----|-------|------|------------|-----------------|
 | WS1 | Mimic item purge | S | — | any agent |
 | WS2 | THEME CREATOR | XL (phased TC1–TC5) | WS5 feeds TC3 | CORE (Devin) |
-| WS3 | Fixed-layout home + settings | M | — | any agent |
+| WS3 | Home + settings hardening (layout lock + IA) | M | — | any agent |
 | WS4 | Particle/ambiance optimization | M | — | any agent |
 | WS5 | Plain-language terminology | M | — (feeds WS2) | any agent |
 | WS6 | DPS accuracy verification | L | — | data-minded agent |
 | WS7 | Polish backlog (carried watch items) | S–M each | — | filler tasks |
+| WS8 | Save & data hardening (audit 2026-12-23) | M | — | any agent |
+| WS9 | Codex & navigation repair (audit) | M | — | any agent |
+| WS10 | Stats & tools bugfix batch (audit) | S–M | — | any agent |
+| WS11 | Accessibility & feedback consistency (audit) | M | — | any agent |
 
 Only real dependency: WS5's terminology map should land before WS2-TC3
 so the new panels are born with final labels. Everything else is
@@ -157,11 +161,15 @@ suite green and analyze zero.
 
 ---
 
-## WS3 — Fixed-layout home + settings (M)
+## WS3 — Home + settings hardening (M)
 
 **Goal:** home screen (menu host) and settings screen render with
 fixed fonts/layout regardless of system text-scale or narrow widths —
-"nothing can break."
+"nothing can break" — AND the settings IA matches reality.
+
+**Already landed (2026-12-23, app `d99f1fa`):** settings reachability
+restored — quiet menu gear + run-tools APP row, regression tests
+pinned. The layout lock must account for the new menu gear.
 
 **Decisions locked:**
 1. Apply the gungeoneer-header pattern: `MediaQuery` override with
@@ -177,8 +185,22 @@ fixed fonts/layout regardless of system text-scale or narrow widths —
 4. Note the philosophical split for the record: chrome = fixed,
    content = scalable. Documented in DESIGN.md.
 
-**Acceptance:** overflow-test matrix green; visual spot-check on one
-device build.
+4. **Settings IA repair** (audit evidence): the class doc promises
+   "multiplayer, account/data, developer" sections that don't exist —
+   either build them or fix the doc; dice roller visibility decision
+   (action currently buried inside the collapsed DICE STYLE prefs
+   panel); summary capitalization consistency ('OFF' vs 'Off' vs
+   label — settings_tab.dart:117,157).
+5. **Asset Viewer decision: wire it.** `asset_viewer_screen.dart` +
+   `asset_votes.dart` are unreachable dead code since the corner-chip
+   hide — but the user actively used the yay/nay curation tool for
+   the v3.9.0 avatar prune. Re-wire under Settings → DEV TOOLS and
+   make DEV TOOLS always visible (not run-only). Alternative if the
+   user objects: delete both files.
+
+**Acceptance:** overflow-test matrix green; settings IA matches its
+doc; asset viewer reachable (or deliberately deleted); visual
+spot-check on one device build.
 
 ---
 
@@ -284,6 +306,78 @@ Independent small tasks, claim individually:
 | P3 | Menu button grouping gap: commit to deliberate grouping (play actions vs tools, real visual separation) or normalize — pick grouping | taste call already locked: grouping |
 | P4 | Home backdrop sprite bank dedup: both drift layers decode all 34 sprites independently — share one bank | small perf/memory hygiene |
 | P5 | Synergy-scan recompute-per-build perf — the last live open-deferred from the old list (OPTIMIZATION_PLAN P1) | browse area |
+
+---
+
+## WS8 — Save & data hardening (M) — system audit 2026-12-23
+
+Every finding verified against file:line by the audit. The save system
+is fundamentally sound (double-buffer + tolerant migrations) — these
+are the holes in the safety net.
+
+| # | Finding (evidence) | Severity | Fix direction |
+|---|--------------------|----------|---------------|
+| S1 | `_saveWasCorrupt` set but NO UI reads it — a user whose run silently died gets zero notice (run_provider.dart:128,185) | P1 | one-shot surfacing on HomeScreen after loadData |
+| S2 | No save flush on backgrounding — 400ms debounce + isolate encode window loses the last second of play if the OS kills the app (run_persistence.dart:37-43,130-147) | P1 | WidgetsBindingObserver: cancel debounce + synchronous flush on paused/inactive |
+| S3 | Backup promotion copies `current_run` without validating it parses — small double-loss window (run_persistence.dart:137-143) | P2 | validate before promotion, or back up last-known-good string |
+| S4 | ~23 sequential prefs writes for special trackers OUTSIDE the atomic run blob — kill mid-sequence desyncs trackers from inventory (special_trackers.dart:724-755) | P2 | serialize specials into RunState.toJson or one JSON map write |
+| S5 | Concurrent `_saveRun` not serialized — out-of-order completion can land an older state last (run_persistence.dart:130-147) | P2 | future-chain or monotonic save counter |
+| S6 | One bad row in guns/items.json bricks the app + error copy says "check your connection" on a fully offline app (run_provider.dart:290-293, home_screen.dart:78-87) | P2 | per-entry salvage into `_assetLoadFailures`; fix copy |
+| S7 | No save schema version — migration relies on field-presence heuristics (run_state.dart:107-114) | P3 | add 'v' key, branch migrations on it |
+| S8 | Shrine parse hard-casts `j['name'] as String` — one malformed entry errors the whole codex (ammonomicon_screen.dart:270) | P3 | `as String? ?? ''`, skip empties |
+
+**Acceptance:** kill-mid-save fault-injection tests for S1/S2/S3;
+corrupt-row fixtures for S6/S8; suite green.
+
+---
+
+## WS9 — Codex & navigation repair (M) — codex audit 2026-12-23
+
+| # | Finding (evidence) | Severity | Fix direction |
+|---|--------------------|----------|---------------|
+| C1 | SynergyDetailScreen marks cross-player synergies "ACTIVE IN LOADOUT" — evaluates combined P1+P2 inventory while every other surface correctly evaluates per-player (synergy_detail_screen.dart:31-37,95) | P1 | per-player completion + optional "SPLIT P1+P2" state |
+| C2 | AllSynergiesScreen cards are dead-ends — no tap-through to detail, effect text hard-truncated at 2 lines (all_synergies_screen.dart:359-431) | P2 | ScaleButton → SynergyDetailScreen |
+| C3 | Ammonomicon system-back pops the whole screen from any depth — in-app back steps up one level, hardware back doesn't (no PopScope; browse_screen.dart:122-128 has the pattern) | P2 | PopScope step-up conversion |
+| C4 | Browse FAVS filter + heart badges go stale after toggling a heart in item detail — build selects only runState, not the favourites revision (browse_screen.dart:119) | P2 | select favourites-revision too |
+| C5 | Ammonomicon re-parses 7 JSONs on every open — no caching (ammonomicon_screen.dart:219-263); EmoteSpriteCatalog re-parses guns/items on the UI thread instead of using provider data (emote_sprite_catalog.dart:59-75) | P2 | static cache after first load; build catalog from RunProvider |
+| C6 | DestroyBanner uses the popped screen's context for the snackbar (item_detail_screen.dart:374-393) | P3 | capture messenger before pop |
+| C7 | Wiki button swallows launch failures silently — gungeoneer detail already has the clipboard-fallback pattern (item_detail_screen.dart:474-484 vs gungeoneer_detail_screen.dart:237-253) | P3 | unify on the fallback pattern |
+| C8 | `_SynergyRow` is StatefulWidget with zero state (entity_synergies_view.dart:249-276) | P3 | convert to Stateless |
+| C9 | Misleading empty-state copy under FAVS/type filters — "The Gungeon keeps its secrets" when the user just has no favourites yet (browse_screen.dart:1230-1241) | P3 | branch message on filter kind |
+| C10 | CoolCurse ± buttons announce wrong semantics — Unicode minus vs ASCII check, `'+.5'` reads as `'+5'` (cool_curse_screen.dart:409-411); solo entry is a hidden long-press | P3 | explicit semantic labels; tap-vs-longpress decision |
+
+**Acceptance:** co-op fixture test for C1; navigation tests for C2/C3;
+rebuild-count test proving C4; suite green.
+
+---
+
+## WS10 — Stats & tools bugfix batch (S–M) — chrome audit 2026-12-23
+
+| # | Finding (evidence) | Severity | Fix direction |
+|---|--------------------|----------|---------------|
+| T1 | `resetManualStats()` zeroes BOTH coolness+curse from a single-stat screen — resetting manual coolness silently wipes manual curse (stats_detail_screen.dart:43-47; scoped resetCoolness/resetCurse exist unused) | P1 | call the scoped reset |
+| T2 | Stats slider snaps values >15 down to 15 on first touch — curse range is ±100 in the provider but the slider maxes at 15 (stats_detail_screen.dart:114-207) | P2 | extend range or out-of-range state |
+| T3 | Slider drag spams the event log — every tick writes a RunLogEntry, a 0→10 drag writes ~20 entries (run_provider.dart:1229-1261) | P2 | commit onChangeEnd or debounce logging |
+| T4 | DamageBreakdownRobot boost applies run-scoped junk trackers to the co-op slot too — P2-as-Robot inflates off P1's junk (damage_breakdown_screen.dart:43-49) | P2 | main-slot-only or per-slot trackers |
+| T5 | Quiz home shows blank body while progress loads — elsewhere the app uses skeletons (quiz_home_screen.dart:136-170) | P3 | loader/skeleton |
+| T6 | Shrine tile grid likely overflows at 320px/1.4× — fixed aspect 0.78 with rigid column content (shrine_picker_screen.dart:124-141) | P3 | verify with overflow test, then fix |
+| T7 | Effects-summary screen unreachable in the empty case — dead-ish state (active_run_helpers.dart:142-157) | P3 | open always or cut the state |
+| T8 | Settings IA/doc mismatches + summary capitalization — folded into WS3 item 4 | — | see WS3 |
+
+Each fix lands with a regression test. Batchable in any order.
+
+---
+
+## WS11 — Accessibility & feedback consistency (M) — cross-cutting audit
+
+| # | Finding (evidence) | Severity | Fix direction |
+|---|--------------------|----------|---------------|
+| A1 | ScaleButton — the app's primary interactive widget (56 usages incl. every menu button) — has zero semantics support: no button role, no labels, no long-press hints for screen readers (scale_button.dart) | P2 | optional semanticLabel/onLongPressHint params + Semantics wrapper; sweep top surfaces |
+| A2 | Haptics coverage inconsistent — several interactive screens never call Haptics (shrine_picker, damage_breakdown, all_synergies); verify per-screen whether interaction widgets compensate | P3 | audit + unify on the smooth-jazz standard |
+| A3 | Bug-report affordance patchy — present on Settings/Quiz/StatsDetail, absent on CharacterSelect/ShrinePicker/DamageBreakdown/EffectsSummary | P3 | shared AppBar action helper or deliberate cut |
+| A4 | Semantics usage thin overall — ~18 Semantics widgets in 201 files; core interactions rely on text content alone | P3 | fold into A1 sweep priorities |
+| A5 | Wakelock held unconditionally app-wide forever (main.dart:27) — comment scopes intent to runs/MP but implementation is global; battery cost on menu/browse | P2 | scope wakelock to active-run/MP surfaces via route observer |
+| A6 | Avatar picker/frame decodes lack cacheWidth — ~320 full-res decodes through imageCache on a fast picker swipe (avatar_picker.dart:415, avatar_frame.dart:91) | P3 | cacheWidth 256 for consistency |
 
 ---
 
