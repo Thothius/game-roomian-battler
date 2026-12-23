@@ -150,7 +150,7 @@ flipped locally (not committed).
 
 | Phase | Scope | Exit |
 |-------|-------|------|
-| TC1 | Design doc + prototype: layout proportions at phone/landscape, edit-application model (auto-fork mechanics on `theme_custom_data`), what survives vs dies inventory | doc + throwaway proto, user nod not needed (autonomy granted) |
+| TC1 ✅ DONE (2026-12-23, CORE) | Design doc + prototype: layout proportions at phone/landscape, edit-application model (auto-fork mechanics on `theme_custom_data`), what survives vs dies inventory | doc + throwaway proto, user nod not needed (autonomy granted) |
 | TC2 | Live-mock infrastructure: embeddable mock player-page widget, scaled/letterboxed, persistence-disabled provider, theme-reactive | renders in isolation test |
 | TC3 | Four tab panels with working controls (uses WS5 terminology) | every control live-edits the mock |
 | TC4 | Direct-edit engine: auto-fork built-ins → My Theme, in-place overwrite, autosave, SAVE/LOAD preset sheets | editing built-in forks; editing custom overwrites; restart persists |
@@ -337,14 +337,14 @@ corrupt-row fixtures for S6/S8; suite green.
 |---|--------------------|----------|---------------|
 | C1 **DONE 2026-12-23** `480f9c3` — per-player + SPLIT state | SynergyDetailScreen marks cross-player synergies "ACTIVE IN LOADOUT" — evaluates combined P1+P2 inventory while every other surface correctly evaluates per-player (synergy_detail_screen.dart:31-37,95) | P1 | per-player completion + optional "SPLIT P1+P2" state |
 | C2 | AllSynergiesScreen cards are dead-ends — no tap-through to detail, effect text hard-truncated at 2 lines (all_synergies_screen.dart:359-431) | P2 | ScaleButton → SynergyDetailScreen |
-| C3 | Ammonomicon system-back pops the whole screen from any depth — in-app back steps up one level, hardware back doesn't (no PopScope; browse_screen.dart:122-128 has the pattern) | P2 | PopScope step-up conversion |
-| C4 | Browse FAVS filter + heart badges go stale after toggling a heart in item detail — build selects only runState, not the favourites revision (browse_screen.dart:119) | P2 | select favourites-revision too |
+| C3 ✅ **DONE 2026-12-23** `ce78929` | Ammonomicon system-back pops the whole screen from any depth — in-app back steps up one level, hardware back doesn't (no PopScope; browse_screen.dart:122-128 has the pattern) | P2 | PopScope step-up conversion |
+| C4 ✅ **DONE 2026-12-23** | Browse FAVS filter + heart badges go stale after toggling a heart in item detail — build selects only runState, not the favourites revision (browse_screen.dart:119) | P2 | select favourites-revision too |
 | C5 | Ammonomicon re-parses 7 JSONs on every open — no caching (ammonomicon_screen.dart:219-263); EmoteSpriteCatalog re-parses guns/items on the UI thread instead of using provider data (emote_sprite_catalog.dart:59-75) | P2 | static cache after first load; build catalog from RunProvider |
 | C6 | DestroyBanner uses the popped screen's context for the snackbar (item_detail_screen.dart:374-393) | P3 | capture messenger before pop |
 | C7 | Wiki button swallows launch failures silently — gungeoneer detail already has the clipboard-fallback pattern (item_detail_screen.dart:474-484 vs gungeoneer_detail_screen.dart:237-253) | P3 | unify on the fallback pattern |
 | C8 | `_SynergyRow` is StatefulWidget with zero state (entity_synergies_view.dart:249-276) | P3 | convert to Stateless |
 | C9 | Misleading empty-state copy under FAVS/type filters — "The Gungeon keeps its secrets" when the user just has no favourites yet (browse_screen.dart:1230-1241) | P3 | branch message on filter kind |
-| C10 | CoolCurse ± buttons announce wrong semantics — Unicode minus vs ASCII check, `'+.5'` reads as `'+5'` (cool_curse_screen.dart:409-411); solo entry is a hidden long-press | P3 | explicit semantic labels; tap-vs-longpress decision |
+| C10 — semantics half **DONE 2026-12-23**; long-press entry OPEN | CoolCurse ± buttons announce wrong semantics — Unicode minus vs ASCII check, `'+.5'` reads as `'+5'` (cool_curse_screen.dart:409-411); solo entry is a hidden long-press | P3 | explicit semantic labels; tap-vs-longpress decision |
 
 **Acceptance:** co-op fixture test for C1; navigation tests for C2/C3;
 rebuild-count test proving C4; suite green.
@@ -360,7 +360,7 @@ rebuild-count test proving C4; suite green.
 | T3 **DONE 2026-12-23** `d48460d` — commit-on-release both controls | Slider drag spams the event log — every tick writes a RunLogEntry, a 0→10 drag writes ~20 entries (run_provider.dart:1229-1261) | P2 | commit onChangeEnd or debounce logging |
 | T4 | ~~Robot cross-slot inflation~~ **VERDICT 2026-12-23: false positive** — `_autoTrackRobotJunk` is gated on the PICKING player's character, so single-robot co-op is correct in both slots (pinned by `robot_junk_tracking_test.dart`). Residual edge: DUAL-robot co-op shares one counter — per-slot trackers would be a data-model refactor; deferred as not worth it | RESOLVED | documented + tests pinned |
 | T5 | Quiz home shows blank body while progress loads — elsewhere the app uses skeletons (quiz_home_screen.dart:136-170) | P3 | loader/skeleton |
-| T6 | Shrine tile grid likely overflows at 320px/1.4× — fixed aspect 0.78 with rigid column content (shrine_picker_screen.dart:124-141) | P3 | verify with overflow test, then fix |
+| T6 ✅ **DONE 2026-12-23** — scale-aware cell height; verdict: fit at 1.4× cap, overflowed at 2.0× | Shrine tile grid likely overflows at 320px/1.4× — fixed aspect 0.78 with rigid column content (shrine_picker_screen.dart:124-141) | P3 | verify with overflow test, then fix |
 | T7 | Effects-summary screen unreachable in the empty case — dead-ish state (active_run_helpers.dart:142-157) | P3 | open always or cut the state |
 | T8 | Settings IA/doc mismatches + summary capitalization — folded into WS3 item 4 | — | see WS3 |
 
