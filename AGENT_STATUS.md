@@ -59,7 +59,7 @@ When done, mark status as `DONE` and move to Session Log.
 | 44 | **WS6 DPS accuracy verification** — truth reference, 239-gun data audit, computed-vs-wiki harness, curated overrides w/ evidence, pinning regression test. Damage-multiplier regex path in scope | UNCLAIMED | OPEN | — |
 | 45 | **WS7 Polish backlog** (claim individually): P1 reduced-motion sweep of 33 `.animate()` sites; P2 player_page vestigial excision; P3 menu grouping gap; P4 backdrop sprite-bank dedup; P5 synergy-scan recompute perf | UNCLAIMED | OPEN | — |
 
-| 46 | **WS8 Save & data hardening** — masterplan S1-S8. **S1/S2/S3/S5/S6/S8 DONE** (app `068f636`/`305514a`/`90af10b` — backup memory, save chain, background flush, corrupt surfacing, row salvage, shrine cast). REMAINING: S4 tracker atomicity (23 writes outside run blob — data-model care needed), S7 schema version | CORE (Devin, Slot 2) | IN_PROGRESS | — |
+| 46 | **WS8 Save & data hardening** — masterplan S1-S8. **S1/S2/S3/S5/S6/S8 DONE** (app `068f636`/`305514a`/`90af10b` — backup memory, save chain, background flush, corrupt surfacing, row salvage, shrine cast). REMAINING: S4 tracker atomicity (23 writes outside run blob — data-model care needed), S7 schema version | SUPPORT (Devin, Slot 4) | IN_PROGRESS | user-directed takeover of orphaned remainder; CORE moved to WS9/WS10 round |
 | 47 | **WS9 Codex & navigation repair** — masterplan C1-C10. **C1 DONE** (app `480f9c3` — per-player badge + SPLIT state). REMAINING: C2-C10 (tap-through, back-model, caching, staleness, polish) | UNCLAIMED | OPEN | — |
 | 48 | **WS10 Stats & tools bugfix batch** — masterplan T1-T7. **T1/T2/T3 DONE** (app `058cccc`/`d48460d`); **T4 false positive** — tests pinned `8165386`. REMAINING: T5 quiz skeleton, T6 shrine overflow, T7 effects dead state | UNCLAIMED | OPEN | — |
 | 49 | **WS11 Accessibility & feedback consistency** — 6 items A1-A6 in masterplan: ScaleButton semantics (56 uses, zero a11y), haptics audit, bug-report consistency, wakelock scoping, avatar cacheWidth | UNCLAIMED | OPEN | — |
@@ -117,7 +117,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
 | **Slot 2** | **CORE (Devin)** | `IN_PROGRESS` | Round 2: WS9 codex/nav batch + WS10 remainder first, then WS2-TC1 Theme Creator design doc (critical path — unblocks TC2-TC5 swarm). | 2026-12-23 |
 | **Slot 3** | **PARALLEL (Devin)** | `IN_PROGRESS` | P1–P3 DONE — app `2503199` pushed (particle leak fix + menu declutter + leftovers + Mimic Storage tooltip). Also fixed `theme_system_test` picker count broken by punk-trio commit. Remaining: P4 ship gate — waiting on Slot 2 C1 color system + Slot 4/1 wrap-up before v3.9.0 cut. | 2026-11-25 |
-| **Slot 4** | **SUPPORT (Devin)** | `DONE` | WS1 Mimic item purge (#35) SHIPPED — app merge `76725f6`; analyze 0, merged full suite 1044 pass +12 skip-gated; slot released. | 2026-12-23 |
+| **Slot 4** | **SUPPORT (Devin)** | `IN_PROGRESS` | WS8 remainder (#46): S4 tracker atomicity + S7 save schema version. User-directed; AC5d worktree because Slot 2 is active. | 2026-12-23 |
 
 ### Slot Details
 
@@ -193,10 +193,10 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 #### Slot 4 — SUPPORT
 | Field | Value |
 |-------|-------|
-| **Branch** | `master` — `slot4-devin/mimic-purge` merged and deleted |
-| **Session started** | 2026-12-23 (WS1 Mimic item purge — queue #35) |
+| **Branch** | `slot4-devin/save-hardening` (AC5d worktree — Slot 2 active) |
+| **Session started** | 2026-12-23 (WS8 save hardening remainder — queue #46) |
 | **Last board update** | 2026-12-23 |
-| **Last commit** | app `76725f6` merge (contains `5e00d30` purge + `46d8407` test-contract fix) |
+| **Last commit** | — |
 | **Files in progress** | — |
 | **Uncommitted changes** | — |
 
