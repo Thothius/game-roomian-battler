@@ -317,14 +317,14 @@ are the holes in the safety net.
 
 | # | Finding (evidence) | Severity | Fix direction |
 |---|--------------------|----------|---------------|
-| S1 | `_saveWasCorrupt` set but NO UI reads it — a user whose run silently died gets zero notice (run_provider.dart:128,185) | P1 | one-shot surfacing on HomeScreen after loadData |
-| S2 | No save flush on backgrounding — 400ms debounce + isolate encode window loses the last second of play if the OS kills the app (run_persistence.dart:37-43,130-147) | P1 | WidgetsBindingObserver: cancel debounce + synchronous flush on paused/inactive |
-| S3 | Backup promotion copies `current_run` without validating it parses — small double-loss window (run_persistence.dart:137-143) | P2 | validate before promotion, or back up last-known-good string |
+| S1 **DONE 2026-12-23** `305514a` — one-shot home dialog + widget tests | `_saveWasCorrupt` set but NO UI reads it — a user whose run silently died gets zero notice (run_provider.dart:128,185) | P1 | one-shot surfacing on HomeScreen after loadData |
+| S2 **DONE 2026-12-23** `068f636` — flushSave on paused/inactive | No save flush on backgrounding — 400ms debounce + isolate encode window loses the last second of play if the OS kills the app (run_persistence.dart:37-43,130-147) | P1 | WidgetsBindingObserver: cancel debounce + synchronous flush on paused/inactive |
+| S3 **DONE 2026-12-23** `068f636` — memory-seeded known-good backup | Backup promotion copies `current_run` without validating it parses — small double-loss window (run_persistence.dart:137-143) | P2 | validate before promotion, or back up last-known-good string |
 | S4 | ~23 sequential prefs writes for special trackers OUTSIDE the atomic run blob — kill mid-sequence desyncs trackers from inventory (special_trackers.dart:724-755) | P2 | serialize specials into RunState.toJson or one JSON map write |
-| S5 | Concurrent `_saveRun` not serialized — out-of-order completion can land an older state last (run_persistence.dart:130-147) | P2 | future-chain or monotonic save counter |
-| S6 | One bad row in guns/items.json bricks the app + error copy says "check your connection" on a fully offline app (run_provider.dart:290-293, home_screen.dart:78-87) | P2 | per-entry salvage into `_assetLoadFailures`; fix copy |
+| S5 **DONE 2026-12-23** `068f636` — future-chain serialization | Concurrent `_saveRun` not serialized — out-of-order completion can land an older state last (run_persistence.dart:130-147) | P2 | future-chain or monotonic save counter |
+| S6 **DONE 2026-12-23** `90af10b` — row salvage + offline copy | One bad row in guns/items.json bricks the app + error copy says "check your connection" on a fully offline app (run_provider.dart:290-293, home_screen.dart:78-87) | P2 | per-entry salvage into `_assetLoadFailures`; fix copy |
 | S7 | No save schema version — migration relies on field-presence heuristics (run_state.dart:107-114) | P3 | add 'v' key, branch migrations on it |
-| S8 | Shrine parse hard-casts `j['name'] as String` — one malformed entry errors the whole codex (ammonomicon_screen.dart:270) | P3 | `as String? ?? ''`, skip empties |
+| S8 **DONE 2026-12-23** `90af10b` — per-row skip | Shrine parse hard-casts `j['name'] as String` — one malformed entry errors the whole codex (ammonomicon_screen.dart:270) | P3 | `as String? ?? ''`, skip empties |
 
 **Acceptance:** kill-mid-save fault-injection tests for S1/S2/S3;
 corrupt-row fixtures for S6/S8; suite green.
@@ -335,7 +335,7 @@ corrupt-row fixtures for S6/S8; suite green.
 
 | # | Finding (evidence) | Severity | Fix direction |
 |---|--------------------|----------|---------------|
-| C1 | SynergyDetailScreen marks cross-player synergies "ACTIVE IN LOADOUT" — evaluates combined P1+P2 inventory while every other surface correctly evaluates per-player (synergy_detail_screen.dart:31-37,95) | P1 | per-player completion + optional "SPLIT P1+P2" state |
+| C1 **DONE 2026-12-23** `480f9c3` — per-player + SPLIT state | SynergyDetailScreen marks cross-player synergies "ACTIVE IN LOADOUT" — evaluates combined P1+P2 inventory while every other surface correctly evaluates per-player (synergy_detail_screen.dart:31-37,95) | P1 | per-player completion + optional "SPLIT P1+P2" state |
 | C2 | AllSynergiesScreen cards are dead-ends — no tap-through to detail, effect text hard-truncated at 2 lines (all_synergies_screen.dart:359-431) | P2 | ScaleButton → SynergyDetailScreen |
 | C3 | Ammonomicon system-back pops the whole screen from any depth — in-app back steps up one level, hardware back doesn't (no PopScope; browse_screen.dart:122-128 has the pattern) | P2 | PopScope step-up conversion |
 | C4 | Browse FAVS filter + heart badges go stale after toggling a heart in item detail — build selects only runState, not the favourites revision (browse_screen.dart:119) | P2 | select favourites-revision too |
@@ -355,10 +355,10 @@ rebuild-count test proving C4; suite green.
 
 | # | Finding (evidence) | Severity | Fix direction |
 |---|--------------------|----------|---------------|
-| T1 | `resetManualStats()` zeroes BOTH coolness+curse from a single-stat screen — resetting manual coolness silently wipes manual curse (stats_detail_screen.dart:43-47; scoped resetCoolness/resetCurse exist unused) | P1 | call the scoped reset |
-| T2 | Stats slider snaps values >15 down to 15 on first touch — curse range is ±100 in the provider but the slider maxes at 15 (stats_detail_screen.dart:114-207) | P2 | extend range or out-of-range state |
-| T3 | Slider drag spams the event log — every tick writes a RunLogEntry, a 0→10 drag writes ~20 entries (run_provider.dart:1229-1261) | P2 | commit onChangeEnd or debounce logging |
-| T4 | DamageBreakdownRobot boost applies run-scoped junk trackers to the co-op slot too — P2-as-Robot inflates off P1's junk (damage_breakdown_screen.dart:43-49) | P2 | main-slot-only or per-slot trackers |
+| T1 **DONE 2026-12-23** `058cccc` — scoped resets, dead combined removed | `resetManualStats()` zeroes BOTH coolness+curse from a single-stat screen — resetting manual coolness silently wipes manual curse (stats_detail_screen.dart:43-47; scoped resetCoolness/resetCurse exist unused) | P1 | call the scoped reset |
+| T2 **DONE 2026-12-23** `d48460d` — dynamic range, no snap | Stats slider snaps values >15 down to 15 on first touch — curse range is ±100 in the provider but the slider maxes at 15 (stats_detail_screen.dart:114-207) | P2 | extend range or out-of-range state |
+| T3 **DONE 2026-12-23** `d48460d` — commit-on-release both controls | Slider drag spams the event log — every tick writes a RunLogEntry, a 0→10 drag writes ~20 entries (run_provider.dart:1229-1261) | P2 | commit onChangeEnd or debounce logging |
+| T4 | ~~Robot cross-slot inflation~~ **VERDICT 2026-12-23: false positive** — `_autoTrackRobotJunk` is gated on the PICKING player's character, so single-robot co-op is correct in both slots (pinned by `robot_junk_tracking_test.dart`). Residual edge: DUAL-robot co-op shares one counter — per-slot trackers would be a data-model refactor; deferred as not worth it | RESOLVED | documented + tests pinned |
 | T5 | Quiz home shows blank body while progress loads — elsewhere the app uses skeletons (quiz_home_screen.dart:136-170) | P3 | loader/skeleton |
 | T6 | Shrine tile grid likely overflows at 320px/1.4× — fixed aspect 0.78 with rigid column content (shrine_picker_screen.dart:124-141) | P3 | verify with overflow test, then fix |
 | T7 | Effects-summary screen unreachable in the empty case — dead-ish state (active_run_helpers.dart:142-157) | P3 | open always or cut the state |
