@@ -1,0 +1,80 @@
+# PERF BASELINE — particles & ambiance (WS4)
+
+Captured 2026-12-25, harness `test/perf/particle_perf_test.dart` (run:
+`flutter test test/perf/`). **Read the methodology section before
+trusting any number in here.**
+
+## What this harness can and cannot measure
+
+Widget tests never touch a GPU rasterizer — `Canvas` ops are recorded,
+not rasterized. The wall-clock cost below is therefore **CPU-side op
+generation + build/layout pipeline work in the debug VM**, not device
+frame time. Consequences:
+
+- Numbers are **comparative within a run, noisy across repeats**:
+  ±20% variance between identical measurements is normal, and the
+  first measurements in a fresh process carry JIT warmup (the harness
+  pre-warms 90 frames, which removes most — not all — of it).
+- **Raster-bound costs are invisible here.** MaskFilter blurs, shader
+  complexity, large soft shadows cost real GPU time on device but
+  nearly nothing in this harness. True raster profiling needs
+  `flutter run --profile` + the performance overlay on a device.
+- What IS absolute and trustworthy in this harness: **ticker counts**
+  (vsync registrations — the historical leak class) and **order-of-
+  magnitude CPU blowups** (the 30 ms ceiling is ~400× the empty-frame
+  floor; only genuine explosions trip it).
+
+## Absolute findings (trustworthy)
+
+| Probe | Result | Verdict |
+|---|---|---|
+| Tickers per mounted ParticleField | exactly 1 | clean |
+| Ticker count with TickerMode disabled (covered route) | 0 | clean — passive cost zero |
+| Ticker count after rebuild storm (2 stacked fields × 5 rebuilds) | 2, stable | no leak |
+| Empty scaffold pump floor | ~75 µs/frame | harness noise floor |
+| Marginal cost per particle (16→64, gungeonDust) | ~4 µs/particle/frame (debug VM) | fixed painter overhead dominates |
+
+## Comparative CPU matrix (indicative, debug VM, count 16)
+
+Cheap class (~350–600 µs/frame): moonlight, auroraVeil, heroicBlades,
+gunpowderSmoke, circuitTraces, catPaws, rainbowConfetti, bulletKin,
+heartContainers, cursedSkulls, jamHexes, paradoxShards, dragunScales,
+unicornSparkles, cosmicDust, brassCasings, goldenSparkle, boneShards.
+
+Hot class (~1100–2000 µs/frame): forgeEmbers, lightningBolts,
+bulletHell, cursedSmoke, shellCasings, gungeonDust, masterRounds,
+frostShards.
+
+**The split does not correlate with any config feature** (shape,
+links, size, glow — checked all). Repeat-measurement variance is the
+same order as the class gap, so the "hot class" is **not condemned** —
+it is noise-suspect. Nobody may be optimized on this evidence.
+AmbientGlow reads ~370–420 µs/frame — same class as cheap presets.
+
+## Waived suspects (with numbers/reasoning)
+
+1. `_ParticlePainter.shouldRepaint => true` — **waived**. The field
+   animates perpetually: every vsync tick moves particles, so every
+   frame genuinely changes. A conditional repaint would never skip.
+2. Preset-switch respawn cost — already guarded by regression tests
+   (`particle_engine_test.dart`: "preset change respawns without
+   exception", "same-content colorsOverride does not respawn") — the
+   identity-compare fix holds; rebuild storms don't multiply tickers
+   (proven above).
+3. Debug-VM paint cost differences between presets — **waived pending
+   device evidence**. If a device profile ever condemns a preset,
+   record raster ms here and only then optimize.
+
+## Regression tripwires (the harness's actual job)
+
+- Any preset × 16 exceeding 30 ms/frame CPU in the harness = explode
+  class bug (op-count explosion) — fail.
+- Ticker counts other than exactly-N-per-visible-field = leak — fail.
+- TickerMode-disabled ticking ≠ 0 = passive-cost regression — fail.
+
+## Recommendations for future perf work
+
+- For real frame cost: `flutter run --profile` on the weakest target
+  device, performance overlay on, active run + full effects.
+- If blur-heavy presets (smoke classes) are ever suspected on device,
+  measure raster thread ms specifically — invisible in this harness.
