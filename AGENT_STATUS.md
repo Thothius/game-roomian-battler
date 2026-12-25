@@ -79,6 +79,9 @@ When done, mark status as `DONE` and move to Session Log.
 | 48 | **WS10 Stats & tools bugfix batch** — masterplan T1-T7 ALL RESOLVED: T1/T2/T3 `058cccc`/`d48460d`; T4 false positive (pinned `8165386`); T5 quiz skeleton + T7 effects dead state `8f73069`; T6 scale-aware shrine cells — verdict: fit at 1.4× cap, overflowed at 2.0×, fixed + parameterized regression test | CORE (Devin, Slot 2) | DONE | — |
 | 49 | **WS11 Accessibility & feedback consistency** — ALL 6 items resolved: A1/A5/A6 `9c2b757`, A2 verified consistent (false positive, documented), A3 four screens wired, A4 folded into A1 | CORE (Devin, Slot 2) | DONE | full evidence in masterplan WS11 table + session log |
 | 50 | **In-app wiki.gg reader** — user request 2026-12-25: testers jump to web wiki for item/gun info; show that page in-app stripped to content (lead/effects/synergies/interactions/notes) via MediaWiki API parse output (zero chrome by construction), themed webview shell, VisualPrefs toggle in settings + detail menu, replaces external-browser wiki buttons for guns+items, long-press external escape hatch | SUPPORT (Devin, Slot 4) | DONE | app merge `65c1f34` (`48a4971`) — analyze 0, full suite 1107+skips green; tricky-name resolution verified live (A.W.P./AK-47/apostrophes all OK); images same-origin in webview (hotlink-protected cross-origin) |
+| 51 | **Theme remix machinery orphaned** (audit 2026-12-25): `kThemeRemixes` + `UnicornPalette` sub-palettes are fully wired (persisted, app-root listeners) but `setRemix`/`setUnicornPalette` have ZERO callers — users cannot reach the feature. Decide: wire UI (creator?) or excise. |
+| 52 | **`kThemePreviewData` dead copy** (audit 2026-12-25): flavor subheadings/stats/bulletNotes per theme — zero consumers since the fullscreen picker was replaced. Wire into strip tooltips or delete. |
+| 53 | **Custom-theme contrast footgun** (audit 2026-12-25): users can pick invisible-ink color combos with zero warning. Curated themes are WCAG-audited; customs get no guardrail. Consider soft warning chip in creator. |
 
 ### 10-Item Rework (2026-08-25) — see `docs/REWORK_PLAN_10_ITEMS.md` for full details
 
@@ -131,7 +134,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | **CORE (Devin)** | `ACTIVE` | Font-size stress tests + theme system edge-case audit | tests, theme logic | no | 2026-12-25 |
+| **Slot 2** | **CORE (Devin)** | `DONE` | Font-stress guards + theme audit SHIPPED — gate 1128 green, findings in backlog 51-53, slot released |
 | **Slot 3** | **PARALLEL (Devin)** | `DONE` | Stale since 2026-11-25 — P1–P3 shipped long ago (app `2503199`); the P4 ship-gate blocker resolved when v3.9.0+170 cut (see Session Log). Released in closeout sweep. | 2026-12-24 |
 | **Slot 4** | **SUPPORT (Devin)** | `DONE` | Wiki reader shipped — app merge `65c1f34`; full suite green | 2026-12-25 |
 
