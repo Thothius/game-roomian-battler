@@ -41,7 +41,7 @@ every label; anything non-obvious carries a tooltip.**
 | WEIGHT BIAS | **Text thickness** | "Thinner or thicker letters everywhere." |
 | LETTER SPACING | **Letter spacing** | — (self-explaining) |
 | BULLETS glyph style | **Bullet symbol** | "The little marker in front of list entries." |
-| avatar AURA | **Avatar glow ring** | "A glowing ring style around player portraits." |
+| avatar AURA | **Avatar frame** | RETIRED 2026-12-25 — auras merged into the unified avatar-frame system: theme auras are now baseline frames. |
 | CURATED | **Built-in themes** | — |
 | CUSTOM LOOK | **My theme** | — |
 

@@ -1,4 +1,9 @@
 # THEME CREATOR — Design Doc (WS2-TC1)
+> **FRAME-MERGE SUPERSESSION (2026-12-25):** the `auraStyle`/
+> avatar-aura system this doc references was merged into the unified
+> avatar-frame catalog — themes now carry a *baseline frame* (string id),
+> the EXTRAS row edits `avatarFrameId`, and `AvatarAura` no longer exists.
+> Read "aura" below as "baseline avatar frame".
 
 > Status: LOCKED 2026-12-23 (CORE/Devin, autonomy granted by user).
 > Implements masterplan WS2. Audience: the agents building TC2–TC5.
