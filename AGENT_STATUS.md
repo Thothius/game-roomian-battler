@@ -131,7 +131,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | **CORE (Devin)** | `ACTIVE` | Mid-run theme switching verification + final polish | theme switching, creator mid-run | no | 2026-12-25 |
+| **Slot 2** | **CORE (Devin)** | `DONE` | Theme arc fully verified + polished — mid-run switching contract-tested, gate 1086 green, slot released |
 | **Slot 3** | **PARALLEL (Devin)** | `DONE` | Stale since 2026-11-25 — P1–P3 shipped long ago (app `2503199`); the P4 ship-gate blocker resolved when v3.9.0+170 cut (see Session Log). Released in closeout sweep. | 2026-12-24 |
 | **Slot 4** | **SUPPORT (Devin)** | `IN_PROGRESS` | Wiki reader: in-app themed webview for wiki.gg gun/item pages (content-only via MediaWiki API, toggleable) | 2026-12-25 |
 
