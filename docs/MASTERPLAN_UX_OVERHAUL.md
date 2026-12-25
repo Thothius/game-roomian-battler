@@ -152,9 +152,9 @@ flipped locally (not committed).
 |-------|-------|------|
 | TC1 ✅ DONE (2026-12-23, CORE) | Design doc + prototype: layout proportions at phone/landscape, edit-application model (auto-fork mechanics on `theme_custom_data`), what survives vs dies inventory | doc + throwaway proto, user nod not needed (autonomy granted) |
 | TC2 — **DONE** (app `bdbca9b`, 2026-12-25) | Live-mock infrastructure: `ThemeMockRun` extracted to `lib/widgets/theme_creator/`, scale-to-fit 400px logical width, persistence-disabled provider, theme-reactive; studio repointed — zero duplication | isolation test green: renders scaled, re-rolls, zero persistence writes |
-| TC3 | Four tab panels with working controls (uses WS5 terminology) | every control live-edits the mock |
-| TC4 | Direct-edit engine: auto-fork built-ins → My Theme, in-place overwrite, autosave, SAVE/LOAD preset sheets | editing built-in forks; editing custom overwrites; restart persists |
-| TC5 | Entries (menu + active-run header menu), studio retirement, dead-code purge, tests migrated | old studio gone, suite green |
+| TC3 — **DONE** (2026-12-25, CORE) | Four tab panels with working controls (uses WS5 terminology) | every control live-edits the mock — proven: fork-on-first-edit + effects-live assertions in `theme_creator_screen_test`; 320x568 + landscape overflow-free |
+| TC4 — **DONE** (app `6a44a66`, 2026-12-25) | Direct-edit engine: auto-fork built-ins → My Theme, in-place overwrite, autosave, SAVE/LOAD preset sheets | 12/12 engine tests: fork fidelity (popriot flavor preserved), overwrite-in-place, debounce coalescing, atmosphere-filtered preset merge |
+| TC5 — **DONE** (2026-12-25, CORE) | Entries (menu + settings + MP pause menu), studio retirement — 8,702 lines deleted | old studio gone, smoke migrated to Creator shell, suite green |
 
 **Tests:** TC2–TC4 each land widget/unit tests; TC5 ends with full
 suite green and analyze zero.
