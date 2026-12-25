@@ -1,6 +1,8 @@
 # MASTERPLAN — UX Overhaul (2026-12-23)
 
-> **Status:** ACTIVE — tasks claimable on `AGENT_STATUS.md`
+> **Status:** ALL WORKSTREAMS CLOSED 2026-12-25 — WS1–WS11 done.
+> Remaining housekeeping: push both repos to origin, Kotlin 2.3.20
+> bump before Flutter forces it.
 > **Owner:** user-directed batch, decisions locked by CORE (Devin) per
 > "make your own decisions on all else"
 > **Drivers:** (1) mimic item purge, (2) THEME CREATOR replacing the
@@ -161,7 +163,7 @@ suite green and analyze zero.
 
 ---
 
-## WS3 — Home + settings hardening (M)
+## WS3 — Home + settings hardening (M) — **DONE 2026-12-25** (app `a00d238`)
 
 **Goal:** home screen (menu host) and settings screen render with
 fixed fonts/layout regardless of system text-scale or narrow widths —
@@ -204,7 +206,7 @@ spot-check on one device build.
 
 ---
 
-## WS4 — Particle/ambiance optimization (M)
+## WS4 — Particle/ambiance optimization (M) — **DONE 2026-12-25** (app `7302597`)
 
 **Goal:** evidence-based performance truth for particles and ambiance.
 "Run optimization tests" = measure first, fix what the numbers condemn.
@@ -261,7 +263,7 @@ surfaces (grep-verified list in the doc).
 
 ---
 
-## WS6 — DPS accuracy verification (L)
+## WS6 — DPS accuracy verification (L) — **DONE 2026-12-25** (app `c8df6e4`)
 
 **Goal:** every one of the 239 guns shows damage numbers a wiki-
 checked player would call correct.
@@ -295,17 +297,17 @@ green.
 
 ---
 
-## WS7 — Polish backlog (carried watch items, filler-sized)
+## WS7 — Polish backlog (carried watch items, filler-sized) — **DONE 2026-12-25** (P1–P5 all closed)
 
 Independent small tasks, claim individually:
 
 | # | Task | Note |
 |---|------|------|
-| P1 | Reduced-motion sweep: flutter_animate has zero disableAnimations support — 33 `.animate()` sites need gating; design the helper then sweep | moderate care: chained-effects API constrains the helper shape |
-| P2 | player_page vestigial excision: dead sort-pref writes, unreachable list-view/Dismissible branch, class-doc lies | internal only, zero user-visible change |
-| P3 | Menu button grouping gap: commit to deliberate grouping (play actions vs tools, real visual separation) or normalize — pick grouping | taste call already locked: grouping |
-| P4 | Home backdrop sprite bank dedup: both drift layers decode all 34 sprites independently — share one bank | small perf/memory hygiene |
-| P5 | Synergy-scan recompute-per-build perf — the last live open-deferred from the old list (OPTIMIZATION_PLAN P1) | browse area |
+| P1 ✅ `7f991bd` | Reduced-motion sweep — MotionAnimateX gate, 29 genuine sites swept, 3 Tween false-positives reverted; pinning test proves both directions | done |
+| P2 ✅ `52877fe` | player_page vestigial excision — done | done |
+| P3 ✅ `7f991bd` | Menu grouping — tight play group, hairline divider, tools group | done |
+| P4 ✅ `52877fe` | sprite bank dedup — shared ref-counted bank | done |
+| P5 ✅ verified already-resolved | synergy scans already memoized (`_completesCache` self-invalidating sig + `_synergyCountCache`) — the OPTIMIZATION_PLAN prescription was implemented and never closed | done |
 
 ---
 
@@ -336,15 +338,15 @@ corrupt-row fixtures for S6/S8; suite green.
 | # | Finding (evidence) | Severity | Fix direction |
 |---|--------------------|----------|---------------|
 | C1 **DONE 2026-12-23** `480f9c3` — per-player + SPLIT state | SynergyDetailScreen marks cross-player synergies "ACTIVE IN LOADOUT" — evaluates combined P1+P2 inventory while every other surface correctly evaluates per-player (synergy_detail_screen.dart:31-37,95) | P1 | per-player completion + optional "SPLIT P1+P2" state |
-| C2 | AllSynergiesScreen cards are dead-ends — no tap-through to detail, effect text hard-truncated at 2 lines (all_synergies_screen.dart:359-431) | P2 | ScaleButton → SynergyDetailScreen |
+| C2 ✅ DONE (2026-12-23) | AllSynergiesScreen cards tap through to SynergyDetailScreen — verified in-tree | P2 | done |
 | C3 ✅ **DONE 2026-12-23** `ce78929` | Ammonomicon system-back pops the whole screen from any depth — in-app back steps up one level, hardware back doesn't (no PopScope; browse_screen.dart:122-128 has the pattern) | P2 | PopScope step-up conversion |
 | C4 ✅ **DONE 2026-12-23** | Browse FAVS filter + heart badges go stale after toggling a heart in item detail — build selects only runState, not the favourites revision (browse_screen.dart:119) | P2 | select favourites-revision too |
-| C5 | Ammonomicon re-parses 7 JSONs on every open — no caching (ammonomicon_screen.dart:219-263); EmoteSpriteCatalog re-parses guns/items on the UI thread instead of using provider data (emote_sprite_catalog.dart:59-75) | P2 | static cache after first load; build catalog from RunProvider |
+| C5 ✅ DONE (2026-12-25, app `e9b78fd`) | static parsed cache — re-opens hydrate synchronously; emote decodes moved off-thread | P2 | done |
 | C6 | DestroyBanner uses the popped screen's context for the snackbar (item_detail_screen.dart:374-393) | P3 | capture messenger before pop |
 | C7 | Wiki button swallows launch failures silently — gungeoneer detail already has the clipboard-fallback pattern (item_detail_screen.dart:474-484 vs gungeoneer_detail_screen.dart:237-253) | P3 | unify on the fallback pattern |
 | C8 | `_SynergyRow` is StatefulWidget with zero state (entity_synergies_view.dart:249-276) | P3 | convert to Stateless |
 | C9 | Misleading empty-state copy under FAVS/type filters — "The Gungeon keeps its secrets" when the user just has no favourites yet (browse_screen.dart:1230-1241) | P3 | branch message on filter kind |
-| C10 — semantics half **DONE 2026-12-23**; long-press entry OPEN | CoolCurse ± buttons announce wrong semantics — Unicode minus vs ASCII check, `'+.5'` reads as `'+5'` (cool_curse_screen.dart:409-411); solo entry is a hidden long-press | P3 | explicit semantic labels; tap-vs-longpress decision |
+| C10 ✅ DONE (2026-12-25, app `e9b78fd`) | semantics fixed earlier; discoverability resolved — visible GUIDE chip in the quick sheet header, long-press stays as shortcut | P3 | done |
 
 **Acceptance:** co-op fixture test for C1; navigation tests for C2/C3;
 rebuild-count test proving C4; suite green.
