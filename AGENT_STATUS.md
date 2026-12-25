@@ -78,6 +78,7 @@ When done, mark status as `DONE` and move to Session Log.
 | 47 | **WS9 Codex & navigation repair** — masterplan C1-C10. DONE: C1 `480f9c3` (per-player badge), C2 `c3140e8` (tap-through), C3 `ce78929` (system-back PopScope + nav regression test), C4 (FAVS revision select, red/green-proven regression test), C6/C7/C8/C9 `f541fce` (messenger capture, wiki fallback, stateless row, filter-aware copy), C10-semantics (explicit labels). REMAINING: C5 caching (ammonomicon re-parse + EmoteSpriteCatalog), C10 long-press entry decision | CORE (Devin, Slot 2) | OPEN — mostly done | — |
 | 48 | **WS10 Stats & tools bugfix batch** — masterplan T1-T7 ALL RESOLVED: T1/T2/T3 `058cccc`/`d48460d`; T4 false positive (pinned `8165386`); T5 quiz skeleton + T7 effects dead state `8f73069`; T6 scale-aware shrine cells — verdict: fit at 1.4× cap, overflowed at 2.0×, fixed + parameterized regression test | CORE (Devin, Slot 2) | DONE | — |
 | 49 | **WS11 Accessibility & feedback consistency** — ALL 6 items resolved: A1/A5/A6 `9c2b757`, A2 verified consistent (false positive, documented), A3 four screens wired, A4 folded into A1 | CORE (Devin, Slot 2) | DONE | full evidence in masterplan WS11 table + session log |
+| 50 | **In-app wiki.gg reader** — user request 2026-12-25: testers jump to web wiki for item/gun info; show that page in-app stripped to content (lead/effects/synergies/interactions/notes) via MediaWiki API parse output (zero chrome by construction), themed webview shell, VisualPrefs toggle in settings + detail menu, replaces external-browser wiki buttons for guns+items, long-press external escape hatch | SUPPORT (Devin, Slot 4) | IN_PROGRESS | — |
 
 ### 10-Item Rework (2026-08-25) — see `docs/REWORK_PLAN_10_ITEMS.md` for full details
 
@@ -130,9 +131,9 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | **CORE (Devin)** | `DONE` | Simplification pass + handcrafted themes/font curation SHIPPED — theme commit + gate 1077 green, slot released |
+| **Slot 2** | **CORE (Devin)** | `ACTIVE` | Mid-run theme switching verification + final polish | theme switching, creator mid-run | no | 2026-12-25 |
 | **Slot 3** | **PARALLEL (Devin)** | `DONE` | Stale since 2026-11-25 — P1–P3 shipped long ago (app `2503199`); the P4 ship-gate blocker resolved when v3.9.0+170 cut (see Session Log). Released in closeout sweep. | 2026-12-24 |
-| **Slot 4** | **SUPPORT (Devin)** | _(none)_ | — | — |
+| **Slot 4** | **SUPPORT (Devin)** | `IN_PROGRESS` | Wiki reader: in-app themed webview for wiki.gg gun/item pages (content-only via MediaWiki API, toggleable) | 2026-12-25 |
 
 ### Slot Details
 
@@ -208,11 +209,11 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 #### Slot 4 — SUPPORT
 | Field | Value |
 |-------|-------|
-| **Branch** | — |
-| **Session started** | — |
-| **Last board update** | 2026-12-23 |
+| **Branch** | `slot4-devin/wiki-reader` (worktree `.worktrees/slot4-wiki`) |
+| **Session started** | 2026-12-25 |
+| **Last board update** | 2026-12-25 |
 | **Last commit** | app merge `ce8de29` (feature `760cbb2`) |
-| **Files in progress** | — |
+| **Files in progress** | wiki_reader_service.dart, wiki_reader_screen.dart, theme_flair_prefs.dart, settings_tab.dart, item_detail/header.dart, item_detail_screen.dart, ammonomicon_detail_screen.dart, pubspec.yaml (webview_flutter) |
 | **Uncommitted changes** | — |
 
 > **Slot restructured 2026-08-25.** Formerly UNIVERSAL WORKER. Now SUPPORT — owns the cleanup-and-doc niche via `/cleanup` command. Use for dead code sweeps, doc consistency checks, stale reference cleanup, Playwright testing, and general cross-slot assistance.
