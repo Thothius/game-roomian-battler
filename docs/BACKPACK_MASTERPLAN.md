@@ -1,3 +1,5 @@
+> **TOMBSTONED 2026-12-25 — feature fully scrapped.** User decision: the bag is gone for good, machinery excised (app commit in gungeon_mate). This document survives as history only; do not revive without an explicit user request.
+
 # Backpack — Masterplan
 
 > Status: **SHIPPED** — app `c81e711` (2026-11-25, Slot 4 / SUPPORT). All 8 locked decisions implemented as specced; deviations: none functional. Post-merge note: `session.logEvent` calls dropped during rebase (MP-3 excised `MpEvent`/`logEvent` upstream).
