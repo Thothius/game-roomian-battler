@@ -7,6 +7,24 @@ the Customization hub.
 
 ---
 
+## 0. Text scale — the chrome/content split (locked WS3, 2026-12-25)
+
+Chrome screens are **fixed-font**: the menu host and settings render at
+`TextScaler.noScaling` regardless of the system text-scale setting —
+they are game chrome, not reading surfaces, and their layouts are
+hand-tuned grids that ballooning text would wreck (measured: the menu
+title nearly doubles in width at 2.0× scale without the lock).
+Long-form reading surfaces (item detail, Ammonomicon entries) keep
+respecting the user's scale preference — legibility matters there.
+
+Rule of thumb: if a screen is navigated by glancing, lock it; if it's
+read like a book, respect scale. The matrix test
+(`test/layout_lock_matrix_test.dart`) pins zero overflow at
+1.0/1.4/2.0 × 320/390/768px plus identical extents across scales.
+
+---
+
+
 ## 1. The laws that matter for GungeonMate
 
 | Law | What it says | Where it applies in the app |
