@@ -151,7 +151,7 @@ flipped locally (not committed).
 | Phase | Scope | Exit |
 |-------|-------|------|
 | TC1 ✅ DONE (2026-12-23, CORE) | Design doc + prototype: layout proportions at phone/landscape, edit-application model (auto-fork mechanics on `theme_custom_data`), what survives vs dies inventory | doc + throwaway proto, user nod not needed (autonomy granted) |
-| TC2 | Live-mock infrastructure: embeddable mock player-page widget, scaled/letterboxed, persistence-disabled provider, theme-reactive | renders in isolation test |
+| TC2 — **DONE** (app `bdbca9b`, 2026-12-25) | Live-mock infrastructure: `ThemeMockRun` extracted to `lib/widgets/theme_creator/`, scale-to-fit 400px logical width, persistence-disabled provider, theme-reactive; studio repointed — zero duplication | isolation test green: renders scaled, re-rolls, zero persistence writes |
 | TC3 | Four tab panels with working controls (uses WS5 terminology) | every control live-edits the mock |
 | TC4 | Direct-edit engine: auto-fork built-ins → My Theme, in-place overwrite, autosave, SAVE/LOAD preset sheets | editing built-in forks; editing custom overwrites; restart persists |
 | TC5 | Entries (menu + active-run header menu), studio retirement, dead-code purge, tests migrated | old studio gone, suite green |
