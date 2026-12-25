@@ -60,4 +60,6 @@ Known limitations (documented, not silent):
   text) so they don't skew the multiplier, but they do appear in the
   contributions list — mild mislabel, cosmetic only.
 - **Eyepatch (+35%), Galactic Medal (+30% vs bosses)** — items.json
-  effect text carries these values; verified plausible vs wiki.
+  effect text carries these values; HARD-verified against the live wiki
+  2026-12-25 (Eyepatch "Increases damage by 35%"; Galactic Medal "Deal
+  30% more damage to Bosses" — both exact).
