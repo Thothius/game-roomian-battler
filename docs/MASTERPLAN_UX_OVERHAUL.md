@@ -372,12 +372,12 @@ Each fix lands with a regression test. Batchable in any order.
 
 | # | Finding (evidence) | Severity | Fix direction |
 |---|--------------------|----------|---------------|
-| A1 | ScaleButton — the app's primary interactive widget (56 usages incl. every menu button) — has zero semantics support: no button role, no labels, no long-press hints for screen readers (scale_button.dart) | P2 | optional semanticLabel/onLongPressHint params + Semantics wrapper; sweep top surfaces |
-| A2 | Haptics coverage inconsistent — several interactive screens never call Haptics (shrine_picker, damage_breakdown, all_synergies); verify per-screen whether interaction widgets compensate | P3 | audit + unify on the smooth-jazz standard |
-| A3 | Bug-report affordance patchy — present on Settings/Quiz/StatsDetail, absent on CharacterSelect/ShrinePicker/DamageBreakdown/EffectsSummary | P3 | shared AppBar action helper or deliberate cut |
-| A4 | Semantics usage thin overall — ~18 Semantics widgets in 201 files; core interactions rely on text content alone | P3 | fold into A1 sweep priorities |
-| A5 | Wakelock held unconditionally app-wide forever (main.dart:27) — comment scopes intent to runs/MP but implementation is global; battery cost on menu/browse | P2 | scope wakelock to active-run/MP surfaces via route observer |
-| A6 | Avatar picker/frame decodes lack cacheWidth — ~320 full-res decodes through imageCache on a fast picker swipe (avatar_picker.dart:415, avatar_frame.dart:91) | P3 | cacheWidth 256 for consistency |
+| A1 ✅ DONE (`9c2b757`) | ScaleButton zero semantics | P2 | semantics-by-default shipped — button role + descendant text surfacing on all usages, optional semanticLabel/longPressHint params; pinning test green |
+| A2 ✅ VERIFIED consistent (2026-12-25) | false positive — ScaleButton carries haptics on shrine_picker; all_synergies already haptic; damage_breakdown display-only. De-facto standard is deliberate: actions haptic, row navigation silent | P3 | no change — documented |
+| A3 ✅ DONE (2026-12-25) | Bug-report affordance patchy | P3 | all four missing screens now carry the established iconButton+context pattern |
+| A4 ✅ FOLDED into A1 | semantics thin overall | P3 | A1's semantics-by-default on the primary widget was the leverage point |
+| A5 ✅ DONE (`9c2b757`) | Wakelock global forever | P2 | ref-counted WakelockGuard — active run + MP connect/lobby hold it, menu/browse free |
+| A6 ✅ DONE (`9c2b757`) | avatar decode flooding | P3 | cacheWidth 256 on both |
 
 ---
 
