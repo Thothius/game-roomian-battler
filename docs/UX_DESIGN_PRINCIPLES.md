@@ -22,6 +22,17 @@ read like a book, respect scale. The matrix test
 (`test/layout_lock_matrix_test.dart`) pins zero overflow at
 1.0/1.4/2.0 × 320/390/768px plus identical extents across scales.
 
+Whose scale? — the composition rule (locked D1, 2026-12-25): the system
+accessibility scale is the baseline and is NEVER discarded; the in-app
+"Text size" slider is a relative adjustment ON TOP of it. They multiply
+(`effectiveTextScale` in `lib/utils/text_scale.dart`), clamped to [0.7, 2.0] — 2.0 is the WCAG resize reference point. Before this lock
+the app replaced the system scale with its own slider, so a
+vision-impaired user at system 2.0× got 1.0× unless they found the
+in-app setting. No migration reset: multiplication is what users mean —
+"system bigger" × "this app bigger still" — and the worst case
+(compensating users who cranked the slider because the system setting
+was ignored) self-corrects with one drag.
+
 ---
 
 
