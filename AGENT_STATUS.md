@@ -139,7 +139,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | `_(none)_` | `DONE` | Row 55+58 closed — Cultist rules + divergence audit shipped; gate 1164/1164 | 2026-12-29 |
+| **Slot 2** | **CORE (Devin)** | `ACTIVE` | Special-panels audit: inventory, review, upgrade all item dashboards | 2026-12-29 |
 | **Slot 3** | **PARALLEL (Devin)** | `DONE` | Stale since 2026-11-25 — P1–P3 shipped long ago (app `2503199`); the P4 ship-gate blocker resolved when v3.9.0+170 cut (see Session Log). Released in closeout sweep. | 2026-12-24 |
 | **Slot 4** | **SUPPORT (Devin)** | `DONE` | Optimization batch SHIPPED — app `58a4558`/`560cd8a`/`ee45146`+`7eebcd9`/`e4bdbcc`: split-per-abi verified (arm64 APK 43.4MB vs 112MB fat), wiki disk cache + real refresh, shareable run summary; slot released | 2026-12-29 |
 
