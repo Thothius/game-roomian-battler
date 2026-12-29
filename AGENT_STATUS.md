@@ -82,6 +82,7 @@ When done, mark status as `DONE` and move to Session Log.
 | 51 | **Theme remix machinery orphaned** (audit 2026-12-25): `kThemeRemixes` + `UnicornPalette` sub-palettes are fully wired (persisted, app-root listeners) but `setRemix`/`setUnicornPalette` have ZERO callers — users cannot reach the feature. Decide: wire UI (creator?) or excise. |
 | 52 | **`kThemePreviewData` dead copy** (audit 2026-12-25): flavor subheadings/stats/bulletNotes per theme — zero consumers since the fullscreen picker was replaced. Wire into strip tooltips or delete. |
 | 53 | **Custom-theme contrast footgun** (audit 2026-12-25): users can pick invisible-ink color combos with zero warning. Curated themes are WCAG-audited; customs get no guardrail. Consider soft warning chip in creator. |
+| 54 | **Optimization batch** — audit 2026-12-29 greenlit A/B/C: (A) split-per-abi release build halves tester APK (112MB fat 3-ABI -> ~56MB arm64), (B) wiki reader disk-persisted cache + refresh button, (C) shareable run summary in end-run dialog via bundled share_plus. | 2026-12-29 | SUPPORT | IN_PROGRESS |
 
 ### 10-Item Rework (2026-08-25) — see `docs/REWORK_PLAN_10_ITEMS.md` for full details
 
@@ -136,7 +137,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
 | **Slot 2** | **CORE (Devin)** | `DONE` | WS4 particle perf baseline SHIPPED — shimmer defect fixed, gate 1131 green, slot released |
 | **Slot 3** | **PARALLEL (Devin)** | `DONE` | Stale since 2026-11-25 — P1–P3 shipped long ago (app `2503199`); the P4 ship-gate blocker resolved when v3.9.0+170 cut (see Session Log). Released in closeout sweep. | 2026-12-24 |
-| **Slot 4** | **SUPPORT (Devin)** | `DONE` | Wiki reader shipped — app merge `65c1f34`; full suite green | 2026-12-25 |
+| **Slot 4** | **SUPPORT (Devin)** | `IN_PROGRESS` | Optimization batch A/B/C — APK split-per-abi, wiki disk cache, shareable run summary | docs, wiki service/screen, end-run dialog | no | 2026-12-29 |
 
 ### Slot Details
 
