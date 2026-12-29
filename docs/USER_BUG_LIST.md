@@ -8,8 +8,11 @@
 
 ## Open
 
+*(empty — full staleness sweep 2026-12-29: all 22 entries here already
+carried Fixed/Closed/Won't-fix statuses; moved to Resolved. Tracker is
+currently clear of open bugs.)*
 
-
+## Resolved
 
 ### U-038 — MP reconnect banner X button silently kills the whole session
 - **Reported:** 2026-11-25 — UI/MP bughunt (Slot 3 PARALLEL)
@@ -146,8 +149,6 @@
 - **Root cause:** The synthetic storage item was named 'Backpack' and resolved ahead of items.json in `itemByName`, so the real Backpack (D-tier Passive, +1 active item slot, id 133) was unreachable anywhere a name lookup ran — quick-add, browse detail, MP wire names. The synthetic also had no icon.
 - **Severity:** Medium (data shadowing; feature worked but real item was invisible)
 - **Status:** Fixed in app `6e156e4` — renamed to **Mimic Storage** (animated `glitched_chest.gif` icon, mimic effect text), real Backpack resolves from items.json again. Save migration: pre-rename saves held the bag as an S-tier 'Backpack' item; `_refreshAgainstData` upgrades those (quality discriminates vs the real D-tier). All stash/storage copy updated. Regression test covers both migration arms. Suite 1017 green.
-
-## Resolved
 
 ### U-035 — Studio pills/tabs: type sizes below readable floor + touch targets under minimum
 - **Reported:** 2026-11-25 — customization pills/tabs assessment (Slot 2 CORE)
