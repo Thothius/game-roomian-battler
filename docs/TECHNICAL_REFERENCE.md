@@ -117,8 +117,9 @@ core.autocrlf=true
 # Get dependencies (after pubspec.yaml changes):
 & 'C:\src\flutter\bin\flutter.bat' pub get
 
-# Build APK (release):
-& 'C:\src\flutter\bin\flutter.bat' build apk --release
+# Build APK (release, split per ABI — distribute ONLY the arm64-v8a APK
+# to testers; the all-ABI fat APK is double the size for zero benefit):
+& 'C:\src\flutter\bin\flutter.bat' build apk --release --split-per-abi
 
 # Build Windows (desktop):
 & 'C:\src\flutter\bin\flutter.bat' build windows

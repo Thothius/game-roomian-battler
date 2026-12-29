@@ -44,7 +44,7 @@ Never leave a stale version string in this file.
 Run non-blocking (release builds take 2-5 min) from
 `x:\GungeonMate\gungeon_mate`:
 ```
-C:\src\flutter\bin\flutter.bat build apk --release
+C:\src\flutter\bin\flutter.bat build apk --release --split-per-abi
 ```
 Poll with `command_status` every 30-60s rather than blocking — blocking
 calls on long builds have previously appeared to hang/cancel.
@@ -56,7 +56,7 @@ taskkill /f /im dart.exe; taskkill /f /im java.exe
 
 ## 7. Copy the APK to the releases folder
 ```
-copy "gungeon_mate\build\app\outputs\flutter-apk\app-release.apk" "app-releases\gungeon-mate-vX.Y.Z.apk"
+copy "gungeon_mate\build\app\outputs\flutter-apk\app-arm64-v8a-release.apk" "app-releases\gungeon-mate-vX.Y.Z.apk"
 ```
 
 ## 8. Commit and push
@@ -70,5 +70,5 @@ Note: PowerShell does not support `&&` as a statement separator — use `;`
 or separate commands.
 
 ## 9. Confirm
-Verify the APK file size looks reasonable (~100-130MB) and that
+Verify the APK file size looks reasonable (~55-65MB for the arm64-only split — a fat all-ABI APK is ~112MB and must NOT be distributed) and that
 `git push` reported the new commit hash landed on `origin/master`.
