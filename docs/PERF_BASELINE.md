@@ -1,94 +1,127 @@
-# PERF_BASELINE — particle/ambiance cost audit (WS4, 2026-12-29)
+# PERF BASELINE — particles & ambiance (WS4)
 
-Measurement methodology + results for the ambient effects stack.
-**Rule honored: fix only what measurements condemn.**
+Captured 2026-12-25, harness `test/perf/particle_perf_test.dart` (run:
+`flutter test test/perf/`). **Read the methodology section before
+trusting any number in here.**
 
-## Methodology
+## What this harness can and cannot measure
+
+Widget tests never touch a GPU rasterizer — `Canvas` ops are recorded,
+not rasterized. The wall-clock cost below is therefore **CPU-side op
+generation + build/layout pipeline work in the debug VM**, not device
+frame time. Consequences:
+
+- Numbers are **comparative within a run, noisy across repeats**:
+  ±20% variance between identical measurements is normal, and the
+  first measurements in a fresh process carry JIT warmup (the harness
+  pre-warms 90 frames, which removes most — not all — of it).
+- **Raster-bound costs are invisible here.** MaskFilter blurs, shader
+  complexity, large soft shadows cost real GPU time on device but
+  nearly nothing in this harness. True raster profiling needs
+  `flutter run --profile` + the performance overlay on a device.
+- What IS absolute and trustworthy in this harness: **ticker counts**
+  (vsync registrations — the historical leak class) and **order-of-
+  magnitude CPU blowups** (the 30 ms ceiling is ~400× the empty-frame
+  floor; only genuine explosions trip it).
+
+## Absolute findings (trustworthy)
+
+| Probe | Result | Verdict |
+|---|---|---|
+| Tickers per mounted ParticleField | exactly 1 | clean |
+| Ticker count with TickerMode disabled (covered route) | 0 | clean — passive cost zero |
+| Ticker count after rebuild storm (2 stacked fields × 5 rebuilds) | 2, stable | no leak |
+| Empty scaffold pump floor | ~75 µs/frame | harness noise floor |
+| Marginal cost per particle (16→64, gungeonDust) | ~4 µs/particle/frame (debug VM) | fixed painter overhead dominates |
+
+## Comparative CPU matrix (indicative, debug VM, count 16)
+
+Cheap class (~350–600 µs/frame): moonlight, auroraVeil, heroicBlades,
+gunpowderSmoke, circuitTraces, catPaws, rainbowConfetti, bulletKin,
+heartContainers, cursedSkulls, jamHexes, paradoxShards, dragunScales,
+unicornSparkles, cosmicDust, brassCasings, goldenSparkle, boneShards.
+
+Hot class (~1100–2000 µs/frame): forgeEmbers, lightningBolts,
+bulletHell, cursedSmoke, shellCasings, gungeonDust, masterRounds,
+frostShards.
+
+**The split does not correlate with any config feature** (shape,
+links, size, glow — checked all). Repeat-measurement variance is the
+same order as the class gap, so the "hot class" is **not condemned** —
+it is noise-suspect. Nobody may be optimized on this evidence.
+AmbientGlow reads ~370–420 µs/frame — same class as cheap presets.
+
+## Waived suspects (with numbers/reasoning)
+
+1. `_ParticlePainter.shouldRepaint => true` — **waived**. The field
+   animates perpetually: every vsync tick moves particles, so every
+   frame genuinely changes. A conditional repaint would never skip.
+2. Preset-switch respawn cost — already guarded by regression tests
+   (`particle_engine_test.dart`: "preset change respawns without
+   exception", "same-content colorsOverride does not respawn") — the
+   identity-compare fix holds; rebuild storms don't multiply tickers
+   (proven above).
+3. Debug-VM paint cost differences between presets — **waived pending
+   device evidence**. If a device profile ever condemns a preset,
+   record raster ms here and only then optimize.
+
+## Regression tripwires (the harness's actual job)
+
+- Any preset × 16 exceeding 30 ms/frame CPU in the harness = explode
+  class bug (op-count explosion) — fail.
+- Ticker counts other than exactly-N-per-visible-field = leak — fail.
+- TickerMode-disabled ticking ≠ 0 = passive-cost regression — fail.
+
+## Second measurement layer — painter-isolated cost probe (2026-12-29)
 
 `debugMeasurePaintCost` (test-visible probe in `particle_engine.dart`)
-runs the real `_ParticlePainter` over a recording canvas for 60 synthetic
-frames with a deterministic representative particle distribution
-(count 28, 400×800 field, opacity 0.8, trails seeded when configured).
+complements the widget-pipeline harness above: it runs `_ParticlePainter`
+in isolation over a recording canvas with a deterministic particle
+distribution (count 28, 400×800, opacity 0.8, trails seeded). Same
+caveat: CPU recording cost only, relative within a run, ±30% machine
+variance observed. **Regression pins live in
+`test/particle_perf_guard_test.dart`.**
 
-**What this measures:** CPU recording cost per frame — op emission,
-per-frame allocations (notably `LinearGradient.createShader` per linked
-pair), HSL conversions, trig. **What it does not:** GPU raster cost —
-blur mask filters dominate there and scale with covered area. Treat
-numbers as *relative comparisons within one run*, not absolute frame
-truth: VM warmup variance across runs was observed at ±30%
-(forgeEmbers measured 472µs and 655µs in separate processes).
+### What the isolation bought that the pipeline harness could not show
 
-Frame budget context: 16.6ms at 60fps. Even the worst preset's CPU
-cost is ~4% of budget — the system is fundamentally healthy at
-curated counts (16–28). The dangers are scaling and stacking, addressed
-by structural guards below.
+- **Single-variable decomposition.** The comparative matrix above
+  honestly could not condemn anything because cross-preset variance
+  drowned the signal. A/B-ing the SAME config with one flag flipped
+  isolates it: **line-links cost +313µs at count 28** (cosmicDust
+  531µs with vs 218µs without) — the O(n²) pair loop with per-pair
+  `LinearGradient.createShader` allocation is the single biggest
+  cost factor in the system. Still small against the 16.6ms budget —
+  documented, not condemned — but this is the number to watch if
+  counts ever grow past 32 (spatial hashing, per the painter comment).
+- **Count scaling curve (forgeEmbers):** 8→214µs, 16→535µs,
+  28→655µs, 48→689µs — sublinear at high counts (alpha-culling skips
+  work); curated counts ≤ 28 confirmed safe.
+- **Glow cost ranking** (preset clustering): multi-circle glows
+  (cursed/ripple/plasma/prism) > smokey's large blur radius >
+  pulse/neon/aurora/ember > none.
 
-## Baseline table (count 28, µs/frame, sorted worst-first)
+### Real defect this layer caught — fixed
 
-| µs | preset | glow | links | trail | notes |
-|---:|---|---|---|---|---|
-| ~470-650 | forgeEmbers | smokey | — | 0.4 | worst in catalog: trail+blur combo |
-| ~365 | frostShards | pulse | — | — | |
-| ~330 | cosmicDust | ripple | yes | — | links dominate — see decomposition |
-| ~300 | cosmicStars / stainedGlass / voidRift | pulse/prism/ripple | yes | — | link-carried |
-| ~220-270 | blankShells / lightningBolts / paradoxShards / jamHexes / solarFlare | mixed | mixed | some | |
-| ~150-200 | cursed family, gungeonDust, toxicBubbles, unicornSparkles, moonlight, dragunScales | mixed | — | — | **the curated-theme band — all healthy** |
-| ~50-110 | brassCasings, rainbowConfetti, heroicBlades, circuitTraces, hegemonyCredits, bulletHell, gunpowderSmoke, auroraVeil, shellCasings, bulletKin, heartContainers, crystalLattice, masterRounds | mostly none/smokey | — | — | no-glow presets are cheapest |
+**Shimmer alpha overflow**: the shimmer peak boosts alpha up to ~1.5×,
+then ember glow multiplies it past 1.0 — `HSLColor.fromAHSL` asserts
+in debug, invalid color in release. All 19 shimmer-enabled presets
+affected. Fixed with a clamp at the source; regression-pinned in the
+guard test ("shimmer+alpha-amplification must not throw").
 
-## Cost decomposition (isolated measurements)
+### Structural guards verified live (do not regress)
 
-- **Line links: +313µs at count 28** (cosmicDust 531 vs 218 without).
-  The single biggest cost factor. O(n²) pair loop = 378 pairs at 28,
-  each allocating a `LinearGradient` shader per frame. Painter comment
-  already flags: above ~64 particles switch to spatial hashing.
-- **Trails: heavy** — forgeEmbers (trail 0.4) is 2-3× its no-trail
-  siblings. Each trail point is an extra blurred circle.
-- **Glow effect cost ranking** (approximate, from preset clustering):
-  cursed/ripple/plasma/prism (multi-circle) > smokey (large blur radius)
-  > pulse/neon/aurora/ember > none.
-- **Count scaling (forgeEmbers):** 8→214µs, 16→535µs, 28→655µs,
-  48→689µs — sublinear at high counts (alpha-culling skips work), but
-  the curve says: keep curated counts ≤ 28, never expose 48+.
+1. Ticker idle-stop — particle field stops at opacity 0; touch
+   sparkles stop when empty and wake on next tap (verified: stop at
+   `_onFrame`, wake at `_spawnTouchSparkles`).
+2. Menu-hidden layers leave the widget tree entirely — controllers
+   dispose with them.
+3. Reduced-motion skips every animated layer.
+4. Mud guard drops the second particle field at ambienceLoad ≥ 4.
+5. Content-compare on colorsOverride prevents respawn churn.
 
-## Real defect found and fixed during the audit
+## Recommendations for future perf work
 
-**Shimmer alpha overflow** — the shimmer peak boosted alpha to ~1.5×,
-then ember glow multiplied it past 1.0: `HSLColor.fromAHSL` asserts in
-debug, invalid color in release. Affects all 19 shimmer-enabled presets.
-Fixed with a clamp at the source (`alpha.clamp(0.0, 1.0)` after the
-shimmer boost) — the visual peak is unchanged since alpha can't exceed
-opaque anyway. Regression-pinned in `particle_perf_guard_test`.
-
-## Structural guards already in place (verified, do not regress)
-
-1. **Ticker idle-stop** — particle field stops at opacity 0; touch
-   sparkles stop when the last sparkle dies and wake on next tap.
-2. **Menu-hidden layers leave the tree entirely** — controllers
-   dispose, zero cost on the home menu.
-3. **Reduced-motion** skips all animated layers (particles, shader,
-   glow, sparkles, wobble, video).
-4. **Mud guard** — with 4+ heavy ambience layers on, the second
-   particle field is dropped as the most disposable layer.
-5. **Content-compare on colorsOverride** — prevents respawn churn
-   on every parent rebuild (identity-compare would clear the field
-   every frame for schema users).
-
-## Regression guard
-
-`test/particle_perf_guard_test.dart` — three pins:
-- no preset exceeds 1000µs/frame at count 28 (generous tripwire —
-  catches catastrophic regressions, tolerant of machine variance)
-- line-links delta stays under 600µs at count 28 (forces the
-  spatial-hashing conversation if it balloons)
-- shimmer+alpha-amplification combinations must not throw
-
-## Guidance for future work
-
-- Curated theme counts ≤ 28 are fine — do not "optimize" what the
-  measurements don't condemn.
-- Adding a preset? Run the guard; if it trips, prefer smaller blur
-  radius or fewer multi-circle glow passes over compromising the look.
-- If particle counts above 32 ever ship: implement spatial hashing for
-  links FIRST (the painter comment marks the spot).
-- GPU raster measurement requires on-device profiling (`flutter run
-  --profile` + performance overlay) — out of CI scope by construction.
+- For real frame cost: `flutter run --profile` on the weakest target
+  device, performance overlay on, active run + full effects.
+- If blur-heavy presets (smoke classes) are ever suspected on device,
+  measure raster thread ms specifically — invisible in this harness.
