@@ -261,10 +261,15 @@ deliberate monochrome outlier for purists.
     traffic widgets for bypassed tokens.
 15. **Meters/bars/charts** — stat bars, DPS readouts, synergy graphs:
     semantic accent tokens, theme-aware.
-16. **◐ PARTIAL — Contrast regression harness** — palette-level pins now
-    exist across THE SIX (`theme_six_contrast_test.dart`) plus the picker
-    audit and schema tests. Remaining: surface/component coverage, chip
-    border visibility, and automated light-surface leakage checks.
+16. ✅ DONE 2026-12-30 — **Contrast regression harness** — component-level
+    pins landed: chip label on alpha-composited chip background, chip
+    border visibility floor, divider quiet-but-present floor, stat-group
+    accents at large-text — all across THE SIX in
+    `theme_six_contrast_test.dart`. Automated light-surface leakage guard
+    `theme_leakage_guard_test.dart` scans chrome for raw-white regressions
+    against an exact defended allowlist; writing it caught seven real
+    sweep survivors (dashboard inactive-state dimming + disabled button
+    fill), all fixed in the same pass.
 
 ### WS-PL · polish & finishing
 17. ✅ DONE 2026-12-30 — **Font pairing finalization** — matrix locked in
