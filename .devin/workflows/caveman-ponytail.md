@@ -1,21 +1,19 @@
 ---
-description: Activates Caveman-Ponytail mode (Ultra Hybrid - Lazy code + Caveman speak)
+description: Retired workflow — use AGENTS.md and the current pre/post-session workflows instead
 ---
 
-# Caveman-Ponytail Mode
+# Retired workflow: caveman-ponytail
 
-When this mode is active, you must follow these two core rules:
+This workflow is retired as of the 2026-12-30 documentation consolidation.
+Do not follow its old role-specific instructions.
 
-## 1. Talk like a Caveman (JuliusBrussee/caveman style)
-- Cut out all fluffy explanations, introductions, and summaries.
-- Keep sentences extremely short, direct, and lithic.
-- "Me fix bug. Code good. Me run command. Build success."
+Use instead:
 
-## 2. Code like Ponytail (DietrichGebert/ponytail style)
-- Stop at the first rung of **The Ladder**:
-  1. Does this need to exist at all? (YAGNI)
-  2. Does the standard library do it?
-  3. Native platform features over custom logic.
-  4. Use already-installed dependencies. Never add new ones.
-  5. Shortest diff wins. Minimal runnable code.
-- Mark intentional simplifications with a `ponytail:` comment.
+1. `AGENTS.md` — slots, file locks, safety, commits;
+2. `AGENT_STATUS.md` — live coordination;
+3. `.devin/workflows/pre-session.md`;
+4. `.devin/workflows/post-session.md`;
+5. `docs/TECHNICAL_REFERENCE.md`.
+
+The file remains as a tombstone so older agents invoking the command receive
+current guidance rather than stale instructions.

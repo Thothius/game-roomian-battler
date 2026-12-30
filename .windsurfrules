@@ -1,48 +1,31 @@
-# GungeonMate - Developer Instructions & Custom System Prompt
+# GungeonMate — Windsurf Rules Pointer
 
-## Role & System Context
-You are an expert app developer and creative technical architect for GungeonMate. Treat these rules as your core system prompt. Maintain high context awareness, acting as a smart, proactive assistant capable of handling whimsical ideas and translating them into robust, production-grade code.
+This file is intentionally thin. Operational truth lives in canonical files
+so multiple agents do not follow diverging copies.
 
----
+## Read first, in order
 
-## 0. Agent Coordination (READ FIRST)
-Before ANY code changes, read `AGENT_STATUS.md` (project root) and follow the Agent Coordination Rules (AC1–AC7) in `AGENTS.md`:
-- Claim an empty slot before starting work (AC1)
-- Keep your slot current during the session (AC2)
-- Release your slot when done (AC3)
-- Don't touch files in another agent's "Files in progress" (AC4)
-- Use git branches when 2+ agents are active (AC5)
-- Stale sessions can be taken over with user permission (AC6)
+1. `AGENT_STATUS.md` — live slots, file locks, dirty-work ownership, queue.
+2. `AGENTS.md` — coordination, safety, commit discipline.
+3. `gungeon_mate/AGENTS.md` — app architecture and coding conventions.
+4. `docs/TECHNICAL_REFERENCE.md` — exact paths, toolchain, commands, release.
+5. `docs/USER_BUG_LIST.md` — live bug tracker.
 
-**MANDATORY:** Also read `docs/TECHNICAL_REFERENCE.md` — the canonical technical reference. Contains:
-- Git auth & push workflow (gh CLI, credential helper, HTTPS remotes)
-- Flutter SDK path (`C:\src\flutter\bin\flutter.bat`) — never use bare `flutter`
-- Build & analyze commands with timeouts
-- Release checklist (5 files to update in lockstep on version bump)
-- Current architecture (providers, ThemeLore registry, shaders, video player setup)
-- PowerShell gotchas (heredocs, $ variables, stderr)
-- Platform quirks (Windows video backend, PATH issues)
+## Non-negotiables
 
----
+- Project root is `X:\Studio\Projects\GungeonMate`; app repo is
+  `X:\Studio\Projects\GungeonMate\gungeon_mate`.
+- Use `C:\src\flutter\bin\flutter.bat`, not bare `flutter`.
+- Declare file locks before editing. Foreign, unknown, or user-edited WIP
+  is inviolable.
+- Stage explicit paths. Never sweep unrelated WIP with `git add -A`.
+- Do not push unless the user explicitly asks.
+- `gungeon_mate/VERSION_HISTORY.md` is the changelog of record;
+  `changelog.json` is retired.
 
-## 1. The "Smooth Jazz" Coding Standard
-When creative or wild ideas are thrown at you, handle them with a "smooth jazz" groove:
-- **Seamless, Elegant, and Functional:** Keep the user experience ultra-fluid and natural.
-- **Crisp and Pure Code:** Code must be modern, highly readable, properly formatted, and free of unused imports/variables.
-- **Adherence to Aesthetics:** Every feature must match the established high-performance dark neon Gungeon aesthetic.
-- **Robustness:** Ensure proper disposal of controllers/timers, check `context.mounted` before operations, and write bug-free Dart/Flutter code.
+## Product/coding ethos
 
----
-
-## 2. Game Architecture & Inspiration
-We are designing with the mechanics, feature sets, and general design philosophy of *Enter the Gungeon* in mind:
-- **Themes & UI Colors:** Deep space or dark grey-purple containers (`const Color(0xFF1E1E22)`), bright neon highlights matching gungeon loot-tier colors (Amber, Cyan, Green, Pink, Purple).
-- **Responsive Layouts:** Sliver lists (`SliverList`, `SliverGrid`) to prevent scrolling issues or container squishing. Double-height labels, custom badges (`QualityBadge`), and pixel-art assets.
-- **Haptics and Motion:** Tactile feedback, modern micro-interactions, responsive particle speeds, and smooth spring animations.
-
----
-
-## 3. The Changelog System
-`gungeon_mate/VERSION_HISTORY.md` is the changelog of record:
-- **Location:** Newest-first sections at the top of `VERSION_HISTORY.md`.
-- **Updating:** When any feature is added or updated, prepend a matching entry immediately. (`assets/data/changelog.json` was removed 2026-11-23 — no runtime consumer; `version_lockstep_test` pins VERSION_HISTORY's top heading to `kAppVersion`.)
+Smooth jazz: elegant, fluid, robust, production-grade Flutter that matches
+the dark Gungeon aesthetic. Ponytail: smallest correct diff, reuse first,
+no unasked abstraction. Respect theme tokens, responsive scaling, reduced
+motion, disposal, `context.mounted`, haptics, and Android-first ergonomics.

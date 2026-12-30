@@ -1,74 +1,91 @@
 ---
-description: Bump version, update changelog/history, build the release APK, and push to GitHub
+description: Bump version, update version history, build the release APK, and optionally copy it for distribution
 ---
 
 # GungeonMate Release Build
 
-Run this whenever a set of fixes/features is ready to ship. All paths are
-relative to `x:\GungeonMate` unless noted.
+Use this when the user asks for a release build. Do not push unless the user
+explicitly asks. Paths are relative to `X:\Studio\Projects\GungeonMate`.
 
-> **Agent coordination:** Update your slot in `AGENT_STATUS.md` with the files
-> you're modifying (AC2). During the long APK build, update **Last board update**
-> so stale detection doesn't fire on you.
+## 1. Pre-checks
 
-## 1. Pick the new version number
-Follow semantic bump: patch for bugfixes, minor for features. Increment the
-build number (`+N`) every time regardless.
+1. Read `AGENT_STATUS.md` and declare file locks for release files.
+2. Confirm the app repo surface is clean except for your release edits.
+3. Run the quality gate:
 
-## 2. Bump version in pubspec.yaml
-Edit `gungeon_mate/pubspec.yaml`:
-```
-version: X.Y.Z+N
+```bash
+cd X:\Studio\Projects\GungeonMate\gungeon_mate
+C:\src\flutter\bin\flutter.bat analyze
+C:\src\flutter\bin\flutter.bat test
 ```
 
-## 3. Add a changelog entry
-Prepend a new entry to the top of `gungeon_mate/VERSION_HISTORY.md`
-(newest first). Use a short title and concise bullet items describing
-root cause + fix for each change — this is the changelog of record
-(`changelog.json` was removed; no in-app changelog UI exists).
+Do not silently release with a failing or unknown gate.
 
-## 4. Sync VERSION_HISTORY.md
-Prepend a matching entry to `gungeon_mate/VERSION_HISTORY.md` with the same
-version, APK filename (`gungeon-mate-vX.Y.Z.apk`), build number, and a
-Root Cause / Fix breakdown for each item — this is the internal-facing
-detailed log.
+## 2. Version lockstep
 
-## 5. Update ALL version strings in main_menu_screen.dart
-In `gungeon_mate/lib/screens/main_menu_screen.dart`, search for every `vX.Y.Z`
-literal and update them ALL to match the new version:
-- The home screen version `Text` widget reads `kAppVersion` dynamically —
-  verify no stale `vX.Y.Z` literals remain.
-Never leave a stale version string in this file.
+Choose semantic version `X.Y.Z+N` and update all of these in the same commit:
 
-## 6. Build the release APK
-Run non-blocking (release builds take 2-5 min) from
-`x:\GungeonMate\gungeon_mate`:
+1. `gungeon_mate/pubspec.yaml` — `version: X.Y.Z+N`
+2. `gungeon_mate/lib/utils/asset_paths.dart` — `kAppVersion = 'X.Y.Z'`
+3. `gungeon_mate/VERSION_HISTORY.md` — prepend newest-first entry
+4. `gungeon_mate/lib/screens/main_menu_screen.dart` — any literal version
+   strings that still exist
+5. any additional file required by `.windsurf/rules/release-checklist.md`
+
+`version_lockstep_test` pins the primary contract. `VERSION_HISTORY.md` is
+the changelog of record; `assets/data/changelog.json` is retired.
+
+## 3. Verify the lockstep
+
+```bash
+cd X:\Studio\Projects\GungeonMate\gungeon_mate
+C:\src\flutter\bin\flutter.bat test test\version_lockstep_test.dart
 ```
+
+Then run as much of the relevant suite as the release risk justifies.
+
+## 4. Build the split APK
+
+```bash
+cd X:\Studio\Projects\GungeonMate\gungeon_mate
 C:\src\flutter\bin\flutter.bat build apk --release --split-per-abi
 ```
-Poll with `command_status` every 30-60s rather than blocking — blocking
-calls on long builds have previously appeared to hang/cancel.
 
-If a previous build is stuck, clear it first:
-```
-taskkill /f /im dart.exe; taskkill /f /im java.exe
-```
+Builds can take several minutes. Poll rather than assuming a hang. Do not
+kill `dart.exe` or `java.exe` unless you have verified the process is truly
+stuck and no other agent is building.
 
-## 7. Copy the APK to the releases folder
-```
+## 5. Copy the tester artifact
+
+Copy only the arm64 split unless the user asks otherwise:
+
+```powershell
 copy "gungeon_mate\build\app\outputs\flutter-apk\app-arm64-v8a-release.apk" "app-releases\gungeon-mate-vX.Y.Z.apk"
 ```
 
-## 8. Commit and push
-From `x:\GungeonMate\gungeon_mate`:
-```
-git add -A
-git commit -m "vX.Y.Z: <short summary>"
-git push origin master
-```
-Note: PowerShell does not support `&&` as a statement separator — use `;`
-or separate commands.
+Expected size is roughly half the fat all-ABI APK. Do not distribute the fat
+APK by accident.
 
-## 9. Confirm
-Verify the APK file size looks reasonable (~55-65MB for the arm64-only split — a fat all-ABI APK is ~112MB and must NOT be distributed) and that
-`git push` reported the new commit hash landed on `origin/master`.
+## 6. Commit explicitly
+
+From `X:\Studio\Projects\GungeonMate\gungeon_mate`:
+
+```bash
+git add pubspec.yaml lib/utils/asset_paths.dart VERSION_HISTORY.md lib/screens/main_menu_screen.dart
+git commit -m "release: vX.Y.Z"
+```
+
+Include any additional intentionally edited release files by explicit path.
+Do not stage foreign WIP.
+
+## 7. Optional push / release publication
+
+Only if the user explicitly asks:
+
+```bash
+git push origin master
+git tag vX.Y.Z
+git push origin vX.Y.Z
+```
+
+Confirm the command output rather than treating red stderr text as failure.
