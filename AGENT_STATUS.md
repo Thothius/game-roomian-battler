@@ -15,7 +15,7 @@ Snapshot refreshed: **2026-12-30 15:36 FLEST** after home menu correction.
 - Root repo: `master` 116 commits ahead of origin after this board update
 - App repo: `master` 118 commits ahead of origin
 - Backup/push risk: **critical and user-owned** — almost the entire v4 line is local-only
-- Full app gate: **passed after fixed-home finalization** — app `bf32e13`, `flutter analyze` zero issues, `flutter test --concurrency=2` 1319/1319 passed
+- Full app gate: **passed after THEME-REBORN closeout + run-UX batch** — app master 2026-12-30 17:20, `flutter analyze` zero issues, `flutter test --concurrency=2` **1350/1350 passed** in 2m53s
 - BG Lab session-only visual prototype landed in app `master` at `197a5fa`; persistence or production polish would need a fresh user-approved pass.
 
 ## Active slots
