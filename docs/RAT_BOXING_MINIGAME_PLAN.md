@@ -334,3 +334,33 @@ Punch-Out manager class will name its timing fields. Extraction order:
 Punch-Out sprite sheets + mech background, (3) optionally audio blips
 if user later wants sound. This turns every *(estimate)* in the timing
 table into a verified number — do it BEFORE final tuning, not after.
+
+### 4.5 Gemini analysis triage (2026-12-30, user-supplied)
+
+User pasted a Gemini design breakdown. Triaged against primary sources:
+
+**Integrated into the engine:**
+- Super damage is percentage-of-bar: 2-star ~1/2 bar, 3-star ~3/5 bar
+  (`superDamageFractions` table, tunable). 1-star = heavy burst (~30%
+  estimate). Taunt/tailwhip skip-supers remain full-bar specials.
+- Post-super counter jab: a survived super forces the Rat's next attack
+  to a punch — the documented parry→super rhythm loop. Implemented.
+- Mobile latency design: parry windows widened ~40-60ms on touch +
+  100-150ms input buffering. Windows live in presets already; buffering
+  is a widget-layer concern — implement when the UI lands.
+- Input mapping direction: portrait tap-zones (tap left/right half =
+  jab, swipe down = duck, hold = block) over clustered mini-buttons.
+  Note: engine defenses are currently tap-window timed; block-as-hold
+  needs `blockDown`/`blockUp` input pairs when the widget layer lands —
+  small additive change, deferred to UI work.
+- Key payout table (cosmetic coach flavor): +1 entering the fight,
+  +1 per round finished with any star punch, +1 winning, +1 all-3-star
+  bonus = 6 max.
+
+**Rejected in favor of wiki.gg/fandom (primary sources win):**
+- "No stamina system" — wiki documents guard-spam exhaustion; they
+  coexist (no meter, but a penalty state). Exhaustion stays.
+- "Cheese parry = same side as his face" — wiki specifies RIGHT punch
+  only, left = retaliation. Right-only stays.
+- Gemini's soft alternating-counter (decrement 1/2) — fandom's exact
+  3/6/10 chain caps are implemented instead.
