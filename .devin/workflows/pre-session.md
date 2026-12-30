@@ -42,7 +42,9 @@ In `AGENT_STATUS.md`:
 1. choose one free slot (VISUAL, CORE, PARALLEL, SUPPORT);
 2. fill agent, start time, heartbeat, and task;
 3. write exact file locks before editing;
-4. re-read the board to confirm your claim survived any race.
+4. re-read the board to confirm your claim survived any race;
+5. patch only your rows/factual corrections — never overwrite the board from
+   an older copy. The race protocol is in `AGENTS.md` §4.
 
 If all slots are full, ask the user. If a slot looks stale (heartbeat older
 than 30 minutes and no activity), ask before taking it over.

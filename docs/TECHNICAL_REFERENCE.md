@@ -129,8 +129,9 @@ Summary, ParadoxBar, old run display modes, and the static `design-lab`.
   Brass Oath, Toxic Vespers, Cold Chamber, Neon Hymn, Void Litany, and
   custom. Field Manual exists in the enum but is hidden until light-surface
   coverage is safe.
-- The 46 legacy enum values still exist for persistence compatibility, but
-  are retired from the picker. `kThemeMigration` maps persisted legacy modes
+- The 53 retired legacy enum values still exist for persistence compatibility,
+  but are retired from the picker. The enum has 60 entries total: 53 retired
+  legacy modes, custom, and THE SIX. `kThemeMigration` maps persisted legacy modes
   to the nearest visible theme at load.
 - Twelve premade custom color schemas exist for the Theme Creator fork.
 - The bundled font roster is deliberately finite. Theme Reborn compositions
@@ -145,16 +146,17 @@ Summary, ParadoxBar, old run display modes, and the static `design-lab`.
 ### Multiplayer
 
 - MP is Android-only because Nearby Connections has no desktop/web backend.
-- Transport/service id: `com.saare.gungeon_mate.mp.v2` in `mp_link.dart`.
+- Transport/service id: `com.saare.gungeon_mate.mp.v2` in
+  `lib/services/mp/mp_link.dart`.
 - Architecture:
-  - `mp_session.dart` — UI-facing facade/lifecycle coordinator
-  - `mp/mp_link.dart` — Nearby transport, advertising/discovery, heartbeat
-  - `mp/mp_sync.dart` — wire routing, hello/snapshots/gifts/shared state
-  - `mp/mp_recovery.dart` — reconnect and app-kill restore
-  - `mp/mp_store.dart` — persisted session/run recovery state
-  - `mp/mp_foreground_service.dart` — keeps the process alive during MP
-  - `session/mp_handlers.dart` — session-facing handler mixin/part
-  - `models/multiplayer_messages.dart` — sealed wire messages
+  - `lib/services/mp_session.dart` — UI-facing facade/lifecycle coordinator
+  - `lib/services/mp/mp_link.dart` — Nearby transport, advertising/discovery, heartbeat
+  - `lib/services/mp/mp_sync.dart` — wire routing, hello/snapshots/gifts/shared state
+  - `lib/services/mp/mp_recovery.dart` — reconnect and app-kill restore
+  - `lib/services/mp/mp_store.dart` — persisted session/run recovery state
+  - `lib/services/mp/mp_foreground_service.dart` — keeps the process alive during MP
+  - `lib/services/session/mp_handlers.dart` — session-facing handler mixin/part
+  - `lib/models/multiplayer_messages.dart` — sealed wire messages
 - Paradox is a character pick with blank-start inventory, not a separate
   protocol/mode.
 - There is no host migration. If the host leaves, the session ends.
@@ -172,9 +174,10 @@ Summary, ParadoxBar, old run display modes, and the static `design-lab`.
 - Rat Gym is a committed beta/prototype feature. Its main-menu entry is
   currently debug-gated until the on-device demo validates feel.
 - Core files: `lib/screens/rat_boxing_screen.dart`,
-  `lib/widgets/ratbox/{arena,controls,hud}.dart`,
-  `lib/services/ratbox/rat_ai.dart`, `rat_timing.dart`, and
-  `rat_sprite_library.dart`.
+  `lib/widgets/ratbox/arena.dart`, `lib/widgets/ratbox/controls.dart`,
+  `lib/widgets/ratbox/hud.dart`, `lib/services/ratbox/rat_ai.dart`,
+  `lib/services/ratbox/rat_timing.dart`, and
+  `lib/services/ratbox/rat_sprite_library.dart`.
 - Mechanics truth comes from `docs/RAT_BOXING_EXTRACTED_RULES.md`, not wiki
   estimates. The committed engine includes exact defense timings, hitstun,
   punch cadence/input buffering, chain sustain, block/counter tension,
@@ -191,8 +194,9 @@ Summary, ParadoxBar, old run display modes, and the static `design-lab`.
 
 ### Wiki reader
 
-- `wiki_reader_screen.dart` plus `wiki_reader_service.dart` provide an
-  in-app themed wiki.gg reading surface.
+- `lib/screens/wiki_reader_screen.dart` plus
+  `lib/services/wiki_reader_service.dart` provide an in-app themed wiki.gg
+  reading surface.
 - The service uses wiki parse output, disk-caches pages in the application
   cache directory, and keeps external-browser escape hatches where needed.
 - Web Playwright cannot validate Android-only MP, but it can smoke-test
@@ -215,8 +219,13 @@ When editing `guns.json`, `items.json`, or `synergies.json`:
 4. do not cite removed `cache_wikigg` validation scripts as runnable.
 
 Useful references: `docs/SYNERGY_AUDIT_2026.md`,
-`docs/DPS_TRUTH_REFERENCE.md`, `tool/verify_dps.py`, and
-`test/dps_accuracy_pinning_test.dart`.
+`docs/DPS_TRUTH_REFERENCE.md`, `gungeon_mate/tool/verify_dps.py`, and
+`gungeon_mate/test/dps_accuracy_pinning_test.dart`.
+
+Root `tools/` contains reference snapshots plus historical extraction/merge
+scripts. Treat merge/probe scripts as one-off archaeology until you have read
+them; current repeatable DPS verification lives in `gungeon_mate/tool/`.
+See `tools/README.md` before running anything there.
 
 ---
 

@@ -55,7 +55,9 @@ In `AGENT_STATUS.md`:
 - clear released file locks;
 - update heartbeat;
 - if ending, set the slot to idle;
-- leave a short handoff only when there is real next-session knowledge.
+- leave a short handoff only when there is real next-session knowledge;
+- inspect `git diff -- AGENT_STATUS.md` before committing it and preserve
+  concurrent truthful rows written by other agents.
 
 Keep the board live and concise. Long retrospectives belong in commit
 messages or archived snapshots, not permanent board rows.

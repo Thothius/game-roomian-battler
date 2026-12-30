@@ -6,8 +6,8 @@ are exact. Emits merge_report.json for review.
 """
 import json, os, re, difflib
 
-TOOLS = r"X:\GungeonMate\tools"
-DATA = r"X:\GungeonMate\gungeon_mate\assets\data"
+TOOLS = r"X:\Studio\Projects\GungeonMate\tools"
+DATA = r"X:\Studio\Projects\GungeonMate\gungeon_mate\assets\data"
 REPORT = os.path.join(TOOLS, "merge_report.json")
 
 dump = json.load(open(os.path.join(TOOLS, "gungeon_dump.json"), encoding="utf-8"))

@@ -34,7 +34,8 @@ echo.
 :: Detect the newest APK in the entire workspace using PowerShell
 echo [INFO] Scanning workspace for the latest compiled GungeonMate APK...
 set "FINAL_APK="
-for /f "delims=" %%i in ('powershell -NoProfile -Command "Get-ChildItem -Path 'X:\GungeonMate' -Filter *.apk -Recurse -ErrorAction SilentlyContinue ^| Sort-Object LastWriteTime -Descending ^| Select-Object -First 1 -ExpandProperty FullName"') do (
+for %%i in ("%~dp0..") do set "WORKSPACE=%%~fi"
+for /f "delims=" %%i in ('powershell -NoProfile -Command "Get-ChildItem -Path '%WORKSPACE%' -Filter *.apk -Recurse -ErrorAction SilentlyContinue ^| Where-Object { $_.FullName -notlike '*\.worktrees\*' } ^| Sort-Object LastWriteTime -Descending ^| Select-Object -First 1 -ExpandProperty FullName"') do (
     set "FINAL_APK=%%i"
 )
 
@@ -134,7 +135,7 @@ echo   Windows Security -> Virus & threat protection -> Manage settings
 echo   -> Exclusions (Add or remove exclusions) -> Add folder
 echo   And select these two folders:
 echo   1. %SDK_PATH%
-echo   2. X:\GungeonMate
+echo   2. %WORKSPACE%
 echo ======================================================================
 echo.
 echo Press any key to close this launcher shell...

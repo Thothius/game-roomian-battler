@@ -8,7 +8,7 @@ import UnityPy
 
 ETG = r"X:\Games\Enter the Gungeon"
 BUNDLE = os.path.join(ETG, r"EtG_Data\StreamingAssets\Assets\brave_resources_001")
-OUT = r"X:\GungeonMate\tools\gungeon_dump.json"
+OUT = r"X:\Studio\Projects\GungeonMate\tools\gungeon_dump.json"
 
 env = UnityPy.load(BUNDLE)
 
@@ -432,7 +432,7 @@ print(f"{len(syns)} synergies + {len(loot_tables)} loot tables -> {OUT}")
 
 # ── diff vs shipped app data ─────────────────────────────────────
 import re, glob
-appdir = r"X:\GungeonMate\gungeon_mate\assets\data"
+appdir = r"X:\Studio\Projects\GungeonMate\gungeon_mate\assets\data"
 ours = {}
 for f in ("guns.json", "items.json", "synergies.json"):
     try:

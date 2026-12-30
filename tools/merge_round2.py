@@ -10,8 +10,8 @@
 import json, os, re
 import UnityPy
 
-TOOLS = r"X:\GungeonMate\tools"
-DATA = r"X:\GungeonMate\gungeon_mate\assets\data"
+TOOLS = r"X:\Studio\Projects\GungeonMate\tools"
+DATA = r"X:\Studio\Projects\GungeonMate\gungeon_mate\assets\data"
 ETG = r"X:\Games\Enter the Gungeon"
 
 dump = json.load(open(os.path.join(TOOLS, "gungeon_dump.json"), encoding="utf-8"))

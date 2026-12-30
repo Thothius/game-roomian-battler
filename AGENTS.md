@@ -91,6 +91,21 @@ Because they share one git index and working tree:
 - commit completed slices promptly instead of holding large mixed WIP;
 - do not amend or reorder another agent's commit.
 
+### Board-write race protocol
+
+`AGENT_STATUS.md` is shared state, not personal WIP. Because several agents
+may need to update it at once:
+
+1. re-read the file immediately before editing;
+2. patch only the rows you own or factual corrections you can verify — never
+   rewrite the whole board from an older copy;
+3. after saving, inspect `git diff -- AGENT_STATUS.md` and preserve concurrent
+   rows written by another agent;
+4. a commit of the board may include other agents' truthful current rows, but
+   must not knowingly commit stale or false rows;
+5. if you cannot tell whether a foreign board edit is current, leave the board
+   uncommitted and say so in your handoff.
+
 ### When branches/worktrees are appropriate
 
 Use a branch plus separate worktree only when work is long-lived, risky,

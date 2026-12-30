@@ -39,7 +39,7 @@ assets new folder/
 Thumbs.db
 .DS_Store
 
-# Git worktrees (parallel agent isolation — see AGENTS.md AC5d)
+# Git worktrees (parallel agent isolation — see AGENTS.md worktree policy)
 .worktrees/
 
 # Local research clones + scratch artifacts (not project content)

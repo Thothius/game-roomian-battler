@@ -16,9 +16,9 @@
 
 ## Part 1 — The diagnosis (why this is right)
 
-- **46 theme modes today**, with literal duplicates: Resourceful Rat ×2,
+- **54 persisted theme modes before Reborn — 53 legacy modes plus custom**, with literal duplicates: Resourceful Rat ×2,
   The Breach ×2, Bullet Hell ×2, The Oubliette ×2, Unicorn ×4. Nobody can
-  curate 46 themes; quality diluted across copies.
+  curate 53 overlapping legacy themes; quality diluted across copies.
 - **Coverage is still the blocker.** Census rerun 2026-12-30 against the
   post-implementation `lib/` tree: 1,426 raw `Color(0xFF…` literals across
   65 files, but 1,021 of those live in theme/particle/token definition
@@ -35,7 +35,7 @@
 - No middle path between "pick a premade" and "hand-tune 12+ colors in
   the fork editor" — the premade schemas fill exactly that gap.
 
-## Part 2 — THE SIX (scrap all 46, ship these)
+## Part 2 — THE SIX (retire the 53 legacy modes, ship these)
 
 Naming register: liturgical-military — sacraments, oaths, hymns,
 litanies — because the Gungeon is a gun-church. Each is a full identity:
@@ -149,7 +149,7 @@ deliberate monochrome outlier for purists.
 ### WS-T6 · the six-theme system
 1. ✅ DONE 2026-12-30 — **Implement the six flairs** — full ThemeFlair identity per §2
    (palette, radii, glyph, number styling, fonts, frames).
-2. ◐ PARTIAL 2026-12-30 — **Excise the 46 legacy modes** (curation kits + particle defaults + ThemeRemix dead class excised; remaining: 22 orphan particle-preset enum values need v4 index migration surgery — deliberate, not hygiene) — enum cut plus every dead reference:
+2. ◐ PARTIAL 2026-12-30 — **Excise the 53 legacy modes** (curation kits + particle defaults + ThemeRemix dead class excised; remaining: 22 orphan particle-preset enum values need v4 index migration surgery — deliberate, not hygiene) — enum cut plus every dead reference:
    curation tables, particle defaults, splash art pairing, avatar frames.
 3. ✅ DONE 2026-12-30 — **Legacy migration** — persisted theme indices map to nearest of the
    six (or custom where the user had forked); migration matrix pinned

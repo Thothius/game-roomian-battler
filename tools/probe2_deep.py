@@ -14,7 +14,7 @@ import UnityPy
 
 ETG = r"X:\Games\Enter the Gungeon"
 A = os.path.join(ETG, r"EtG_Data\StreamingAssets\Assets")
-OUT = r"X:\GungeonMate\tools\probe2_report.json"
+OUT = r"X:\Studio\Projects\GungeonMate\tools\probe2_report.json"
 rep = {}
 
 

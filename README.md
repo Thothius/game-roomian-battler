@@ -24,6 +24,7 @@ X:\Studio\Projects\GungeonMate\gungeon_mate
 | `docs/archive/` | Historical plans/audits/snapshots, preserved but not current instructions |
 | `.devin/workflows/` | Operational workflows for agents |
 | `.devin/skills/` | Project-specific Flutter/design skills |
+| `tools/` | Reference snapshots, reusable asset/emulator utilities, and historical one-off scripts — read `tools/README.md` first |
 | `app-releases/` | Local release APK archive when the user chooses to copy artifacts |
 
 ## Important operational facts

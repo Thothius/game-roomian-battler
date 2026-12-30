@@ -12,7 +12,7 @@ import UnityPy
 
 ETG = r"X:\Games\Enter the Gungeon"
 ASSETS = os.path.join(ETG, r"EtG_Data\StreamingAssets\Assets")
-OUT = r"X:\GungeonMate\tools\probe_report.json"
+OUT = r"X:\Studio\Projects\GungeonMate\tools\probe_report.json"
 
 BUNDLES = [f for f in os.listdir(ASSETS)
            if os.path.isfile(os.path.join(ASSETS, f))]

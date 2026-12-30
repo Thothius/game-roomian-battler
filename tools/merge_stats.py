@@ -13,8 +13,8 @@ Writes merge_stats_report.json with every change for review.
 """
 import json, os, re
 
-TOOLS = r"X:\GungeonMate\tools"
-DATA = r"X:\GungeonMate\gungeon_mate\assets\data"
+TOOLS = r"X:\Studio\Projects\GungeonMate\tools"
+DATA = r"X:\Studio\Projects\GungeonMate\gungeon_mate\assets\data"
 
 dump = json.load(open(os.path.join(TOOLS, "gungeon_dump.json"), encoding="utf-8"))
 

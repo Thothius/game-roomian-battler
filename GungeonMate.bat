@@ -52,14 +52,14 @@ set "VER=%VER: =%"
 for /f "tokens=1 delims=+" %%a in ("%VER%") do set "VERNAME=%%a"
 if "%VERNAME%"=="" set "VERNAME=unknown"
 
-call "%FLUTTER%" build apk --release
+call "%FLUTTER%" build apk --release --split-per-abi
 if errorlevel 1 ( echo BUILD FAILED & goto DONE )
 
 if not exist "%RELEASES%" mkdir "%RELEASES%"
-copy /y "build\app\outputs\flutter-apk\app-release.apk" "%RELEASES%\gungeon-mate-v%VERNAME%.apk" >nul
+copy /y "build\app\outputs\flutter-apk\app-arm64-v8a-release.apk" "%RELEASES%\gungeon-mate-v%VERNAME%.apk" >nul
 if errorlevel 1 (
     echo APK built but copy to app-releases failed.
-    echo APK is at gungeon_mate\build\app\outputs\flutter-apk\app-release.apk
+    echo APK is at gungeon_mate\build\app\outputs\flutter-apk\app-arm64-v8a-release.apk
 ) else (
     echo Done -^> %RELEASES%\gungeon-mate-v%VERNAME%.apk
 )

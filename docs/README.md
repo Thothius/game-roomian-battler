@@ -37,6 +37,7 @@ Useful durable knowledge, but not necessarily a task queue:
 | `DPS_TRUTH_REFERENCE.md` | DPS evidence and verification reference. |
 | `PERF_BASELINE.md` | Timestamped particle/performance baseline. |
 | `SYNERGY_AUDIT_2026.md` | Last broad synergy audit and data-truth reference. |
+| `../tools/README.md` | Classification of reusable utilities, reference snapshots, and historical one-off scripts. |
 
 ## Archive
 

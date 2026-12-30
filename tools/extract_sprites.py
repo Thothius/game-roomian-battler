@@ -10,9 +10,9 @@ import json, os, re, io
 import UnityPy
 from PIL import Image
 
-TOOLS = r"X:\GungeonMate\tools"
-DATA = r"X:\GungeonMate\gungeon_mate\assets\data"
-IMG = r"X:\GungeonMate\gungeon_mate\assets\images\game"
+TOOLS = r"X:\Studio\Projects\GungeonMate\tools"
+DATA = r"X:\Studio\Projects\GungeonMate\gungeon_mate\assets\data"
+IMG = r"X:\Studio\Projects\GungeonMate\gungeon_mate\assets\images\game"
 ETG = r"X:\Games\Enter the Gungeon"
 A = os.path.join(ETG, r"EtG_Data\StreamingAssets\Assets")
 

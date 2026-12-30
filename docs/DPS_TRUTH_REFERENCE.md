@@ -29,9 +29,9 @@ reload entirely lands at ~56% median error.
 
 ## Data pipeline truth
 
-- `assets/data/guns.json` values were scraped from the wiki circa the
+- `gungeon_mate/assets/data/guns.json` values were scraped from the wiki circa the
   game's last balance patch cycle — some fields rotted as the wiki
-  modernized. The 2026-12-25 repair (tool/dps_corrections_log.md)
+  modernized. The 2026-12-25 repair (`gungeon_mate/tool/dps_corrections_log.md`)
   fixed 29 fields on 21 guns, each backed by live-wiki
   self-consistency evidence (wiki numbers reproduce wiki DPS ≤12%
   error — the pre-fix json values did not).
@@ -40,13 +40,14 @@ reload entirely lands at ~56% median error.
 - Compound damage strings (`7 x6 (42)`, `10 (Impact) + 25 (Explosion)`)
   are irreducible — portions mean different things per weapon. The
   app's `dpsValue` first-number parse is the documented sort contract.
-- Re-verification is one command away: `python tool/fetch_wiki_gunstats.py`
-  (cache-first, rate-limited) then `python tool/verify_dps.py` — the
-  table regenerates at `tool/dps_verification_table.md`.
+- Re-verification starts from the app repo: `cd gungeon_mate`, then
+  `python tool/fetch_wiki_gunstats.py` (cache-first, rate-limited) and
+  `python tool/verify_dps.py` — the table regenerates at
+  `gungeon_mate/tool/dps_verification_table.md`.
 
 ## Damage-multiplier audit (masterplan item 5)
 
-The `damage_calculator.dart` extraction path verified sound for flat
+The `gungeon_mate/lib/services/damage_calculator.dart` extraction path verified sound for flat
 items: Broccoli +10%, Heavy Bullets +25%, Fat Bullets +30%, Magic
 Sweet +15%, Rocket-Powered Bullets +10% — all correct vs wiki truth,
 extraction pulls the right sentence-level number.
