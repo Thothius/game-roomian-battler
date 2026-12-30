@@ -1,3 +1,11 @@
+> **ARCHIVED 2026-12-30 — HISTORICAL, NOT CURRENT INSTRUCTIONS.**
+> This document was moved to `docs/archive/` during the documentation
+> consolidation. Use it for history, evidence, or mining context only.
+> Canonical startup truth lives in `AGENTS.md`, `AGENT_STATUS.md`,
+> `docs/TECHNICAL_REFERENCE.md`, and `docs/README.md`.
+
+---
+
 # Phase 4 — run_provider.dart Split Spec — ✅ ALL DONE
 
 # (verified 2026-10-30 — COMPLETE, 2166→1450+193+471+139)

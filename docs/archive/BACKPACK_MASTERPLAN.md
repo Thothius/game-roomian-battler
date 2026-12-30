@@ -1,3 +1,11 @@
+> **ARCHIVED 2026-12-30 — HISTORICAL, NOT CURRENT INSTRUCTIONS.**
+> This document was moved to `docs/archive/` during the documentation
+> consolidation. Use it for history, evidence, or mining context only.
+> Canonical startup truth lives in `AGENTS.md`, `AGENT_STATUS.md`,
+> `docs/TECHNICAL_REFERENCE.md`, and `docs/README.md`.
+
+---
+
 > **TOMBSTONED 2026-12-25 — feature fully scrapped.** User decision: the bag is gone for good, machinery excised (app commit in gungeon_mate). This document survives as history only; do not revive without an explicit user request.
 
 # Backpack — Masterplan

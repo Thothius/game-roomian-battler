@@ -1,3 +1,11 @@
+> **ARCHIVED 2026-12-30 — HISTORICAL, NOT CURRENT INSTRUCTIONS.**
+> This document was moved to `docs/archive/` during the documentation
+> consolidation. Use it for history, evidence, or mining context only.
+> Canonical startup truth lives in `AGENTS.md`, `AGENT_STATUS.md`,
+> `docs/TECHNICAL_REFERENCE.md`, and `docs/README.md`.
+
+---
+
 # MASTERPLAN — UX Overhaul (2026-12-23)
 
 > **Status:** ALL WORKSTREAMS CLOSED 2026-12-25 — WS1–WS11 done.

@@ -1,3 +1,11 @@
+> **ARCHIVED 2026-12-30 — HISTORICAL, NOT CURRENT INSTRUCTIONS.**
+> This document was moved to `docs/archive/` during the documentation
+> consolidation. Use it for history, evidence, or mining context only.
+> Canonical startup truth lives in `AGENTS.md`, `AGENT_STATUS.md`,
+> `docs/TECHNICAL_REFERENCE.md`, and `docs/README.md`.
+
+---
+
 # MP Hardening Plan — decisions & work items
 
 > Source: 12-question user interview (2026-11-25) after the full MP audit.
