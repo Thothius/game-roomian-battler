@@ -1,0 +1,126 @@
+# Wallpaper Generation Prompts — Series 1
+
+Three plaintext prompts (~3000 chars each, one shared template) for
+generating interface-complementing app backgrounds. Design logic baked
+into every prompt: dark ground for light text, detail density pushed to
+edges/bottom so the UI owns the top and center, tolerance for 18%
+overscan crop, and deliberate synergy with the app's live effects
+(particles, liquid tank rising from the bottom, ambient scenes, glow).
+Target canvas: 800×1600 portrait (1:2) or nearest.
+
+---
+
+## PROMPT 1 — THE GUNPOWDER SCRIPTORIUM
+
+A dark medieval illuminated manuscript page from a gun-worshipping
+monastery, digital painting, portrait orientation 1:2 aspect ratio.
+THE SCENE: the inner margin of a sacred ammonomicon page, where
+monastic illuminators have rendered interlocking brass bullet casings,
+primers and serpentine vines as gold-leaf filigree — but the page has
+been smoke-darkened by centuries of candle soot and gunpowder residue
+until the vellum reads as deep umber-black. The illumination crawls
+upward from the bottom edge and inward from the left and right margins:
+intricate knotwork of shell casings chain-linked like rosary beads,
+tiny illuminated bullet-saints in arched niches no larger than a
+fingernail, scrollwork vines whose leaves are small brass jacket
+petals, droplets of molten gold ink. COMPOSITION IS DELIBERATE: the
+upper third of the page is almost entirely empty dark vellum — quiet,
+uniform, nearly black — and the vertical center holds only faint
+ghost-lines of unreadable illuminated script, very low contrast, as if
+the words have faded; the ornamental density lives in the bottom fifth
+where the filigree is richest and brightest, and along the outer third
+of each vertical edge. The middle horizontal band stays calm so
+overlaying interface panels remain legible. LIGHT: a single warm
+candle-glow light source implied from the bottom edge, so gold leaf
+catches fire only in the lower region and the rest falls into velvety
+brown-black shadow; no bright areas above the midpoint. PALETTE: deep
+umber, soot black, aged brass gold, muted copper, one tiny accent of
+oxblood red enamel in the knotwork. STYLE: museum-quality manuscript
+illumination crossed with dark fantasy concept art, fine brush detail,
+subtle vellum grain texture, gentle vignette in all four corners.
+PAIRS WITH EFFECTS: gold dust particles drifting over the empty upper
+darkness read perfectly; warm ambient glow amplifies the candle
+illusion; the dense bottom region harmonizes with a rising liquid fill
+effect. AVOID: readable text, faces looking at viewer, bright white
+areas, centered focal objects, symmetry that pulls the eye to center.
+
+---
+
+## PROMPT 2 — CASINGFALL
+
+A vertigo-inducing view straight down a colossal vertical cathedral
+shaft built by a gun-worshipping civilization, dark fantasy digital
+painting, portrait orientation 1:2 aspect ratio. THE SCENE: the
+Breach-shaft of a bullet-cult megastructure — concentric architectural
+ribs of dark iron and aged brass receding downward into perfect black
+depth, like staring down a cannon barrel the size of a cathedral nave.
+Hundreds of brass shell casings are falling through the shaft in slow
+eternal descent, frozen mid-tumble at every depth — large sharp casings
+near the upper walls, progressively smaller and more blurred toward
+the vanishing point — creating a sense of endless downward motion, a
+snowfall of ammunition. The shaft walls frame the left and right edges
+of the composition with repeating gothic gun-architecture: riveted
+armor plates, carved bullet-saint gargoyles, chains, pipes dripping
+condensation. COMPOSITION IS DELIBERATE: the visual drama hugs the
+left and right margins and the bottom of the frame, while a vertical
+column of quiet dark space runs down the center of the image — the
+deep void of the shaft itself — kept low-contrast so interface panels
+remain readable on top; the upper third is the darkest and emptiest
+region, only the faintest wall ribs visible. LIGHT: faint cold
+blue-white light falls from an unseen opening far above, catching only
+the rims of falling casings and the edges of architecture — thin
+brass-glint highlights, never broad illumination; the depths below are
+pure black. PALETTE: iron black, gunmetal blue-grey, aged brass,
+cold silver glints, faint teal condensation haze. STYLE: cinematic
+dark fantasy environment art, atmospheric depth haze, sharp near
+detail softening into darkness, subtle film grain. PAIRS WITH EFFECTS:
+falling ash or drifting dust particles echo and continue the painted
+casing-fall — the live and painted cascades reinforce each other; god
+rays layered at the top complete the shaft light; a faint violet or
+brass glow deepens the void. AVOID: bright sky, characters, readable
+signage, centered bright objects, warm daylight tones, anything in
+sharp focus in the upper center.
+
+---
+
+## PROMPT 3 — TIDE OF THE HOLLOW DEEP
+
+The abyssal floor of a black ocean trench where sunken ammunition has
+become a reef, dark bioluminescent digital painting, portrait
+orientation 1:2 aspect ratio. THE SCENE: the deep sea as imagined by a
+gun-cult — the bottom of the frame holds a coral reef grown entirely
+from centuries of sunken shell casings, bullets and powder kegs
+encrusted into living structure: brass-casing corals, anemones with
+primer-cap centers glowing faint cyan, small translucent bullet-shaped
+fish drifting in loose schools, their soft bodies emitting dim teal
+and violet bioluminescence. Above the reef, the water column is vast
+open blackness — the mid-frame and upper two-thirds are deep empty
+water, nearly uniform black with only the faintest suspended marine
+snow and one or two distant tiny glowing bullet-fish, leaving enormous
+quiet space for interface panels. COMPOSITION IS DELIBERATE: all
+visual richness is concentrated in the bottom quarter of the frame —
+the reef shelf — with density tapering off rapidly upward; a gentle
+slope in the reef line, higher at the edges and dipping slightly in
+the center. LIGHT: there is no sunlight — this is the abyss — only
+bioluminescent accents in cyan, teal and dim violet emanating from the
+reef creatures, plus a very faint cold blue ambient suggestion
+diffusing from above; the upper water is pure darkness. PALETTE:
+abyssal black, deep indigo water, bioluminescent cyan and teal, muted
+brass, one small warm accent of amber in a single reef anemone.
+STYLE: cinematic deep-sea concept art, soft volumetric water haze,
+delicate glow falloff, fine detail in the reef textures, gentle
+darkness gradient rising through the frame. PAIRS WITH EFFECTS: this
+background is designed for the rising liquid tank effect — when the
+liquid fill rises from the bottom it completes the illusion of
+flooding the trench; bubble or slow-drifting particles become marine
+snow; a cyan or abyss ambient glow merges with the bioluminescence.
+AVOID: surface water, sunlight rays, bright large creatures, centered
+focal objects in open water, sharp detail in the upper two-thirds,
+readable text or runes.
+
+---
+
+*Usage notes: feed verbatim to the image generator; if the output
+centers detail, re-roll rather than cropping — the negative space is
+the design. The bottom-density structure also survives the app's 18%
+overscan crop because nothing critical lives in the outermost 8%.*
