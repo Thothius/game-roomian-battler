@@ -79,8 +79,12 @@ complements the widget-pipeline harness above: it runs `_ParticlePainter`
 in isolation over a recording canvas with a deterministic particle
 distribution (count 28, 400×800, opacity 0.8, trails seeded). Same
 caveat: CPU recording cost only, relative within a run, ±30% machine
-variance observed. **Regression pins live in
-`test/particle_perf_guard_test.dart`.**
+variance observed — under parallel agent/build load observed spikes
+exceed 2× (forgeEmbers 1738µs vs ~650µs baseline, 2026-12-30). The
+tripwire test therefore takes the **best-of-3 minimum** per preset:
+load only inflates wall-clock cost, so the minimum is the truest
+signal and keeps the guard flake-free without masking real regressions.
+**Regression pins live in `test/particle_perf_guard_test.dart`.**
 
 ### What the isolation bought that the pipeline harness could not show
 
