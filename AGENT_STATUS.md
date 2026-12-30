@@ -69,6 +69,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | Time | Lane | Handoff |
 |---|---|---|
 | 2026-12-30 10:52 | consolidation | Canonical docs/workflows are being rewritten; old board archived; do not race root docs until consolidation commits land. |
+| 2026-12-30 late | Rat boxing | Demo packaged at `ratbox-demo/` (debug APK + sideload bundle + README). Lane pauses mid-polish; next: on-device feel pass, exhaust meter UI, combo-arm alternation. |
 | 2026-12-30 | Rat boxing | App `e611ef8` added perfect-player simulation proof; `f78fdfc` landed the real sprite runtime renderer (rotation-corrected tk2d bundle, manifest-driven, sideloaded not shipped). Lane identified as Devin Rat Gym session, slot 4. |
 | 2026-12-30 | Theme Reborn | App commits through `2952b77` landed THE SIX, migration matrix, schemas, and picker rebuild. Coverage work remains. |
 | 2026-12-30 | MP | App `96bc6a3` landed grace-window disconnect UX and ParadoxBar removal; grace tests now exist. |
