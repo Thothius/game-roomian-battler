@@ -23,7 +23,7 @@ Snapshot refreshed: **2026-12-30 13:01 FLEST** at BG Lab closeout.
 | Slot | Agent / owner | Status | Heartbeat | Working on | Last known commit |
 |---|---|---|---|---|---|
 | 1 VISUAL | none | idle after BG Lab closeout | — | — | app `197a5fa` |
-| 2 CORE | Devin theme/coverage session | active | 2026-12-30 13:30 | WS-COV coverage grind → Field Manual → home redesign → codex-nav → verdict legwork | app `197a5fa` |
+| 2 CORE | Devin theme/coverage session | active | 2026-12-30 14:30 | T6-2 preset surgery next; home redesign waits on BG-pieces agent (main_menu/home contested) | app `2c84359` |
 | 3 PARALLEL | none | idle after consolidation closeout | — | documentation and board consolidation complete | root `30ae163` |
 | 4 SUPPORT | none | idle after documented closeout | — | Rat Gym lane closed — see RATBOX row for pickup | app `16c6aab` |
 
@@ -46,7 +46,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | OPS-GATE | DONE 2026-12-30 | Devin BG Lab slot 1 | Full gate at app `197a5fa`: `flutter analyze` zero issues, `flutter test --concurrency=2` 1345/1345 passed in 3m14s. Reopen before next release or after the next broad feature merge. |
 | OPS-RELEASE-ARTIFACT | OPEN — user decision | user | Decide whether to copy/publish a current v4.x arm64 APK. Existing release archive stops at v3.9.0. |
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
-| THEME-REBORN | IN PROGRESS | Devin slot 2 | T6-1, T6-3, T6-4, T6-5 and WS-CS committed through app `2952b77`; T6-2 partial. Active: WS-COV census/triage first, then conversions, white sweep, Field Manual flip, preset surgery, polish rows. |
+| THEME-REBORN | IN PROGRESS | Devin slot 2 | WS-COV complete through app `2c84359`: white sweep done (foreign lanes + intentional remain), parity audit, six-theme contrast harness, Field Manual LIVE. Remaining: T6-2 preset surgery, polish rows, showcase review. |
 | RATBOX | READY FOR PICKUP | user-assigned agent incoming | Engine and sprite renderer committed through app `d21c457`; U-063 fidelity errata fixed and pinned (83/83 ratbox tests green). Next: on-device feel pass (demo package at gitignored `ratbox-demo/`), then polish/ungate roadmap in `docs/RAT_BOXING_MINIGAME_PLAN.md` §8. |
 | HOME-REDESIGN | QUEUED — Devin slot 2 | Devin slot 2 | Redesign floating background clutter, menu item placement, and CONTINUE placement. Sequenced after WS-COV; must coordinate with incoming BG-pieces agent on shared home/menu surfaces. |
 | BG-LAB | DONE 2026-12-30 — pieces productionization incoming | user-assigned agent incoming | Session-only quarter-res prototype landed at app `197a5fa`. New lane: complete animated backgrounds from pieces (persistence/production polish). |
@@ -69,6 +69,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 
 | Time | Lane | Handoff |
 |---|---|---|
+| 2026-12-30 14:30 | Theme/coverage (slot 2) | WS-COV complete + Field Manual live at app `2c84359`: white sweep all non-excluded files, WS-COV-4 parity fixes (S-rank surfaces, popup menu, asset viewer, MP on-color picks), WS-COV-5 six-theme derived-scheme contrast harness (caught+fixed 5 real bugs), T6-6 flip. Foreign agent actively editing main_menu_screen/home — left uncommitted. particle_perf_guard flake fixed via best-of-3. Next: T6-2 preset surgery. |
 | 2026-12-30 13:01 | BG Lab | Session-only quarter-res parallax mixer landed in app `197a5fa`; visual rig and combo validation completed, full gate green, slot 1 released, worktree removed. |
 | 2026-12-30 12:17 | consolidation | Canonical docs, workflows, bug tracker, Rat/Theme specs, wallpaper prompts, app notes, and root tooling references are consolidated. Slot 3 released. Full app gate intentionally not run for this docs/tooling-only lane. |
 | 2026-12-30 closeout | Rat boxing | Lane released clean: app `16c6aab` gates the menu entry to debug builds, demo packaged at gitignored `ratbox-demo/`. U-063 landed same-day in `d21c457` — device validation is now the only gate. |
