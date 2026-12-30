@@ -53,7 +53,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | CUSTOM-UX | PARKED | user-scheduled | Dedicated customization UX overhaul session: color/font picking, real-context preview, compact controls, liquids reconsideration, paintbrush in/out preview idea. |
 | AVATAR-VARIANTS | BLOCKED | user | Waiting for user's avatar index and GemGem/pipeline access. |
 | FINAL-VERDICTS | LEGWORK DONE — verdict user | user | Evidence memo at `docs/FINAL_VERDICTS_LEGWORK.md`: loadout-aware synergy hints already shipped (browse _completesFor + in-run partial panel — recommend KILL-and-document); career-stats is a genuine medium build (recommend minimal or kill). |
-| CODEX-NAV-REMAINDER | QUEUED — Devin slot 2 | Devin slot 2 | Old WS9 remainder: caching work and long-press entry decision. Re-scope against current app before implementation. |
+| CODEX-NAV-REMAINDER | DONE — verified stale | Devin slot 2 | Re-scoped 2026-12-30: C5 caching shipped (`e9b78fd`, `_cacheParsed`/`_cacheShrines` static cache in ammonomicon_screen.dart) and C10 long-press resolved (visible GUIDE chip in quick sheet header, long-press kept as shortcut). Nothing left to implement. |
 | ONLINE-COOP-MOD | PARKED | user/future | Reference material exists in archived planning history; no current implementation lane. |
 
 ## User decisions needed
