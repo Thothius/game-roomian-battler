@@ -25,7 +25,7 @@ Snapshot refreshed: **2026-12-30 13:01 FLEST** at BG Lab closeout.
 | 1 VISUAL | none | idle after BG Lab closeout | — | — | app `197a5fa` |
 | 2 CORE | Devin theme/coverage session | active | 2026-12-30 14:30 | T6-2 preset surgery next; home redesign waits on BG-pieces agent (main_menu/home contested) | app `2c84359` |
 | 3 PARALLEL | none | idle after consolidation closeout | — | documentation and board consolidation complete | root `30ae163` |
-| 4 SUPPORT | none | idle after documented closeout | — | Rat Gym lane closed — see RATBOX row for pickup | app `16c6aab` |
+| 4 SUPPORT | Devin audit session | active | 2026-12-30 14:30 | Read-only full-app audit documentation; no lib edits | root docs-only |
 
 Rules: only four slots. Continuing agents must keep their own row, heartbeat, and locks current before editing.
 
@@ -35,6 +35,7 @@ Rules: only four slots. Continuing agents must keep their own row, heartbeat, an
 |---|---|---|---|
 | Devin slot 2 (theme/coverage) | active | `gungeon_mate/lib/screens/**`, `gungeon_mate/lib/widgets/**`, `gungeon_mate/lib/services/theme*/**`, `gungeon_mate/lib/services/app_theme.dart`, `gungeon_mate/test/theme*/**`, `gungeon_mate/test/widget/theme*/**` | WS-COV token conversions only — no structural/layout changes; color/text token swaps + test updates. Excluded foreign lanes: `lib/services/ratbox/**`, `lib/widgets/ratbox/**`, `lib/screens/rat_boxing_screen.dart`, `test/rat_*`, `lib/widgets/bg_lab/**`, `lib/screens/bg_lab_screen.dart`, `assets/images/bg_lab/**`, `tools/build_bg_lab_assets.py` |
 | Devin slot 2 (theme/coverage) | active shared-file caution | `gungeon_mate/lib/screens/main_menu_screen.dart`, `gungeon_mate/lib/screens/home_screen.dart`, `gungeon_mate/lib/widgets/theme_overlay.dart` | BG-pieces agent may also touch these for animated backgrounds — coordinate before structural edits; token-only conversions are low-risk |
+| Devin slot 4 (audit) | active | `docs/APP_AUDIT_2026-12-30.md` | Documentation-only audit report lane; no app code or asset edits. Foreign dirty app files remain hands-off |
 
 Any new dirty or untracked file not listed here is foreign by default. Do not stage it. Use explicit paths for all commits. Released lanes are recorded under Recent handoffs rather than kept as active locks.
 
