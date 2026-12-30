@@ -7,15 +7,15 @@
 
 ## Read-first snapshot
 
-Snapshot refreshed: **2026-12-30 15:36 FLEST** after home menu correction.
+Snapshot refreshed: **2026-12-30 17:35 FLEST** after audit-fix closeout.
 
 - Project root: `X:\Studio\Projects\GungeonMate`
 - App repo: `X:\Studio\Projects\GungeonMate\gungeon_mate`
 - App version: `4.1.0+172`
-- Root repo: `master` 116 commits ahead of origin after this board update
-- App repo: `master` 118 commits ahead of origin
+- Root repo: `master` 123 commits ahead of origin after this board update
+- App repo: `master` 133 commits ahead of origin
 - Backup/push risk: **critical and user-owned** — almost the entire v4 line is local-only
-- Full app gate: **passed after THEME-REBORN closeout + run-UX batch** — app master 2026-12-30 17:20, `flutter analyze` zero issues, `flutter test --concurrency=2` **1350/1350 passed** in 2m53s
+- Full app gate: **passed after AUDIT-FIXES integration** — app master `92a2ed9`, `flutter analyze` zero issues, `flutter test --concurrency=2` **1380/1380 passed** in 5m19s
 - BG Lab session-only visual prototype landed in app `master` at `197a5fa`; persistence or production polish would need a fresh user-approved pass.
 
 ## Active slots
@@ -25,7 +25,7 @@ Snapshot refreshed: **2026-12-30 15:36 FLEST** after home menu correction.
 | 1 VISUAL | none | idle after home-finalization closeout | — | — | app `bf32e13` |
 | 2 CORE | none — released after bughunt closeout | idle | 2026-12-30 17:45 | — | app `83b3383` |
 | 3 PARALLEL | none | idle after consolidation closeout | — | documentation and board consolidation complete | root `30ae163` |
-| 4 SUPPORT | Devin audit-fix session | active | 2026-12-30 15:12 | isolated U-064–U-071 fix lane; foreign home lane untouched | app `0a2d897` base |
+| 4 SUPPORT | none | idle after audit-fix closeout | — | — | app `92a2ed9` |
 
 Rules: only four slots. Continuing agents must keep their own row, heartbeat, and locks current before editing.
 
@@ -33,9 +33,7 @@ Rules: only four slots. Continuing agents must keep their own row, heartbeat, an
 
 | Owner | Status | Files / scope | Notes |
 |---|---|---|---|
-| Devin slot 2 (theme/coverage) | active | `gungeon_mate/lib/screens/**`, `gungeon_mate/lib/widgets/**`, `gungeon_mate/lib/services/theme*/**`, `gungeon_mate/lib/services/app_theme.dart`, `gungeon_mate/test/theme*/**`, `gungeon_mate/test/widget/theme*/**` | WS-COV token conversions only — no structural/layout changes; color/text token swaps + test updates. Excluded foreign lanes: `lib/services/ratbox/**`, `lib/widgets/ratbox/**`, `lib/screens/rat_boxing_screen.dart`, `test/rat_*`, `lib/widgets/bg_lab/**`, `lib/screens/bg_lab_screen.dart`, `assets/images/bg_lab/**`, `tools/build_bg_lab_assets.py` |
-| Devin slot 2 (theme/coverage) | active shared-file caution | `gungeon_mate/lib/screens/main_menu_screen.dart`, `gungeon_mate/lib/screens/home_screen.dart`, `gungeon_mate/lib/widgets/theme_overlay.dart` | BG-pieces agent may also touch these for animated backgrounds — coordinate before structural edits; token-only conversions are low-risk |
-| Devin slot 4 (audit-fix) | active isolated worktree | `gungeon_mate/.worktrees/slot4-audit-fixes` branch `slot4/audit-fixes` | U-064–U-071 fixes only in the isolated app worktree; do not edit or stage the foreign dirty main checkout |
+| none | — | — | — |
 
 Any new dirty or untracked file not listed here is foreign by default. Do not stage it. Use explicit paths for all commits. Released lanes are recorded under Recent handoffs rather than kept as active locks.
 
@@ -44,9 +42,9 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | Slug | Status | Owner | Summary / next action |
 |---|---|---|---|
 | OPS-PUSH | OPEN — user decision | user | Push/back up both repos and tags or explicitly accept local-only risk. App and root are far ahead of origin. |
-| OPS-GATE | DONE 2026-12-30 | Devin home finalization | Full gate at app `bf32e13`: `flutter analyze` zero issues, `flutter test --concurrency=2` 1319/1319 passed in 3m43s. Reopen before next release or after the next broad feature merge. |
-| APP-AUDIT | DONE 2026-12-30 | Devin slot 4 | Read-only full-app audit documented at `docs/APP_AUDIT_2026-12-30.md`; confirmed defects U-064 through U-071 logged in `docs/USER_BUG_LIST.md`. Fix waves await user assignment. |
-| AUDIT-FIXES | IN PROGRESS | Devin slot 4 | Implement confirmed audit defects U-064–U-071 in isolated worktree, add regression tests, integrate after foreign home lane settles, then run full gate. |
+| OPS-GATE | DONE 2026-12-30 | Devin slot 4 | Full gate at app `92a2ed9` after audit-fix integration: `flutter analyze` zero issues, `flutter test --concurrency=2` 1380/1380 passed in 5m19s. |
+| APP-AUDIT | DONE 2026-12-30 | Devin slot 4 | Read-only full-app audit documented at `docs/APP_AUDIT_2026-12-30.md`; confirmed defects U-064 through U-071 are now fixed under AUDIT-FIXES. |
+| AUDIT-FIXES | DONE 2026-12-30 | Devin slot 4 | U-064 through U-071 implemented and integrated in app `92a2ed9`. Focused reconciliation suite 114/114, analyzer zero, full suite 1380/1380. Worktree and branch cleaned up. |
 | OPS-RELEASE-ARTIFACT | OPEN — user decision | user | Decide whether to copy/publish a current v4.x arm64 APK. Existing release archive stops at v3.9.0. |
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
 | THEME-REBORN | DONE except row-20 eyeball | Devin slot 2 | All workstream rows closed 2026-12-30: WS-COV + T6 + WS-PL 16-19 landed (component contrast harness, leakage guard with 7 real fixes, polish matrix doc, fork-frame pin). Row 20 implementation done (glyph-emblem splash fallback); home/version-plate per-theme tuning superseded by fixed-home user direction. Only the user eyeball review remains. |
@@ -73,6 +71,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 
 | Time | Lane | Handoff |
 |---|---|---|
+| 2026-12-30 17:35 | Audit-fix closeout (slot 4) | U-064 through U-071 landed in app master `92a2ed9`: curated particle identity ownership, wiki contrast/error/canonical fixes, custom wallpaper containment, fixed-step tap sparkles, BG Lab touch targets. Verification: analyzer zero, focused reconciliation 114/114, full suite 1380/1380 in 5m19s. First overlapping full run hit only the two known CPU-contention perf measurements while slot 2 was finishing; those tests passed standalone 17/17 and the quiet rerun was green. Live wiki.gg probes confirmed the three canonical targets. Slot released, isolated worktree and branch removed. |
 | 2026-12-30 17:45 | Bughunt closeout (slot 2, released) | Post-implementation bughunt, all with proof: (1) form-mode bands verified exact against `Gun.getDynamicDps` internals (Gunderfury 1-19/20-29/30-39/40-49/50-59/60, Triple 3 forms, Evolver 6 stages, Shellegun 3 modes); (2) leakage guard mutation-proven — raw-white probe file trips it, removal passes; (3) exact-name matching of the form-aware five verified against guns.json; (4) empty-loadout DPS capsule renders dimmed dash, no sprite; (5) always-on DPS logic dedupes correctly when user-pinned; (6) overflow probes at 320x568 + 1.4x text scaling clean for char-select (all pages) and breakdown (expanded armory, 6 guns incl. all form-aware, scrolled); (7) haptics verified on BACK/PICK/icon-strip. KNOWN LIMITATION documented for future lanes: `RunProvider.gunDps` is slot-blind — form-state trackers (gunderfury/triple/evolver/shellegun/chamber) are run-scoped singletons, so coop-owned form-aware guns read the shared tracker state. Pre-existing architecture, surfaced now that the paradox panel shows per-slot DPS; directly relevant to LEB-CROSSPLAYER when that lane opens. Full gate: analyze zero, 1350/1350. Slot 2 released; queue empty. |
 | 2026-12-30 17:10 | Theme polish closeout (slot 2) | WS-PL rows 17-19 closed via `docs/THEME_POLISH_MATRIX.md` audit (root repo): font pairings exact-match plan, avatar frames verified + fork-inheritance pinned (`avatarFrameId` parity test), number matrix locked, deviations reconciled (Toxic Vespers glyph split stands, Field Manual headline deepening documented). WS-COV-16 closed: component-level contrast pins across THE SIX (chip composite labels, border/divider visibility floors, stat-group accents) + `theme_leakage_guard_test.dart` regression tripwire — writing it caught 7 real sweep survivors (dashboard inactive dimming, disabled button fill), all fixed same pass. Row 20 implementation: glyph-emblem splash fallback in settings strip; per-theme home tuning superseded by fixed-home user direction. Perf-test full-suite flakes confirmed CPU-contention noise (pass standalone). THEME-REBORN is now done except the user eyeball. |
 | 2026-12-30 15:36 | Home correction | User follow-up landed in app `7f9087c`: Ammonomicon restored; fixed menu is Local Run, Multiplayer where supported, Themes, Ammonomicon, with Continue still conditional. Rat Gym removed from home. Targeted `main_menu_test` 12/12 green including 320x568 budget viewport; full gate not rerun because foreign active-run header WIP is dirty in the main checkout. |

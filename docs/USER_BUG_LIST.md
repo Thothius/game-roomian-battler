@@ -61,6 +61,10 @@
   but the current default/spec mismatch is not.
 - **Fix direction:** define theme-default versus user-override ownership, then
   test the actual resolved render config.
+- **Status:** FIXED 2026-12-30 in app `f4e756b`; integrated through
+  `92a2ed9`. Auto theme identity, explicit shape overrides, editor controls,
+  JSON round-trip, and legacy v1 migration are regression-pinned. Archive at
+  next periodic cleanup.
 
 ### U-065 — Live wiki reader is unreadable in Field Manual
 
@@ -75,6 +79,10 @@
   is approximately 1.0:1 (about 1.09:1 against lifted cream `#F7F2E6`).
 - **Fix direction:** derive reader text/hairline colors from theme
   on-surface/border tokens and pin all six themes in a contrast regression.
+- **Status:** FIXED 2026-12-30 in app `1edf115`; integrated through
+  `92a2ed9`. Live reader colors now derive from each theme and pass
+  body/hairline contrast on card and scaffold surfaces across all six themes.
+  Archive at next periodic cleanup.
 
 ### U-066 — Offline rich wiki reference colors fail contrast on Field Manual
 
@@ -88,6 +96,10 @@
   ≈2.25:1; all far below WCAG AA 4.5:1.
 - **Fix direction:** make reference colors theme-aware role tokens and add
   component-level contrast tests on card and scaffold surfaces.
+- **Status:** FIXED 2026-12-30 in app `1edf115`; integrated through
+  `92a2ed9`. Semantic wiki reference colors are surface-adjusted while
+  preserving hue identity, with rendered and palette-level contrast pins.
+  Archive at next periodic cleanup.
 
 ### U-067 — Custom-theme wallpaper can leak into premade themes while the editor says Flat
 
@@ -107,6 +119,10 @@
   the editor says the background style is Flat.
 - **Fix direction:** either suppress wallpaper outside Custom or introduce an
   explicit truthful global-wallpaper setting.
+- **Status:** FIXED 2026-12-30 in app `08cdaec`; integrated through
+  `92a2ed9`. Wallpaper, gradient, and none are Custom-theme-owned states;
+  premades and suppressed menu/inspector surfaces force solid. Mounted
+  `ThemeOverlay` regression tests are green. Archive at next periodic cleanup.
 
 ### U-068 — Wiki reader malformed-response errors escape typed error UI
 
@@ -122,6 +138,10 @@
   mismatch.
 - **Fix direction:** normalize decode/payload failures to
   `WikiReaderException(kind: unknown)` and update service plus widget tests.
+- **Status:** FIXED 2026-12-30 in app `165ba96`; integrated through
+  `92a2ed9`. Transport, decode, malformed-payload, and WebView/platform
+  failures now normalize into the typed reader error contract. Archive at
+  next periodic cleanup.
 
 ### U-069 — Six item names miss live wiki pages because no canonical-title mapping exists
 
@@ -135,6 +155,10 @@
   canonical targets `C4`, `Master Round`, and `Ser Junkan`.
 - **Fix direction:** add an explicit canonical wiki-title field or mapping,
   never runtime fuzzy matching; regression-test these six.
+- **Status:** FIXED 2026-12-30 in app `165ba96`; integrated through
+  `92a2ed9`. Exact canonical titles are mapped with no fuzzy runtime matching;
+  live verification confirmed the old aliases are missingtitle and the canonical
+  targets return pages. Archive at next periodic cleanup.
 
 ### U-070 — Tap sparkle motion is frame-rate dependent
 
@@ -146,6 +170,10 @@
   elapsed-time `dt`.
 - **Fix direction:** use the same stopwatch/dt pattern as the main
   `ParticleField`.
+- **Status:** FIXED 2026-12-30 in app `4c5b6a7`; integrated through
+  `92a2ed9`. Tap sparkles now use fixed 60Hz simulation steps with 120fps,
+  30fps, ring-decay, removal, and severe-hitch regression pins. Archive at
+  next periodic cleanup.
 
 ### U-071 — BG Lab chrome controls are below the app's 40dp touch-target floor
 
@@ -156,6 +184,10 @@
   widths/heights; the app's documented minimum target is 40dp.
 - **Fix direction:** keep the visual glyphs compact but expand invisible hit
   padding to at least 40dp when BG Lab is productionized.
+- **Status:** FIXED 2026-12-30 in app `358d2b7`; integrated through
+  `92a2ed9`. Compact visual glyphs are unchanged while hit regions meet the
+  app's 40dp floor, pinned by the BG Lab widget regression. Archive at next
+  periodic cleanup.
 
 ---
 
