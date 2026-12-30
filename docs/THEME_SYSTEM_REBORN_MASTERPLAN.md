@@ -13,8 +13,7 @@
 > contrast harness passes on all six (it caught and fixed Field Manual
 > onSecondary 2.81:1, coldChamber error 4.47, neonHymn/voidLitany
 > on-accents, and deepened voidLitany secondary to 0xFFC84545), and
-> Field Manual shipped at the T6-6 flip. Remaining: T6-2 preset-index
-> surgery, COV polish rows, user showcase review.
+> Field Manual shipped at the T6-6 flip. Remaining: COV polish rows, user showcase review.
 
 ---
 
@@ -153,7 +152,7 @@ deliberate monochrome outlier for purists.
 ### WS-T6 · the six-theme system
 1. ✅ DONE 2026-12-30 — **Implement the six flairs** — full ThemeFlair identity per §2
    (palette, radii, glyph, number styling, fonts, frames).
-2. ◐ PARTIAL 2026-12-30 — **Excise the 53 legacy modes** (curation kits + particle defaults + ThemeRemix dead class excised; remaining: 22 orphan particle-preset enum values need v4 index migration surgery — deliberate, not hygiene) — enum cut plus every dead reference:
+2. ✅ DONE 2026-12-30 — **Excise the 53 legacy modes + T6-2 preset surgery** (curation kits + particle defaults + ThemeRemix dead class excised; 22 orphan ParticlePresets cut 30→8 with v4→v5 index migration — kept presets keep identity, orphans land on gungeonDust auto) — enum cut plus every dead reference:
    curation tables, particle defaults, splash art pairing, avatar frames.
 3. ✅ DONE 2026-12-30 — **Legacy migration** — persisted theme indices map to nearest of the
    six (or custom where the user had forked); migration matrix pinned
