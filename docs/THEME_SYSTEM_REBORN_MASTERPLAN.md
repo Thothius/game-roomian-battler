@@ -286,8 +286,14 @@ deliberate monochrome outlier for purists.
     stands over plan `✜`), Field Manual headline deepened `#B0791F`→
     `#8A5A10` for paper contrast (plan is stale), Cold Chamber w600
     clinical register.
-20. **OPEN — Showcase pass** — home menu, version plate, and splash
-    pairing re-tuned to shine in each visible theme; user eyeball review.
+20. **◐ IMPLEMENTATION DONE — eyeball user** — **Showcase pass.** Scope
+    reality-checked against the fixed-home decision (user direction
+    2026-12-30): home menu + version plate are deliberately Brass Oath
+    identity regardless of active theme, so per-theme tuning there is
+    superseded. The splash surface (settings status strip) gained the
+    glyph-emblem fallback — themes without literal art now show their
+    own glyph glowing in primary instead of a bare gradient. Remaining:
+    user eyeball review on device.
 
 ## Part 5 — sequencing
 
