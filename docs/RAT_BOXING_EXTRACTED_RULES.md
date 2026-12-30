@@ -162,6 +162,51 @@ estimates wherever they conflict.
 13. Dodge directionality: wrong-way dodge into hooks, right-way (matching-side) dodge into uppercuts.
 14. Input buffer 100ms (the real game already does this — match it in the "1:1" preset).
 
+
+## 16. Player-side mechanics — DEEP DIG 2026-12-30 (PunchoutPlayerController)
+
+### Defense durations — FIXED tap-activated, NOT hold (validates the mobile adaptation!)
+- Inputs are edge-triggered timestamps consumed within InputBufferTime (0.1s) — no hold-to-defend anywhere.
+- **Duck: 0.7s fixed** (convict_duck 10fps ×7, plays once). Punch-cancel allowed at frame 6+ (600ms in).
+- **Dodge: 0.4s fixed** (10fps ×4).
+- **Block: 0.6s fixed** (10fps ×6, plays once). Blocking is a timed commitment, same as ducking.
+- Player hitstun: **0.417s lockout** (convict_hit 12fps ×5) — inputs dead during it.
+
+### Offense gating — the chain cadence rules
+- Punches/super only fire from **idle or block** states — never mid-dodge, never mid-punch, never early-duck.
+- Player punch anim: **12fps ×3 = 250ms total**, damage frame 1 (83ms). Max chain cadence ≈ 4 punches/sec.
+- Punching a blocking or CanBeHit-false rat = whiff +1 exhaust (punch_miss anim); punching a far-away rat = punch_miss_far.
+- **Chain sustain window: each hit must land within the rat's 600ms hit-reaction anim** (rat_hit 10fps ×6) or HitState completes and he recovers — the chain is hit-resetting, not a flat opening. At 250ms cadence a clean chain has ~350ms slack per hit.
+- Input buffer 0.1s means the next punch can be queued in the last 100ms of the current one — no dead frames needed.
+
+### Blocked attacks disable counters
+- PlayerBlockState.Bonk() sets `opponent.state.WasBlocked = true` — and PunchState.CanBeHit requires `!WasBlocked`. **If you block his punch, you cannot counter-hit it even inside the parry window.** Blocking is safe but forgoes offense — the core risk/reward tension.
+
+### Exhaust — exact
+- ExhaustState: **3 cycles × 1.0s anim = ~3.0s total** (ExhaustCycles getter = 3; convict_exhaust 4fps ×4 wrap-loop). Cheese counter override plays it for exactly 1.45s instead.
+- Triggers only when the player reaches idle (`state == null && CurrentExhaust >= MaxExhaust`).
+- On ExhaustState.Stop: CurrentExhaust resets to 0.
+- **Mercy rule: taking a hit resets CurrentExhaust to 0** (in player Hit()).
+
+### Super activation
+- Requires idle/block state + Stars > 0; consumes ALL stars immediately on activation, before the hit lands.
+- PlayerSuperState pauses the rat's animators during the cinematic — the world freezes for the super.
+
+### Death/timeout flavor
+- Player death: 0.25× slow-mo, DeathState, rat plays WinState.
+- Timer at 0: the mech clock literally plays an "explode" animation; timer only counts while the rat lives and hasn't won.
+
+## 17. Engine fidelity corrections queued from the deep dig (R4/R5 pass)
+
+1. Chain sustain should be per-hit 600ms reset windows, not flat openingWindowMs — chain cadence becomes a real skill.
+2. Defense windows to exact values: duck 700 (was 500), dodge 400 (was 450), block 600 (was 800).
+3. Player hitstun 417ms lockout state (currently only the cheese retaliation stuns).
+4. Exhaust duration ~3000ms (was 2000).
+5. Punch-cadence modeling: min ~250ms between punches, input buffer 100ms — currently punches are instant-input.
+6. Blocked-then-countered rule: blocking his attack should disable the counter-hit on that attack (WasBlocked).
+7. Reactive AI for full-fight: rat blocks in response to player punches, counter-punches supers (§10).
+8. Stochastic weighted attack selection replaces scripted cycle in full-fight mode (§10).
+
 ## 15. Resolved since first pass
 
 - Box return damage: **ReturnDamage = 20f** (4 punches worth — worth practicing!).
