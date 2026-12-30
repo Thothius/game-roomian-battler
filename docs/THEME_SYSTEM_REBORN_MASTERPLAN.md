@@ -132,26 +132,26 @@ deliberate monochrome outlier for purists.
 ## Part 4 — The 20-item work list
 
 ### WS-T6 · the six-theme system
-1. **Implement the six flairs** — full ThemeFlair identity per §2
+1. ✅ DONE 2026-12-30 — **Implement the six flairs** — full ThemeFlair identity per §2
    (palette, radii, glyph, number styling, fonts, frames).
-2. **Excise the 46 legacy modes** — enum cut plus every dead reference:
+2. ◐ PARTIAL 2026-12-30 — **Excise the 46 legacy modes** (curation kits + particle defaults + ThemeRemix dead class excised; remaining: 22 orphan particle-preset enum values need v4 index migration surgery — deliberate, not hygiene) — enum cut plus every dead reference:
    curation tables, particle defaults, splash art pairing, avatar frames.
-3. **Legacy migration** — persisted theme indices map to nearest of the
+3. ✅ DONE 2026-12-30 — **Legacy migration** — persisted theme indices map to nearest of the
    six (or custom where the user had forked); migration matrix pinned
    computationally like the particle-preset audit.
-4. **Per-theme atmosphere curation** — particle/ambient/liquid/shader/
+4. ✅ DONE 2026-12-30 — **Per-theme atmosphere curation** (kits composed with T6-1: particles/schema/glow/shader per theme) — particle/ambient/liquid/shader/
    glow pairings per §2 — the out-of-box feel of each theme.
-5. **Theme picker rebuild** — visual cards with live swatch strips and
+5. ✅ DONE 2026-12-30 — **Theme picker rebuild** — visual cards with live swatch strips and
    a one-line vibe, replacing the endless list.
 6. **Field Manual inversion** — ink-on-paper token logic; the light
    theme ships only when its contrast harness passes (depends on C-2).
 
 ### WS-CS · color schemas
-7. **Compose + verify the twelve** — implement as data, contrast harness
+7. ✅ DONE 2026-12-30 — **Compose + verify the twelve** — implement as data, contrast harness
    (primary/secondary/headline on card ≥ 4.0, headline on scaffold ≥ 4.5).
-8. **Schema picker in Theme Creator** — swatch cards in the colors tab,
+8. ✅ DONE 2026-12-30 — **Schema picker in Theme Creator** — swatch cards in the colors tab,
    one-tap apply, live mock update.
-9. **Fork-copy semantics** — applying a schema copies colors into the
+9. ✅ DONE 2026-12-30 — **Fork-copy semantics** — applying a schema copies colors into the
    fork; subsequent individual edits win. Pinned by test.
 
 ### WS-COV · coverage (customization reaches EVERYTHING)
