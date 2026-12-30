@@ -21,8 +21,8 @@ These describe live or currently relevant work:
 | File | Current use |
 |---|---|
 | `THEME_SYSTEM_REBORN_MASTERPLAN.md` | Active Theme Reborn scope, status, and remaining coverage/Field Manual work. |
-| `RAT_BOXING_MINIGAME_PLAN.md` | Product/architecture plan for Rat Gym; now partly implemented and kept updated. |
-| `RAT_BOXING_EXTRACTED_RULES.md` | Decompiled Resourceful Rat mechanics evidence and implementation truth. |
+| `RAT_BOXING_MINIGAME_PLAN.md` | Current Rat Gym implementation reference, fidelity errata, and remaining roadmap. |
+| `RAT_BOXING_EXTRACTED_RULES.md` | Decompiled Resourceful Rat mechanics evidence, adaptations, and conformance gaps. |
 | `WALLPAPER_PROMPTS.md` | Canonical plaintext wallpaper-generation prompts. |
 
 ## Reference documents
@@ -51,6 +51,8 @@ Notable archived material:
 |---|---|
 | `archive/AGENT_STATUS_2026-12-30_pre-consolidation.md` | Full old append-only board and session-log history. |
 | `archive/USER_BUG_LIST_resolved_2026-12-30.md` | Resolved bug history with fix SHAs. |
+| `archive/RAT_BOXING_MINIGAME_PLAN_preimplementation_2026-12-30.md` | Original pre-decompile Rat Gym research plan, including superseded estimates. |
+| `archive/RAT_BOXING_EXTRACTED_RULES_pre-reconciliation_2026-12-30.md` | Original extraction dump before editorial reconciliation. |
 | `archive/NEXT_STEPS_MASTERPLAN.md` | Parked future ideas, including online co-op mod context. |
 | `archive/MP_HARDENING_PLAN.md` | Completed multiplayer hardening decisions and threat-model context. |
 | `archive/THEME_CREATOR_DESIGN.md` | Historical design spec for the now-implemented Theme Creator. |

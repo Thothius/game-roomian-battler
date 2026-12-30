@@ -5,6 +5,12 @@
 > premade color schemas for users who don't want to hand-pick.
 > Artistic direction: **gun-cult liturgical × military precision** —
 > the naming register of a religion that worships guns.
+>
+> Implementation status updated 2026-12-30 after the first landed batch:
+> T6-1, T6-3, T6-4, T6-5, WS-CS, and the palette-level contrast pins are
+> committed in the app. THE SIX exist in the enum; five dark themes plus
+> custom are visible, while Field Manual remains hidden until light-surface
+> coverage is safe. WS-COV is the remaining critical path.
 
 ---
 
@@ -13,10 +19,19 @@
 - **46 theme modes today**, with literal duplicates: Resourceful Rat ×2,
   The Breach ×2, Bullet Hell ×2, The Oubliette ×2, Unicorn ×4. Nobody can
   curate 46 themes; quality diluted across copies.
-- **487 hardcoded `Color(0xFF…` sites** in screens/widgets + **656
-  white/white70 text sites** — customization visually "works" on main
-  surfaces but the app's deep surfaces (dialogs, meters, chips, sheets,
-  MP UI) ignore it. Every dark-assumption also blocks a light theme.
+- **Coverage is still the blocker.** Census rerun 2026-12-30 against the
+  post-implementation `lib/` tree: 1,426 raw `Color(0xFF…` literals across
+  65 files, but 1,021 of those live in theme/particle/token definition
+  files rather than UI bypasses. Outside those definition files there are
+  405 literals; after excluding fixed game/art identity candidates
+  (quality/elemental colors, avatar-frame art data, dice colors, ratbox
+  renderer colors), about **255 semantic-triage candidates** remain. For
+  white ink, the narrow `TextStyle(color: Colors.white…)` census is
+  **265 candidate sites** after the same fixed/art exclusions; the broad
+  `Colors.white/white70` any-use count is 619 but includes borders,
+  effects, and non-text uses. These are classifier inputs, not exact bug
+  counts — use them as the starting inventory and re-run the census when
+  claiming progress.
 - No middle path between "pick a premade" and "hand-tune 12+ colors in
   the fork editor" — the premade schemas fill exactly that gap.
 
@@ -99,8 +114,8 @@ palette, radii, glyph, number styling, font pairing, atmosphere pairing.
 - font: **Special Elite** single-voice — typewritten regulation issue;
   field manuals were literally typed (already bundled)
 - atmosphere: NONE by default — paper doesn't glow; particles disabled
-- ⚠ the hard one — depends on the white-text sweep (item C-2). Ships
-  last, behind the coverage gate.
+- ⚠ the hard one — depends on the white-text sweep (work item 11).
+  Ships last, behind the coverage gate.
 
 ## Part 3 — THE TWELVE premade color schemas
 
@@ -143,8 +158,10 @@ deliberate monochrome outlier for purists.
    glow pairings per §2 — the out-of-box feel of each theme.
 5. ✅ DONE 2026-12-30 — **Theme picker rebuild** — visual cards with live swatch strips and
    a one-line vibe, replacing the endless list.
-6. **Field Manual inversion** — ink-on-paper token logic; the light
-   theme ships only when its contrast harness passes (depends on C-2).
+6. **BLOCKED/OPEN — Field Manual inversion** — ink-on-paper token logic;
+   the light theme ships only when the white sweep (item 11) and
+   light-surface contrast checks make it safe. It already exists in the
+   enum and palette tests but stays out of the picker.
 
 ### WS-CS · color schemas
 7. ✅ DONE 2026-12-30 — **Compose + verify the twelve** — implement as data, contrast harness
@@ -155,37 +172,52 @@ deliberate monochrome outlier for purists.
    fork; subsequent individual edits win. Pinned by test.
 
 ### WS-COV · coverage (customization reaches EVERYTHING)
-10. **Hardcoded-color triage** — the 487 `Color(0xFF` sites: classify
-    semantic-vs-fixed (chest quality colors, rarity accents stay fixed
-    by design); convert everything thematic to flair tokens.
-11. **The white sweep** — 656 white/white70 text sites → onSurface/
-    themed opacity tokens. This is the light-theme blocker.
+10. **OPEN — Hardcoded-color triage** — start from the 2026-12-30 census:
+    405 literals outside definition files, about 255 semantic-triage
+    candidates after fixed game/art exclusions. Classify semantic-vs-fixed
+    (chest quality colors, rarity accents, true game-art palettes stay
+    fixed by design); convert everything thematic to flair tokens.
+11. **OPEN — The white sweep** — start from the 2026-12-30 census: 265
+    narrow `TextStyle(color: Colors.white…)` candidates after fixed/art
+    exclusions. Convert text ink to onSurface/themed opacity tokens. This
+    is the Field Manual light-theme blocker.
 12. **Dialogs, sheets, snackbars** — every overlay surface themed
     (several already partial; finish the species).
-13. **MP/paradox surfaces parity** — lobby, paradox bar, emote/dice UI.
+13. **MP surfaces parity** — connect, lobby, dice, reconnect chrome, and
+    shared-run UI. ParadoxBar, emote UI, and chat are retired and must not
+    be restored as coverage targets.
 14. **Periodic tiles + dashboards** — deep audit of the highest-
     traffic widgets for bypassed tokens.
 15. **Meters/bars/charts** — stat bars, DPS readouts, synergy graphs:
     semantic accent tokens, theme-aware.
-16. **Contrast regression harness** — automated across all six themes:
-    primary-on-card, text-on-scaffold, chip borders visible per theme.
+16. **◐ PARTIAL — Contrast regression harness** — palette-level pins now
+    exist across THE SIX (`theme_six_contrast_test.dart`) plus the picker
+    audit and schema tests. Remaining: surface/component coverage, chip
+    border visibility, and automated light-surface leakage checks.
 
 ### WS-PL · polish & finishing
-17. **Font pairing finalization** — verify the §2 pairings render well
-    at small sizes; adjust weights per theme.
-18. **Avatar frame pairing** — one signature frame per theme.
-19. **Number-styling matrix** — tabular/italic/sparkle/glow intent per
-    theme locked + documented (some already sketched in §2).
-20. **Showcase pass** — home menu, version plate, and splash pairing
-    re-tuned to shine in each of the six; user eyeball review.
+17. **OPEN — Font pairing finalization** — verify the §2 pairings render
+    well at small sizes on-device; adjust weights per theme. Document any
+    deliberate deviations from the masterplan instead of letting code and
+    plan drift.
+18. **OPEN — Avatar frame pairing** — one signature frame per visible
+    theme; verify custom forks inherit sanely.
+19. **OPEN — Number-styling matrix** — tabular/italic/sparkle/glow intent
+    per theme locked + documented. Reconcile implementation deviations
+    (for example Toxic Vespers' glyph/glow details) as deliberate design
+    decisions or correct them.
+20. **OPEN — Showcase pass** — home menu, version plate, and splash
+    pairing re-tuned to shine in each visible theme; user eyeball review.
 
 ## Part 5 — sequencing
 
-C-10/C-11 (coverage sweeps) enable everything downstream and carry no
-design risk → start there. T6-1..5 is the creative core, independent
-of coverage. T6-6 (Field Manual) gates on C-11. CS can ship any time
-after T6-1 lands the fork architecture familiarity. Suggested order:
-**10 → 11 → 1 → 2 → 3 → 7 → 8/9 → 4 → 5 → 12–16 → 17–20 → 6.**
+As of 2026-12-30 the creative core is already committed: T6-1, T6-3,
+T6-4, T6-5, and WS-CS. Remaining sequencing should therefore be practical,
+not the original pre-implementation order: **10/11 coverage sweeps →
+12–15 surface parity → 16 component-level contrast harness → 17–19 polish
+matrixes → 6 Field Manual visibility → 20 user showcase review.** T6-2
+continues in parallel as careful preset-index migration surgery, not as
+casual deletion of backward-compatible enum inventory.
 
 ---
 *Creative direction, naming, and all compositions: agent initiative per
