@@ -52,7 +52,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | BG-LAB | DONE 2026-12-30 — pieces productionization incoming | user-assigned agent incoming | Session-only quarter-res prototype landed at app `197a5fa`. New lane: complete animated backgrounds from pieces (persistence/production polish). |
 | CUSTOM-UX | PARKED | user-scheduled | Dedicated customization UX overhaul session: color/font picking, real-context preview, compact controls, liquids reconsideration, paintbrush in/out preview idea. |
 | AVATAR-VARIANTS | BLOCKED | user | Waiting for user's avatar index and GemGem/pipeline access. |
-| FINAL-VERDICTS | OPEN — legwork Devin slot 2, verdict user | Devin slot 2 / user | Build-or-kill for run-history/career-stats and loadout-aware synergy hints. Devin prepares evidence plus recommendation; user decides. |
+| FINAL-VERDICTS | LEGWORK DONE — verdict user | user | Evidence memo at `docs/FINAL_VERDICTS_LEGWORK.md`: loadout-aware synergy hints already shipped (browse _completesFor + in-run partial panel — recommend KILL-and-document); career-stats is a genuine medium build (recommend minimal or kill). |
 | CODEX-NAV-REMAINDER | QUEUED — Devin slot 2 | Devin slot 2 | Old WS9 remainder: caching work and long-press entry decision. Re-scope against current app before implementation. |
 | ONLINE-COOP-MOD | PARKED | user/future | Reference material exists in archived planning history; no current implementation lane. |
 
