@@ -45,3 +45,6 @@ Thumbs.db
 # Local research clones + scratch artifacts (not project content)
 .research/
 wp_sheet.jpg
+
+# Extracted Enter the Gungeon game assets (copyrighted - never commit)
+etg-extract/
