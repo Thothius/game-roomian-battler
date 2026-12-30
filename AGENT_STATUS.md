@@ -23,7 +23,7 @@ Snapshot refreshed: **2026-12-30 13:01 FLEST** at BG Lab closeout.
 | Slot | Agent / owner | Status | Heartbeat | Working on | Last known commit |
 |---|---|---|---|---|---|
 | 1 VISUAL | none | idle after BG Lab closeout | — | — | app `197a5fa` |
-| 2 CORE | none | idle after documented closeout | — | — | root `eeb6b7b` |
+| 2 CORE | Devin theme/coverage session | active | 2026-12-30 13:30 | WS-COV coverage grind → Field Manual → home redesign → codex-nav → verdict legwork | app `197a5fa` |
 | 3 PARALLEL | none | idle after consolidation closeout | — | documentation and board consolidation complete | root `30ae163` |
 | 4 SUPPORT | none | idle after documented closeout | — | Rat Gym lane closed — see RATBOX row for pickup | app `16c6aab` |
 
@@ -33,7 +33,8 @@ Rules: only four slots. Continuing agents must keep their own row, heartbeat, an
 
 | Owner | Status | Files / scope | Notes |
 |---|---|---|---|
-| none | — | — | no active file locks |
+| Devin slot 2 (theme/coverage) | active | `gungeon_mate/lib/screens/**`, `gungeon_mate/lib/widgets/**`, `gungeon_mate/lib/services/theme*/**`, `gungeon_mate/lib/services/app_theme.dart`, `gungeon_mate/test/theme*/**`, `gungeon_mate/test/widget/theme*/**` | WS-COV token conversions only — no structural/layout changes; color/text token swaps + test updates. Excluded foreign lanes: `lib/services/ratbox/**`, `lib/widgets/ratbox/**`, `lib/screens/rat_boxing_screen.dart`, `test/rat_*`, `lib/widgets/bg_lab/**`, `lib/screens/bg_lab_screen.dart`, `assets/images/bg_lab/**`, `tools/build_bg_lab_assets.py` |
+| Devin slot 2 (theme/coverage) | active shared-file caution | `gungeon_mate/lib/screens/main_menu_screen.dart`, `gungeon_mate/lib/screens/home_screen.dart`, `gungeon_mate/lib/widgets/theme_overlay.dart` | BG-pieces agent may also touch these for animated backgrounds — coordinate before structural edits; token-only conversions are low-risk |
 
 Any new dirty or untracked file not listed here is foreign by default. Do not stage it. Use explicit paths for all commits. Released lanes are recorded under Recent handoffs rather than kept as active locks.
 
@@ -45,14 +46,14 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | OPS-GATE | DONE 2026-12-30 | Devin BG Lab slot 1 | Full gate at app `197a5fa`: `flutter analyze` zero issues, `flutter test --concurrency=2` 1345/1345 passed in 3m14s. Reopen before next release or after the next broad feature merge. |
 | OPS-RELEASE-ARTIFACT | OPEN — user decision | user | Decide whether to copy/publish a current v4.x arm64 APK. Existing release archive stops at v3.9.0. |
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
-| THEME-REBORN | IN PROGRESS | unassigned / next CORE | T6-1, T6-3, T6-4, T6-5 and WS-CS are committed; T6-2 partial. Next: coverage grind, preset-migration surgery, remaining debris excise, Field Manual after light-surface contrast coverage. |
-| RATBOX | READY FOR PICKUP | next free slot | Engine and sprite renderer are committed through app `d21c457`; U-063 fidelity errata fixed and pinned (83/83 ratbox tests green). Next: run the on-device feel pass (demo package + sideload instructions at gitignored `ratbox-demo/`), then follow the ordered polish/ungate roadmap in `docs/RAT_BOXING_MINIGAME_PLAN.md` §8. |
-| HOME-REDESIGN | OPEN | unassigned | Redesign floating background clutter, menu item placement, and CONTINUE placement. Do not confuse Rat Gym entry work or BG Lab with this broader redesign. |
-| BG-LAB | DONE 2026-12-30 | Devin BG Lab session slot 1 | Session-only quarter-res prototype landed at app `197a5fa`: fullscreen mixer, home entry, ThemeOverlay isolation, 25 processed WebP assets, analyzer zero, full suite 1345/1345. Follow-up only after user visual review. |
+| THEME-REBORN | IN PROGRESS | Devin slot 2 | T6-1, T6-3, T6-4, T6-5 and WS-CS committed through app `2952b77`; T6-2 partial. Active: WS-COV census/triage first, then conversions, white sweep, Field Manual flip, preset surgery, polish rows. |
+| RATBOX | READY FOR PICKUP | user-assigned agent incoming | Engine and sprite renderer committed through app `d21c457`; U-063 fidelity errata fixed and pinned (83/83 ratbox tests green). Next: on-device feel pass (demo package at gitignored `ratbox-demo/`), then polish/ungate roadmap in `docs/RAT_BOXING_MINIGAME_PLAN.md` §8. |
+| HOME-REDESIGN | QUEUED — Devin slot 2 | Devin slot 2 | Redesign floating background clutter, menu item placement, and CONTINUE placement. Sequenced after WS-COV; must coordinate with incoming BG-pieces agent on shared home/menu surfaces. |
+| BG-LAB | DONE 2026-12-30 — pieces productionization incoming | user-assigned agent incoming | Session-only quarter-res prototype landed at app `197a5fa`. New lane: complete animated backgrounds from pieces (persistence/production polish). |
 | CUSTOM-UX | PARKED | user-scheduled | Dedicated customization UX overhaul session: color/font picking, real-context preview, compact controls, liquids reconsideration, paintbrush in/out preview idea. |
 | AVATAR-VARIANTS | BLOCKED | user | Waiting for user's avatar index and GemGem/pipeline access. |
-| FINAL-VERDICTS | OPEN — user decision | user | Decide build-or-kill for run-history/career-stats and loadout-aware synergy hints. |
-| CODEX-NAV-REMAINDER | OPEN | unassigned | Old WS9 remainder: caching work and long-press entry decision. Re-scope against current app before implementation. |
+| FINAL-VERDICTS | OPEN — legwork Devin slot 2, verdict user | Devin slot 2 / user | Build-or-kill for run-history/career-stats and loadout-aware synergy hints. Devin prepares evidence plus recommendation; user decides. |
+| CODEX-NAV-REMAINDER | QUEUED — Devin slot 2 | Devin slot 2 | Old WS9 remainder: caching work and long-press entry decision. Re-scope against current app before implementation. |
 | ONLINE-COOP-MOD | PARKED | user/future | Reference material exists in archived planning history; no current implementation lane. |
 
 ## User decisions needed
