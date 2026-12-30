@@ -48,7 +48,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | OPS-RELEASE-ARTIFACT | OPEN — user decision | user | Decide whether to copy/publish a current v4.x arm64 APK. Existing release archive stops at v3.9.0. |
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
 | THEME-REBORN | IN PROGRESS | unassigned / next CORE | T6-1, T6-3, T6-4, T6-5 and WS-CS are committed; T6-2 partial. Next: coverage grind, preset-migration surgery, remaining debris excise, Field Manual after light-surface contrast coverage. |
-| RATBOX | READY FOR PICKUP | next free slot | Engine and sprite renderer are committed through app `16c6aab`. First fix U-063 fidelity errata, then run the on-device feel pass and follow the ordered polish/ungate roadmap in `docs/RAT_BOXING_MINIGAME_PLAN.md` §8. |
+| RATBOX | READY FOR PICKUP | next free slot | Engine and sprite renderer are committed through app `d21c457`; U-063 fidelity errata fixed and pinned (83/83 ratbox tests green). Next: run the on-device feel pass (demo package + sideload instructions at gitignored `ratbox-demo/`), then follow the ordered polish/ungate roadmap in `docs/RAT_BOXING_MINIGAME_PLAN.md` §8. |
 | HOME-REDESIGN | OPEN | unassigned | Redesign floating background clutter, menu item placement, and CONTINUE placement. Do not confuse Rat Gym entry work or BG Lab with this broader redesign. |
 | BG-LAB | IN PROGRESS | Devin BG Lab session slot 1 | Quarter-res visual prototype approved by user: fullscreen session-only mixer, top-corner home entry, no persistence or production polish. Branch `slot1-visual/bg-lab-prototype`. |
 | CUSTOM-UX | PARKED | user-scheduled | Dedicated customization UX overhaul session: color/font picking, real-context preview, compact controls, liquids reconsideration, paintbrush in/out preview idea. |
@@ -71,7 +71,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | Time | Lane | Handoff |
 |---|---|---|
 | 2026-12-30 12:17 | consolidation | Canonical docs, workflows, bug tracker, Rat/Theme specs, wallpaper prompts, app notes, and root tooling references are consolidated. Slot 3 released. Full app gate intentionally not run for this docs/tooling-only lane. |
-| 2026-12-30 closeout | Rat boxing | Lane released clean: app `16c6aab` gates the menu entry to debug builds, demo packaged at gitignored `ratbox-demo/`. U-063 fidelity fixes are the first pickup task, then device validation. |
+| 2026-12-30 closeout | Rat boxing | Lane released clean: app `16c6aab` gates the menu entry to debug builds, demo packaged at gitignored `ratbox-demo/`. U-063 landed same-day in `d21c457` — device validation is now the only gate. |
 | 2026-12-30 | Theme Reborn | App commits through `2952b77` landed THE SIX, migration matrix, schemas, and picker rebuild. Coverage work remains. |
 | 2026-12-30 | MP | App `96bc6a3` landed grace-window disconnect UX and ParadoxBar removal; grace tests now exist. |
 

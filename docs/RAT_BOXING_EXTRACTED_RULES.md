@@ -337,14 +337,16 @@ timing, player defense durations, hitstun, punch cadence/input buffering,
 chain reaction windows, exhaust behavior, stochastic attack pools,
 reactive guard, and seeded perfect-player simulations.
 
-Known extraction-backed mismatches still present at `16c6aab`:
+Extraction-backed mismatches present at `16c6aab` were corrected in
+`d21c457` (U-063) with regression pins — at `d21c457` no known
+extraction-backed mismatches remain:
 
-| Extraction fact | Engine state at `16c6aab` | Required correction |
+| Extraction fact | State at `16c6aab` | Resolution in `d21c457` |
 |---|---|---|
-| Tail whip damage 20 | engine still applies 10 | use 20 and pin regression test |
-| Box return damage 20 | engine still applies 10 (`playerPunchDamage × 2`) | use 20 and pin regression test |
-| Brass/pirouette 3★ instant-KO | `_resolveSuper` only special-cases taunt and tail whip | implement both instant-KO states |
-| Cap counts successful heals | `_healsUsedThisBar` increments when the heal attack starts | increment only when heal completes |
+| Tail whip damage 20 | engine applied 10 | `timing.tailWhipDamage = 20`, pinned |
+| Box return damage 20 | engine applied 10 (`playerPunchDamage × 2`) | `timing.boxReturnDamage = 20` flat, pinned |
+| Brass/pirouette 3★ instant-KO | `_resolveSuper` only special-cased taunt and tail whip | both instant-KO states implemented, pinned incl. 2★ boundary |
+| Cap counts successful heals | incremented when the heal attack started | increments at heal completion only; interrupted attempts free, pinned |
 
 Documented adaptations rather than mismatches:
 

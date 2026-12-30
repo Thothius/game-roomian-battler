@@ -12,7 +12,7 @@
 
 ## Open
 
-### U-063 — Rat Gym engine still mismatches four extraction-backed rules
+### U-063 — Rat Gym engine mismatched four extraction-backed rules
 
 - **Reported/confirmed:** 2026-12-30 — documentation consolidation audit.
 - **Severity:** Medium-high for a trainer: no crash, but several visible
@@ -30,9 +30,11 @@
      attempts must not consume the cap.
 - **Canonical truth:** `RAT_BOXING_EXTRACTED_RULES.md` §2, §3, §7, §8,
   and implementation conformance table §14.
-- **Status:** OPEN. Required before Rat Gym is ungated or called fully
-  faithful. Fix with focused regression pins, then rerun the ratbox tests
-  and update the RATBOX board row.
+- **Status:** FIXED 2026-12-30 in app `d21c457` — all four errata
+  corrected (tail whip 20, box return flat 20, brass/pirouette 3★
+  instant-KO, successful-only heal cap) with six regression pins in the
+  U-063 test group including the 2★ brass boundary case; 83/83 ratbox
+  suite green. Archive at next periodic cleanup.
 
 ---
 
