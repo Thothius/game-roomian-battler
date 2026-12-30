@@ -44,7 +44,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | Slug | Status | Owner | Summary / next action |
 |---|---|---|---|
 | OPS-PUSH | OPEN — user decision | user | Push/back up both repos and tags or explicitly accept local-only risk. App and root are far ahead of origin. |
-| OPS-GATE | OPEN | next free slot | Run full `flutter analyze` and `flutter test` after BG Lab lands or before the next release; record timestamped counts here. |
+| OPS-GATE | DONE 2026-12-30 | Devin Rat Gym checkup | Full gate at app `d21c457`+root `3ad0e39`: `flutter analyze` zero issues, `flutter test` 1329/1329 passed in 2m33s. Reopen after BG Lab lands or before next release. |
 | OPS-RELEASE-ARTIFACT | OPEN — user decision | user | Decide whether to copy/publish a current v4.x arm64 APK. Existing release archive stops at v3.9.0. |
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
 | THEME-REBORN | IN PROGRESS | unassigned / next CORE | T6-1, T6-3, T6-4, T6-5 and WS-CS are committed; T6-2 partial. Next: coverage grind, preset-migration surgery, remaining debris excise, Field Manual after light-surface contrast coverage. |
