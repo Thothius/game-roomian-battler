@@ -33,7 +33,18 @@ of each vertical edge. The middle horizontal band stays calm so
 overlaying interface panels remain legible. LIGHT: a single warm
 candle-glow light source implied from the bottom edge, so gold leaf
 catches fire only in the lower region and the rest falls into velvety
-brown-black shadow; no bright areas above the midpoint. PALETTE: deep
+brown-black shadow; no bright areas above the midpoint. TECHNIQUE AND LAYERING: render the filigree in three depth passes —
+far faint ghost-ornament barely visible in the upper vellum as if the
+page remembers older illuminations, mid-depth scrollwork along the
+edges in half-light, and the sharp gold-leaf foreground layer only in
+the bottom fifth; each pass doubles the contrast of the one behind it.
+The vellum grain must be visible at full size: fine fiber texture,
+faint stains, small scorched specks of powder residue scattered like
+freckles, heavier toward the bottom. Edge tolerance: nothing essential
+within the outermost eight percent of any edge — the frame may crop
+inward slightly in motion. Gold leaf should read as metal, not yellow
+paint: tight specular flecks, irregular leaf cracking, tiny shadows
+beneath raised leaf edges. PALETTE: deep
 umber, soot black, aged brass gold, muted copper, one tiny accent of
 oxblood red enamel in the knotwork. STYLE: museum-quality manuscript
 illumination crossed with dark fantasy concept art, fine brush detail,
