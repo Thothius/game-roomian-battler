@@ -270,3 +270,67 @@ value); R4+ makes it a game.
 *Research base: wiki.gg attack organizer + Steam control threads,
 2026-12-30. All mechanics above trace to those sources; all ms values
 are marked estimates pending tuning.*
+
+---
+
+## 4. Research addendum 2026-12-30 (SUPPORT — deep-dive pass)
+
+Fresh sources: TV Tropes, gameplay.tips punch-out guide, fandom wiki,
+Steam control threads. Delta over sections 1-3 — these REFINE, not
+replace, the plan:
+
+### 4.1 Hard rules the plan missed or under-specified
+
+- **Mech timer is 120s, not 180s** — TV Tropes: "the 2-minute timer
+  won't start until you punch the Rat first". Correct the constants
+  table.
+- **Star charge RESETS when the Rat lands any attack on you** (fandom
+  wiki, explicit). This is the core risk economy of the fight: banking
+  stars means staying clean. Was missing from the plan entirely.
+- **Star cap is 3** ("you can collect up to 3 super points").
+- **Combo chain exact counts** (fandom wiki): without alternating L/R
+  you land **3** hits before he guards; alternating lands **6**; after
+  the pirouette dizzy-stun a chain can reach **10**. Replaces the vague
+  "3-4 hits" estimate.
+- **Ammo Toss return cannot kill** — always leaves a sliver (already in
+  plan, re-confirmed by wiki.gg).
+
+### 4.2 Scripted phase sequences (community consensus)
+
+Punch-Out tradition holds: the Rat cycles a fixed script per sub-phase
+rather than picking randomly. First-time order reported consistently:
+
+| Sub-phase | Script cycle |
+|---|---|
+| P1 | Punch → Uppercut → Taunt |
+| P2 | Combo → Tail Whip → Lunge → Heal |
+| P3 | Pirouette → Ammo Toss → Brass Knuckles |
+
+Whether strict-cycle or weighted-random is not conclusively documented;
+the engine takes a `scriptMode` (cycle | weighted) so both are one-line
+experiments. Default: cycle — faithful to the genre and better for a
+trainer (learnable patterns are the point).
+
+### 4.3 Guard/defense nuances worth modelling
+
+- Blocking a P1 Punch or Uppercut makes the Rat go defensive
+  immediately after (he blocks your counter); blocking combo jabs does
+  NOT unless you also block the combo's uppercut finisher.
+- Ducking is strictly dominant over sidesteps for everything duckable
+  (community consensus) — but sidestep-direction rules still matter for
+  players who use them, and the trainer should teach both.
+- Casey counter confirmed by a second source: after a super-ended phase
+  (P1/P2), duck it; loot-maximizer notes: finishing a phase with a
+  super drops an extra key (cosmetic in trainer).
+
+### 4.4 Precision path when the game install lands
+
+ETG is Unity (mono). Exact constants — telegraph durations, parry
+windows, damage values, chain limits — live in `Assembly-CSharp.dll`
+as the Punch-Out controller logic. Studio already owns the toolchain:
+dnSpy/ILSpy can decompile and read the state machine directly; the
+Punch-Out manager class will name its timing fields. Extraction order:
+(1) decompile for constants + attack scripts, (2) AssetRipper for
+Punch-Out sprite sheets + mech background, (3) optionally audio blips
+if user later wants sound. This turns every *(estimate)* in the timing
+table into a verified number — do it BEFORE final tuning, not after.
