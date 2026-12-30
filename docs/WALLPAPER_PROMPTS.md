@@ -1,4 +1,4 @@
-# Wallpaper Generation Prompts — Series 1
+# Wallpaper Generation Prompts — Series 1+2
 
 Three plaintext prompts (~3000 chars each, one shared template) for
 generating interface-complementing app backgrounds. Design logic baked
@@ -160,3 +160,157 @@ readable text or runes.
 centers detail, re-roll rather than cropping — the negative space is
 the design. The bottom-density structure also survives the app's 18%
 overscan crop because nothing critical lives in the outermost 8%.*
+
+
+---
+
+## SERIES 2 — PIXEL GUNGEON: THE CHAMBERS
+
+Same interface-aware design law as series 1, but the aesthetic pivots to
+authentic pixel art in the visual language of Enter the Gungeon itself —
+chunky visible pixels, dithered gradients, limited palettes, no smooth
+painterly blending. Every scene is a real location from the game's lore.
+(Style patch for re-rolling series 1 in this look: append "Render
+everything as detailed retro pixel art, crisp individual pixels at
+roughly 200x400 logical resolution upscaled, dithered shading, limited
+palette, no anti-aliasing, no painterly blending — the authentic look
+of Enter the Gungeon's pixel art." to any series-1 prompt.)
+
+---
+
+## PROMPT 4 — KEEP OF THE LEAD LORD
+
+Detailed retro pixel art, portrait orientation 1:2 aspect ratio, crisp
+individual pixels, no anti-aliasing, no smooth blending — the authentic
+pixel-art look of Enter the Gungeon. THE SCENE: a torchlit castle
+corridor of the Keep of the Lead Lord, the first chamber of the
+Gungeon — grey-blue stone brick walls receding in forced perspective,
+tattered heraldic banners bearing the bullet sigil hanging from the
+upper walls, iron torch brackets with small pixel-flame torches at the
+left and right edges, a worn crimson carpet runner descending the
+corridor floor, stone gargoyle bullet-saints in alcoves, scattered
+brass shell casings and the occasional fallen bullet-kin helmet lying
+on the flagstones. The corridor vanishes into pure black darkness at
+its end — the unknown depth of the Gungeon itself. COMPOSITION IS
+DELIBERATE: this is a view down the length of the corridor with all
+architectural detail hugging the left and right edges of the frame;
+the central vertical band — the corridor's open floor and the dark
+vanishing depth — stays quiet, low-detail and shadowed so interface
+panels remain perfectly readable; the upper third of the frame is the
+dark vaulted ceiling, almost featureless black stone with only the
+faintest banner silhouettes. LIGHT: the only light sources are the
+edge torches — small warm amber pixel-flames casting dithered orange
+glow that dies within a few tiles, leaving the center in cool blue-grey
+shadow; no light in the upper third at all. TECHNIQUE AND LAYERING:
+render at roughly 200x400 logical pixels upscaled — large readable
+pixel clusters, 4 to 6 colors per material ramp; stone uses blue-grey
+dithered shading, torch glow uses ordered dithering that dissolves
+into darkness; depth fog as progressively darker palette ramps on
+receding bricks rather than painted haze. Edge tolerance: nothing
+essential within the outermost eight percent of any edge — the frame
+may crop inward slightly in motion. PALETTE: gunmetal blue-grey,
+stone navy, torch amber, deep crimson, brass gold accents, black.
+PAIRS WITH EFFECTS: drifting ember or dust particles read perfectly
+in the dark central band; a warm amber ambient glow extends the torch
+illusion across the whole screen; the corridor floor at the bottom
+harmonizes with liquid fills. AVOID: characters, bullet-kin faces,
+readable text on banners, bright white torches, centered focal objects,
+any smooth painterly rendering — pixels must stay crisp.
+
+---
+
+## PROMPT 5 — ABBEY OF THE TRUE GUN
+
+Detailed retro pixel art, portrait orientation 1:2 aspect ratio, crisp
+individual pixels, no anti-aliasing, no smooth blending — the authentic
+pixel-art look of Enter the Gungeon. THE SCENE: the interior chapel of
+the Abbey of the True Gun, the secret church chamber where the
+gun-cult worships — rows of dark wooden pews along the left and right
+edges leading toward a low altar shelf at the bottom of the frame;
+the altar carries a great sacred rifle laid horizontally across velvet,
+surrounded by dozens of small votive candles in brass shell-casing
+holders; tall stained-glass lancet windows flank both edges depicting
+saints with halos of bullet casings and the primordial Gun in mosaic
+pixel glass, their muted colors barely glowing; candelabra and hanging
+incense burners, scattered hymnals, a red carpet aisle down the
+center. COMPOSITION IS DELIBERATE: all worship-detail lives in the
+bottom quarter — altar, candles, the sacred gun — and along the
+edge windows; the central aisle and the entire upper two-thirds of
+the frame is the chapel's dark open air — vast, quiet, near-black,
+with only the faintest dust motes and a distant dim window glow,
+leaving enormous calm space for interface panels. LIGHT: candlelight
+is the soul of the scene — dozens of tiny warm pixel-flames clustered
+low, their combined amber glow pooling around the altar and dying
+upward into darkness within the bottom fifth; the stained glass emits
+only the dimmest jewel-toned suggestion of red, gold and violet at the
+edges; the upper air is unlit. TECHNIQUE AND LAYERING: render at
+roughly 200x400 logical pixels upscaled; candles as 2x2 pixel flames
+with single-pixel white-hot cores; candle-glow as ordered dithering in
+tight radius; stained glass as chunky mosaic pixel clusters, mostly
+shadowed; the sacred rifle rendered with loving pixel detail since it
+sits low where the eye lands last. Edge tolerance: nothing essential
+within the outermost eight percent of any edge — the frame may crop
+inward slightly in motion. PALETTE: chapel black, dark oak brown,
+candle amber, muted stained-glass ruby and violet, brass, velvet
+crimson. PAIRS WITH EFFECTS: candle-glow pairs perfectly with warm
+ambient glow effects; drifting dust or ember particles become incense
+smoke and sacred dust in the dark air; god rays layered faintly from
+the windows complete the sanctity; the altar zone harmonizes with a
+liquid fill rising like spreading candlelight. AVOID: worshippers,
+priests, faces, readable scripture text, bright daylight through
+windows, centered bright objects above the altar line, any smooth
+painterly rendering — pixels must stay crisp.
+
+---
+
+## PROMPT 6 — THE FORGE
+
+Detailed retro pixel art, portrait orientation 1:2 aspect ratio, crisp
+individual pixels, no anti-aliasing, no smooth blending — the authentic
+pixel-art look of Enter the Gungeon. THE SCENE: the heart of the
+Forge, the deepest chamber of the Gungeon where the gun that can kill
+the past was reforged — the bottom of the frame is the forge floor:
+channels of molten metal glowing bright orange-yellow running between
+dark basalt plates, massive anvils in silhouette, racks of cooling
+gun-barrel staves and half-finished rifle frames leaning against the
+walls, hanging chains and pulley hooks descending from the darkness
+above, powder kegs and brass ingot stacks; behind it all the great
+forge-mouth itself — a cathedral-sized furnace opening in the center
+bottom, radiating molten light. Above the floor line the scene becomes
+rising black smoke and darkness: the upper two-thirds of the frame is
+the forge's cavernous vertical dark — near-black smoke with only
+sparse rising embers and the faintest red underlighting on smoke
+bellies. COMPOSITION IS DELIBERATE: all detail and brightness lives in
+the bottom quarter — the forge floor and furnace mouth — with the
+glow dying rapidly upward; the smoke region is deliberately
+featureless and calm so interface panels float on near-black; the
+furnace mouth sits low and wide, partially cropped by the bottom edge
+rather than centered. LIGHT: a single immense light source — the
+molten furnace — casting strong orange-red glow across the floor
+region with hard pixel-edged light falloff; individual ember pixels
+rising sparse and dimming; no other light sources anywhere.
+TECHNIQUE AND LAYERING: render at roughly 200x400 logical pixels
+upscaled; molten metal as high-contrast yellow-white cores with
+orange dithered edges; smoke as sparse dithered dark-grey pixels on
+black, thinning upward; glow falloff as stepped palette bands rather
+than smooth gradient — authentic retro color-ramp shading. Edge
+tolerance: nothing essential within the outermost eight percent of
+any edge — the frame may crop inward slightly in motion. PALETTE:
+basalt black, dark iron grey, molten orange, ember red, yellow-white
+hot cores, faint smoke grey. PAIRS WITH EFFECTS: this background is
+built for the rising liquid tank — the fill rising from the bottom
+becomes molten metal flooding the forge floor; ember and ash
+particles are literally native to this scene and reinforce it
+perfectly; a red-orange ambient glow extends the furnace light across
+the whole interface. AVOID: blacksmith characters, the forge NPCs as
+figures, readable signage, cool blue tones, bright detail anywhere in
+the upper half, centered focal objects in open smoke, any smooth
+painterly rendering — pixels must stay crisp.
+
+---
+
+*Series 3 candidates grounded in remaining lore: Black Powder Mine
+vertical shaft descent (lanterns, powder seams), The Hollow frozen
+catacombs (bone-bullet iconography, ice), the Oubliette sewer pit,
+the Resourceful Rat's hoard, the Breach stairway entrance, Bullet Kin
+congregation scene, the Aimless Void exterior.*
