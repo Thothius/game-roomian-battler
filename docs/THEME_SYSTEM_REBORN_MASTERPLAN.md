@@ -177,10 +177,74 @@ deliberate monochrome outlier for purists.
     candidates after fixed game/art exclusions. Classify semantic-vs-fixed
     (chest quality colors, rarity accents, true game-art palettes stay
     fixed by design); convert everything thematic to flair tokens.
+
+    **Per-file verdicts (Devin slot 2, 2026-12-30 deep census — 1398 raw
+    `Color(0xFF` hits, 65 files):**
+
+    *FIXED by design — do not convert (semantic content identity):*
+    - Definition layer: `app_theme_modes.dart`, `particle_presets.dart`,
+      `theme_data_tables.dart`, `theme_custom_data.dart`,
+      `theme_flair_prefs.dart`, `tokens.dart`, `app_theme.dart`
+    - Content identity: `avatar_frame.dart` (frame catalog colors),
+      `dice_roll.dart` + `settings_sections.dart` (physical die faces),
+      `liquid_tank.dart` (named LiquidKind palettes blood/venom/umbra),
+      `run_log_entry.dart`, `multiplayer_messages.dart` (conn-status),
+      `elemental_tagger.dart`, `quiz_data.dart`, `quality_badge.dart`,
+      `contrast.dart`, `game_icon.dart` (S-ring), `codex_fav_button.dart`
+      (heart), `synergy_glow.dart` + `browse_pills.dart` +
+      `browse_screen.dart` meta pills (LEB/synergy purple identity),
+      `dash_capsules.dart` (capsule-type colors), `rich_link_text.dart` +
+      `rich_link/peek_sheets.dart` (link-category colors),
+      `quiz_answers.dart` + quiz correct/wrong + streak golds,
+      `effect_chips.dart` (status-effect categories),
+      `item_detail/header.dart` + `gun_stats.dart` + `gun_synergies_tab.dart`
+      gun-frame/S-rank/synergy accents, `inventory_list_row.dart` +
+      `periodic_tile.dart` rarity colors, `ammonomicon_screen.dart` +
+      `ammonomicon_widgets.dart` (AmmonomiconColors identity),
+      `active_run_screen.dart` Windgunner cyan banner (character identity),
+      `cool_curse_sheet.dart`/`cool_curse_screen.dart` jammed reds +
+      CURSULA orange (action identity), `themed_number.dart` FF4757 halo,
+      `ambient_field.dart` ember/plasma splits (effect-type colors,
+      already primary-lerped), `page_frame.dart` (minimalist paper flag),
+      `mp_lobby_screen.dart` + `paradox_player_panel.dart` +
+      `avatar_picker.dart` player-identity accents, `mp_reconnect_banner.dart`
+      (dark-on-bright already correct), `main.dart` ErrorWidget
+      (context-free last resort)
+    - Foreign lanes: `ratbox/*` (55 hits — Rat Gym agent),
+      `bg_lab/*` (0 hits)
+
+    *CONVERT — genuine chrome (surgical batch, ~12 sites):*
+    - `active_run_helpers.dart` layout-picker chip bg `232326` → card token
+    - `end_run_confirm_dialog.dart` fullscreen bg `08060A` → `flair.scaffold`
+    - `home_screen.dart` AlertDialog bg `1E1E22` → remove (dialogTheme
+      already themes)
+    - `wiki_reader_screen.dart` card border `2A2A30` → flair border token
+    - `character_select_screen.dart` luminance-dupe `1C1C1E`/white →
+      `colorScheme.onSurface`
+    - `huntress_dashboard.dart` panel bg `101408` → `flair.card`
+      (keep lightGreen border = Huntress identity)
+    - `periodic_tile.dart` `17150F` panel fallback → card token (verify)
+    - `quiz_session_screen.dart` `1E1E22`/`8E6F3E` card colors → tokens
+    - `mp_handlers.dart` `FFD54F` MP-event gold → `flair.headlineStat`
+    - `palette_color_sheet.dart` `16161C`/`1A1A22` creator chrome → tokens
+      (verify creator-preview semantics first)
+
+    *The real volume is the white sweep below — hex chrome is surgical.*
 11. **OPEN — The white sweep** — start from the 2026-12-30 census: 265
     narrow `TextStyle(color: Colors.white…)` candidates after fixed/art
     exclusions. Convert text ink to onSurface/themed opacity tokens. This
     is the Field Manual light-theme blocker.
+
+    **White census (Devin slot 2):** 843 raw `Colors.white*` hits.
+    Breakdown: `white`×650, `white38`×45, `white54`×42, `white70`×38,
+    `white24`×31, `white60`×20, `white12`×12, `white30`×8, `white10`×6.
+    Conversion convention already proven in `ammonomicon_widgets.dart`:
+    `final onSurface = Theme.of(context).colorScheme.onSurface;` then
+    `onSurface.withValues(alpha: X)` for dimmed/chrome uses,
+    `onSurfaceVariant` for ~0.7 secondary text. EXCEPTIONS that stay
+    white: text/icons on fixed-color semantic surfaces (rarity badges,
+    colored buttons/chips, player-identity accents, dice faces) —
+    triage per site, same FIXED/CONVERT logic as item 10.
 12. **Dialogs, sheets, snackbars** — every overlay surface themed
     (several already partial; finish the species).
 13. **MP surfaces parity** — connect, lobby, dice, reconnect chrome, and
