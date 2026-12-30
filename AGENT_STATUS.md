@@ -87,6 +87,8 @@ When done, mark status as `DONE` and move to Session Log.
 | 56 | **Push/backup decision** (standing since 2026-12-25): app ~80 / root ~56 commits unpushed INCLUDING the tagged v4.0.0 release. Every session widens the blast radius of a local disk failure. Decide: push, or accept and document the risk. | _(user decision)_ | OPEN | — |
 | 57 | **Final scope verdicts**: run-history/career-stats and loadout-aware synergy hints were deferred "not now" (2026-12-29) — wrap-up means deciding: build, or kill-and-document. Also parked: item 32 avatar variants (blocked on user's avatar index + GemGem access). | _(user decision)_ | OPEN | — |
 | 58 | **Loose-end sweep** — stash verified fully redundant (canonical content in git history via 4f92983; experience studio retired in `0bd0c11`) — drop queued for user confirm; `app_icon.png` audit CORRECTED: not dead weight — it is the flutter_launcher_icons build-time source and is NOT bundled in the APK (pubspec only bundles images subdirs). No action needed. | CORE | **DONE** | 2026-12-29 |
+| 59 | **User finds batch** (reported 2026-12-30): (1) theme preview effect parity — mock now renders liquid tank + ambient scenes layer-for-layer with ThemeOverlay; (2) browse unified filtering — tier strip + kind chips combine, FAVS chip removed per user; (3) glow kill-switch — `glowUserOff` sentinel, explicit zero no longer falls back to theme auto-glow (the "can't remove glows" bug); (4) wiki reader polish — full CSS overhaul for BOTH markup families (druid gun pages + infoboxtable item pages), pixel-art zoom, flex overflow fixes, verified against live wiki.gg in real browser. Gate 1187/1187. | CORE | **DONE** | 2026-12-30 |
+| 60 | **Rat boxing minigame — PLAN** (`docs/RAT_BOXING_MINIGAME_PLAN.md`): full mechanics research (wiki.gg attack organizer + control threads), 7-input control scheme, per-sub-phase attack table, timing constants table (estimates, tunable), drill/1:1/coach modes, no-engine pure-Dart state-machine architecture, 6 implementation phases R1–R6. **User decisions needed before build**: art direction, audio, drill-first vs full push, entry point. NO implementation yet per directive. | CORE | PLANNED | user decision |
 
 ### 10-Item Rework (2026-08-25) — see `docs/REWORK_PLAN_10_ITEMS.md` for full details
 
@@ -139,7 +141,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | **CORE (Devin)** | `ACTIVE` | User-reported finds: preview-live-effects, browse combined filters, mid-run effect clearing, wiki view polish | 2026-12-30 |
+| **Slot 2** | **CORE (Devin)** | `DONE` | Finds batch SHIPPED — gate 1187/1187, plan doc written; slot released | 2026-12-30 |
 | **Slot 3** | **PARALLEL (Devin)** | `DONE` | Stale since 2026-11-25 — P1–P3 shipped long ago (app `2503199`); the P4 ship-gate blocker resolved when v3.9.0+170 cut (see Session Log). Released in closeout sweep. | 2026-12-24 |
 | **Slot 4** | **SUPPORT (Devin)** | `DONE` | Optimization batch SHIPPED — app `58a4558`/`560cd8a`/`ee45146`+`7eebcd9`/`e4bdbcc`: split-per-abi verified (arm64 APK 43.4MB vs 112MB fat), wiki disk cache + real refresh, shareable run summary; slot released | 2026-12-29 |
 
@@ -174,11 +176,11 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Field | Value |
 |-------|-------|
 | **Branch** | `master` |
-| **Session started** | 2026-12-23 (UX overhaul masterplanning; design-lab removed; ready to take WS2 Theme Creator) |
-| **Last board update** | 2026-12-23 |
-| **Last commit** | app `4ee0b73` (design-lab removal) |
-| **Files in progress** | — planning artifacts committed; awaiting dispatch — |
-| **Uncommitted changes** | — none — | |
+| **Session ended** | 2026-12-30 — finds batch shipped |
+| **Last board update** | 2026-12-30 |
+| **Last commit** | app finds batch (browse/wiki/glow/preview) |
+| **Files in progress** | — none — |
+| **Uncommitted changes** | — none — |
 
 > **2026-12-23 session notes:** Project actually lives at `X:\Studio\Projects\GungeonMate` (docs still say `X:\GungeonMate` — stale). Entire dev toolchain (`X:\dev-cache`: flutter/android-sdk/pub/gradle) was GONE — reinstalling this session. User confirmed the 87 deleted avatar files are intentional curation — prune registry to match, do NOT restore.
 
