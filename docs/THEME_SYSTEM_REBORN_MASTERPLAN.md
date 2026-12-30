@@ -26,12 +26,24 @@ Naming register: liturgical-military — sacraments, oaths, hymns,
 litanies — because the Gungeon is a gun-church. Each is a full identity:
 palette, radii, glyph, number styling, font pairing, atmosphere pairing.
 
+> **Font constraint discovered in execution (2026-12-30):** the app
+> bundles exactly twelve fonts and `AppFontLabel.migrate()` rewrites
+> anything else on application — fonts outside the roster silently
+> become Fjalla One. THE SIX are therefore composed entirely within
+> the bundled roster (gungeon, megrim, bungee, germaniaOne, anton,
+> lilitaOne, fjallaOne, wallpoet, monoton, pressStart2p, specialElite,
+> orbitron). Bundling new families is possible but re-expands the
+> deliberately-curated picker — recompose first, bundle only if a
+> voice is truly missing.
+
 ### 1. BRASS OATH — the default
 *Hegemony regulation issue. Disciplined, warm, professional.*
 - scaffold `#14131A` · card `#1E1C26` · primary `#E0A93E` (hegemony brass)
 - secondary `#B8B3C7` (parade silver) · headlineStat `#FFD977` (shell gold)
 - radii 8 (square-shouldered) · glyph `▸` · tabular figures, no sparkle
-- font: **Rajdhani** — technical military geometry
+- font: **Fjalla One** body / **Wallpoet** headings — regulation workhorse
+  sans + engraved plaque caps (the military plaque pairing)
+  · original pick Rajdhani substituted: not in the bundled roster
 - atmosphere: gungeonDust particles, faint brass glow, no liquid
 - mood words: regulation, precision, the gungeon's own brasswork
 
@@ -40,7 +52,9 @@ palette, radii, glyph, number styling, font pairing, atmosphere pairing.
 - scaffold `#0D140F` · card `#16211A` · primary `#7FE035` (acid)
 - secondary `#4ECDA0` (venom teal) · headlineStat `#C6FF5E` (lime flare)
 - radii 16 (organic round) · glyph `✜` · slight number glow
-- font: **Righteous** — rounded but structured
+- font: **Lilita One** body / **Germania One** headings — organic chunky
+  rounds + blackletter liturgy (the vespers voice IS blackletter)
+  · original pick Righteous substituted: not in the bundled roster
 - atmosphere: venom liquid tank (low), spore-ish drifting particles
 - mood words: irradiated, monastic, glowing fontanels
 
@@ -49,7 +63,9 @@ palette, radii, glyph, number styling, font pairing, atmosphere pairing.
 - scaffold `#0E141B` · card `#17222E` · primary `#6FC3E8` (glacier)
 - secondary `#A8C8DC` (frost silver) · headlineStat `#B5E8FF` (ice white)
 - radii 6 (crisp angular) · glyph `·` · tabular, zero glow default
-- font: **ShareTechMono** — clinical instrument readouts
+- font: **Orbitron** single-voice — geometric sci-fi HUD clinicals
+  · original pick ShareTechMono substituted: roster has no tech-mono;
+  Orbitron is the clinical cold voice
 - atmosphere: ash/snow ambient at low density, no glow
 - mood words: sterile, calm, double meaning (gun chamber / cold room)
 
@@ -58,7 +74,9 @@ palette, radii, glyph, number styling, font pairing, atmosphere pairing.
 - scaffold `#150A14` · card `#241226` · primary `#FF3D9A` (hot pink)
 - secondary `#B96BE8` (electric orchid) · headlineStat `#FF7BC5` (candy)
 - radii 20 (full round) · glyph `✦` · sparkle numbers ON, italic numerals
-- font: **Audiowide** — wide neon signage
+- font: **Bungee** body / **Monoton** headings — fat arcade marquee +
+  LITERAL neon-tube script (upgraded by the substitution: Monoton is
+  neon tubing itself) · original pick Audiowide not in the roster
 - atmosphere: neon fog shader, magenta glow, sparkle particles
 - mood words: maximalist, joyful, the former-unicorn energy matured
 
@@ -67,7 +85,8 @@ palette, radii, glyph, number styling, font pairing, atmosphere pairing.
 - scaffold `#0E0A16` · card `#1A1226` · primary `#9D6FF0` (spectral violet)
 - secondary `#D05050` (jammed crimson) · headlineStat `#C9A0FF` (bright spectral)
 - radii 12 · glyph `◆` · faint violet number glow
-- font: **Megrim** — thin unsettling elegance
+- font: **Fjalla One** body / **Megrim** headings — thin wire scripture
+  over a quiet sans (Megrim was already bundled — survives as picked)
 - atmosphere: abyss ambient scene, violet glow, slow drift particles
 - mood words: heretical, whispered, the cult's own theme
 
@@ -77,7 +96,8 @@ palette, radii, glyph, number styling, font pairing, atmosphere pairing.
 - primary `#8A5A2B` (leather) · secondary `#5C5446` (ink brown)
 - headlineStat `#B0791F` (dark gold — contrast-safe on paper)
 - text ink `#1E1A14` · radii 10 · glyph `•` · tabular figures
-- font: **Rajdhani** shared with Brass Oath (the military siblings)
+- font: **Special Elite** single-voice — typewritten regulation issue;
+  field manuals were literally typed (already bundled)
 - atmosphere: NONE by default — paper doesn't glow; particles disabled
 - ⚠ the hard one — depends on the white-text sweep (item C-2). Ships
   last, behind the coverage gate.
