@@ -4,6 +4,8 @@
 > Every agent MUST update this file at session start, when switching tasks, and at session end.
 > If you're about to start work, read this file FIRST.
 
+> **CONSOLIDATION LOCK 2026-12-30:** a documentation/board consolidation session is rewriting the coordination canon now. Do not edit root docs, `AGENTS.md`, `.devin/workflows/`, or this board until the replacement lands; report urgent coordination needs to the user instead.
+
 ---
 
 ## Task Queue
