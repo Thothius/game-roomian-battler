@@ -7,22 +7,22 @@
 
 ## Read-first snapshot
 
-Snapshot refreshed: **2026-12-30 15:04 FLEST** at app-audit closeout.
+Snapshot refreshed: **2026-12-30 15:24 FLEST** at home-finalization closeout.
 
 - Project root: `X:\Studio\Projects\GungeonMate`
 - App repo: `X:\Studio\Projects\GungeonMate\gungeon_mate`
 - App version: `4.1.0+172`
-- Root repo: `master` 113 commits ahead of origin after the board-truth correction commit
-- App repo: `master` 115 commits ahead of origin
+- Root repo: `master` 115 commits ahead of origin after this board update
+- App repo: `master` 117 commits ahead of origin
 - Backup/push risk: **critical and user-owned** — almost the entire v4 line is local-only
-- Full app gate: **passed after home slice 1** — app `0a2d897`, `flutter analyze` zero issues, `flutter test` 1323/1323 passed per slot 2 closeout
+- Full app gate: **passed after fixed-home finalization** — app `bf32e13`, `flutter analyze` zero issues, `flutter test --concurrency=2` 1319/1319 passed
 - BG Lab session-only visual prototype landed in app `master` at `197a5fa`; persistence or production polish would need a fresh user-approved pass.
 
 ## Active slots
 
 | Slot | Agent / owner | Status | Heartbeat | Working on | Last known commit |
 |---|---|---|---|---|---|
-| 1 VISUAL | none | idle after BG Lab closeout | — | — | app `197a5fa` |
+| 1 VISUAL | none | idle after home-finalization closeout | — | — | app `bf32e13` |
 | 2 CORE | Devin theme/coverage session | active | 2026-12-30 14:32 | HOME-REDESIGN slice 1 landed (`0a2d897`); continuing home surfaces + queue | app `0a2d897` |
 | 3 PARALLEL | none | idle after consolidation closeout | — | documentation and board consolidation complete | root `30ae163` |
 | 4 SUPPORT | Devin audit-fix session | active | 2026-12-30 15:12 | isolated U-064–U-071 fix lane; foreign home lane untouched | app `0a2d897` base |
@@ -44,14 +44,14 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | Slug | Status | Owner | Summary / next action |
 |---|---|---|---|
 | OPS-PUSH | OPEN — user decision | user | Push/back up both repos and tags or explicitly accept local-only risk. App and root are far ahead of origin. |
-| OPS-GATE | DONE 2026-12-30 | Devin BG Lab slot 1 | Full gate at app `197a5fa`: `flutter analyze` zero issues, `flutter test --concurrency=2` 1345/1345 passed in 3m14s. Reopen before next release or after the next broad feature merge. |
+| OPS-GATE | DONE 2026-12-30 | Devin home finalization | Full gate at app `bf32e13`: `flutter analyze` zero issues, `flutter test --concurrency=2` 1319/1319 passed in 3m43s. Reopen before next release or after the next broad feature merge. |
 | APP-AUDIT | DONE 2026-12-30 | Devin slot 4 | Read-only full-app audit documented at `docs/APP_AUDIT_2026-12-30.md`; confirmed defects U-064 through U-071 logged in `docs/USER_BUG_LIST.md`. Fix waves await user assignment. |
 | AUDIT-FIXES | IN PROGRESS | Devin slot 4 | Implement confirmed audit defects U-064–U-071 in isolated worktree, add regression tests, integrate after foreign home lane settles, then run full gate. |
 | OPS-RELEASE-ARTIFACT | OPEN — user decision | user | Decide whether to copy/publish a current v4.x arm64 APK. Existing release archive stops at v3.9.0. |
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
 | THEME-REBORN | NEARLY DONE | Devin slot 2 | WS-COV + T6-2 + T6-6 all landed through app `e45241a`: white sweep, parity, six-theme contrast harness, Field Manual LIVE, 22 orphan presets excised with v4→v5 migration. Remaining: polish rows, showcase review. |
 | RATBOX | READY FOR PICKUP | user-assigned agent incoming | Engine and sprite renderer committed through app `d21c457`; U-063 fidelity errata fixed and pinned (83/83 ratbox tests green). Next: on-device feel pass (demo package at gitignored `ratbox-demo/`), then polish/ungate roadmap in `docs/RAT_BOXING_MINIGAME_PLAN.md` §8. |
-| HOME-REDESIGN | IN PROGRESS — slice 1 landed | Devin slot 2 | `0a2d897`: chrome reduction (layered logo, pinned version plate, quiet corners — theme quick-pick + settings gear off home), TOOLS grouping verified, stale quick-pick test reconciled. Remaining: floating background clutter, CONTINUE placement, BG-pieces agent coordination on shared surfaces. |
+| HOME-REDESIGN | DONE 2026-12-30 | Devin home finalization | `bf32e13`: fixed static galaxy backdrop, fixed Brass Oath home identity, uniform rows, Continue only for restored unfinished runs, Ammonomicon and BG Lab entries off home, Customization renamed Themes. |
 | BG-LAB | DONE 2026-12-30 — pieces productionization incoming | user-assigned agent incoming | Session-only quarter-res prototype landed at app `197a5fa`. New lane: complete animated backgrounds from pieces (persistence/production polish). |
 | CUSTOM-UX | PARKED | user-scheduled | Dedicated customization UX overhaul session: color/font picking, real-context preview, compact controls, liquids reconsideration, paintbrush in/out preview idea. |
 | AVATAR-VARIANTS | BLOCKED | user | Waiting for user's avatar index and GemGem/pipeline access. |
@@ -72,6 +72,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 
 | Time | Lane | Handoff |
 |---|---|---|
+| 2026-12-30 15:24 | Home finalization | Fixed-home slice landed in app `bf32e13`: static galaxy artwork, Brass Oath typography/palette independent of active theme, uniform rows, Themes label, no Ammonomicon or BG Lab home entries. Continue is only a normal row for a restored unfinished run; end-run remains in-run. Full gate green: analyze zero, 1319/1319 tests. Web visual pass at 390x844 confirmed fresh and restored-save states. |
 | 2026-12-30 15:04 | App audit (slot 4) | Read-only audit completed: `docs/APP_AUDIT_2026-12-30.md` (animated backgrounds deepest, interactive scene concepts, wiki formatting, full-app breadth) plus U-064–U-071 in the canonical bug tracker. No app code touched. Slot 4 released; fixes await user assignment. |
 | 2026-12-30 14:32 | Theme/coverage + home (slot 2) | T6-2 preset surgery landed `e45241a` (22 orphans excised, v4→v5 migration, 8 presets survive). FINAL-VERDICTS legwork memo at `docs/FINAL_VERDICTS_LEGWORK.md` (root `42c430c`) — awaiting user verdict. CODEX-NAV-REMAINDER verified already-shipped, row closed. Foreign HOME-REDESIGN WIP on main_menu reconciled + committed `0a2d897` (chrome reduction per user direction; home_screen_test quick-pick group removed). Full suite 1323/1323 green post-fix, analyze zero. Slot 4 audit lane found stale — marked idle. |
 | 2026-12-30 14:30 | Theme/coverage (slot 2) | WS-COV complete + Field Manual live at app `2c84359`: white sweep all non-excluded files, WS-COV-4 parity fixes (S-rank surfaces, popup menu, asset viewer, MP on-color picks), WS-COV-5 six-theme derived-scheme contrast harness (caught+fixed 5 real bugs), T6-6 flip. Foreign agent actively editing main_menu_screen/home — left uncommitted. particle_perf_guard flake fixed via best-of-3. Next: T6-2 preset surgery. |
