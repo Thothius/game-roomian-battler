@@ -6,11 +6,15 @@
 > Artistic direction: **gun-cult liturgical × military precision** —
 > the naming register of a religion that worships guns.
 >
-> Implementation status updated 2026-12-30 after the first landed batch:
-> T6-1, T6-3, T6-4, T6-5, WS-CS, and the palette-level contrast pins are
-> committed in the app. THE SIX exist in the enum; five dark themes plus
-> custom are visible, while Field Manual remains hidden until light-surface
-> coverage is safe. WS-COV is the remaining critical path.
+> Implementation status updated 2026-12-30 (later same day): T6-1, T6-3,
+> T6-4, T6-5, WS-CS, WS-COV-1/2/3/4/5 are committed in the app. THE SIX
+> are all visible — the white sweep converted every non-excluded
+> `Colors.white*` chrome site to theme-aware ink, the derived-scheme
+> contrast harness passes on all six (it caught and fixed Field Manual
+> onSecondary 2.81:1, coldChamber error 4.47, neonHymn/voidLitany
+> on-accents, and deepened voidLitany secondary to 0xFFC84545), and
+> Field Manual shipped at the T6-6 flip. Remaining: T6-2 preset-index
+> surgery, COV polish rows, user showcase review.
 
 ---
 
@@ -158,10 +162,11 @@ deliberate monochrome outlier for purists.
    glow pairings per §2 — the out-of-box feel of each theme.
 5. ✅ DONE 2026-12-30 — **Theme picker rebuild** — visual cards with live swatch strips and
    a one-line vibe, replacing the endless list.
-6. **BLOCKED/OPEN — Field Manual inversion** — ink-on-paper token logic;
-   the light theme ships only when the white sweep (item 11) and
-   light-surface contrast checks make it safe. It already exists in the
-   enum and palette tests but stays out of the picker.
+6. ✅ DONE 2026-12-30 — **Field Manual inversion / T6-6 flip** — the
+   white sweep (item 11) landed across all non-excluded files, the
+   WS-COV-5 derived-scheme contrast harness passes on all six themes,
+   and fieldManual joined kVisibleThemes + kPickerThemes. Ink-on-paper
+   is live.
 
 ### WS-CS · color schemas
 7. ✅ DONE 2026-12-30 — **Compose + verify the twelve** — implement as data, contrast harness
@@ -230,10 +235,13 @@ deliberate monochrome outlier for purists.
       (verify creator-preview semantics first)
 
     *The real volume is the white sweep below — hex chrome is surgical.*
-11. **OPEN — The white sweep** — start from the 2026-12-30 census: 265
-    narrow `TextStyle(color: Colors.white…)` candidates after fixed/art
-    exclusions. Convert text ink to onSurface/themed opacity tokens. This
-    is the Field Manual light-theme blocker.
+11. ✅ DONE 2026-12-30 — **The white sweep** — 843 raw `Colors.white*`
+    sites triaged; every non-excluded chrome site converted to themed
+    ink (`_inkOf` → colorScheme.onSurface, `Contrast.pickOnColor` for
+    on-accent text, ink params threaded through CustomPainters).
+    Remaining 49 hits are foreign lanes (ratbox/bg_lab) or intentional
+    (sheen default, particle palette, WHITE frame preset, picker
+    swatch, theme spec).
 
     **White census (Devin slot 2):** 843 raw `Colors.white*` hits.
     Breakdown: `white`×650, `white38`×45, `white54`×42, `white70`×38,
