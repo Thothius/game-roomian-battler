@@ -25,7 +25,7 @@ Snapshot refreshed: **2026-12-30 15:04 FLEST** at app-audit closeout.
 | 1 VISUAL | none | idle after BG Lab closeout | — | — | app `197a5fa` |
 | 2 CORE | Devin theme/coverage session | active | 2026-12-30 14:32 | HOME-REDESIGN slice 1 landed (`0a2d897`); continuing home surfaces + queue | app `0a2d897` |
 | 3 PARALLEL | none | idle after consolidation closeout | — | documentation and board consolidation complete | root `30ae163` |
-| 4 SUPPORT | none | idle after app-audit closeout | — | — | — |
+| 4 SUPPORT | Devin audit-fix session | active | 2026-12-30 15:12 | isolated U-064–U-071 fix lane; foreign home lane untouched | app `0a2d897` base |
 
 Rules: only four slots. Continuing agents must keep their own row, heartbeat, and locks current before editing.
 
@@ -35,6 +35,7 @@ Rules: only four slots. Continuing agents must keep their own row, heartbeat, an
 |---|---|---|---|
 | Devin slot 2 (theme/coverage) | active | `gungeon_mate/lib/screens/**`, `gungeon_mate/lib/widgets/**`, `gungeon_mate/lib/services/theme*/**`, `gungeon_mate/lib/services/app_theme.dart`, `gungeon_mate/test/theme*/**`, `gungeon_mate/test/widget/theme*/**` | WS-COV token conversions only — no structural/layout changes; color/text token swaps + test updates. Excluded foreign lanes: `lib/services/ratbox/**`, `lib/widgets/ratbox/**`, `lib/screens/rat_boxing_screen.dart`, `test/rat_*`, `lib/widgets/bg_lab/**`, `lib/screens/bg_lab_screen.dart`, `assets/images/bg_lab/**`, `tools/build_bg_lab_assets.py` |
 | Devin slot 2 (theme/coverage) | active shared-file caution | `gungeon_mate/lib/screens/main_menu_screen.dart`, `gungeon_mate/lib/screens/home_screen.dart`, `gungeon_mate/lib/widgets/theme_overlay.dart` | BG-pieces agent may also touch these for animated backgrounds — coordinate before structural edits; token-only conversions are low-risk |
+| Devin slot 4 (audit-fix) | active isolated worktree | `gungeon_mate/.worktrees/slot4-audit-fixes` branch `slot4/audit-fixes` | U-064–U-071 fixes only in the isolated app worktree; do not edit or stage the foreign dirty main checkout |
 
 Any new dirty or untracked file not listed here is foreign by default. Do not stage it. Use explicit paths for all commits. Released lanes are recorded under Recent handoffs rather than kept as active locks.
 
@@ -45,6 +46,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | OPS-PUSH | OPEN — user decision | user | Push/back up both repos and tags or explicitly accept local-only risk. App and root are far ahead of origin. |
 | OPS-GATE | DONE 2026-12-30 | Devin BG Lab slot 1 | Full gate at app `197a5fa`: `flutter analyze` zero issues, `flutter test --concurrency=2` 1345/1345 passed in 3m14s. Reopen before next release or after the next broad feature merge. |
 | APP-AUDIT | DONE 2026-12-30 | Devin slot 4 | Read-only full-app audit documented at `docs/APP_AUDIT_2026-12-30.md`; confirmed defects U-064 through U-071 logged in `docs/USER_BUG_LIST.md`. Fix waves await user assignment. |
+| AUDIT-FIXES | IN PROGRESS | Devin slot 4 | Implement confirmed audit defects U-064–U-071 in isolated worktree, add regression tests, integrate after foreign home lane settles, then run full gate. |
 | OPS-RELEASE-ARTIFACT | OPEN — user decision | user | Decide whether to copy/publish a current v4.x arm64 APK. Existing release archive stops at v3.9.0. |
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
 | THEME-REBORN | NEARLY DONE | Devin slot 2 | WS-COV + T6-2 + T6-6 all landed through app `e45241a`: white sweep, parity, six-theme contrast harness, Field Manual LIVE, 22 orphan presets excised with v4→v5 migration. Remaining: polish rows, showcase review. |
