@@ -7,13 +7,13 @@
 
 ## Read-first snapshot
 
-Snapshot refreshed: **2026-12-30 15:24 FLEST** at home-finalization closeout.
+Snapshot refreshed: **2026-12-30 15:36 FLEST** after home menu correction.
 
 - Project root: `X:\Studio\Projects\GungeonMate`
 - App repo: `X:\Studio\Projects\GungeonMate\gungeon_mate`
 - App version: `4.1.0+172`
-- Root repo: `master` 115 commits ahead of origin after this board update
-- App repo: `master` 117 commits ahead of origin
+- Root repo: `master` 116 commits ahead of origin after this board update
+- App repo: `master` 118 commits ahead of origin
 - Backup/push risk: **critical and user-owned** — almost the entire v4 line is local-only
 - Full app gate: **passed after fixed-home finalization** — app `bf32e13`, `flutter analyze` zero issues, `flutter test --concurrency=2` 1319/1319 passed
 - BG Lab session-only visual prototype landed in app `master` at `197a5fa`; persistence or production polish would need a fresh user-approved pass.
@@ -51,7 +51,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | MP-GRACE | DONE, optional validation | unassigned | Grace-window disconnect UX and ParadoxBar removal are committed with repaired tests. Optional: two-device validation while opening heavy customization surfaces. |
 | THEME-REBORN | NEARLY DONE | Devin slot 2 | WS-COV + T6-2 + T6-6 all landed through app `e45241a`: white sweep, parity, six-theme contrast harness, Field Manual LIVE, 22 orphan presets excised with v4→v5 migration. Remaining: polish rows, showcase review. |
 | RATBOX | READY FOR PICKUP | user-assigned agent incoming | Engine and sprite renderer committed through app `d21c457`; U-063 fidelity errata fixed and pinned (83/83 ratbox tests green). Next: on-device feel pass (demo package at gitignored `ratbox-demo/`), then polish/ungate roadmap in `docs/RAT_BOXING_MINIGAME_PLAN.md` §8. |
-| HOME-REDESIGN | DONE 2026-12-30 | Devin home finalization | `bf32e13`: fixed static galaxy backdrop, fixed Brass Oath home identity, uniform rows, Continue only for restored unfinished runs, Ammonomicon and BG Lab entries off home, Customization renamed Themes. |
+| HOME-REDESIGN | DONE 2026-12-30 | Devin home finalization | `7f9087c`: fixed static galaxy backdrop, fixed Brass Oath home identity, uniform rows, Continue only for restored unfinished runs, exact fixed entries Local Run, Multiplayer where supported, Themes, and Ammonomicon. BG Lab and Rat Gym entries are off home. |
 | BG-LAB | DONE 2026-12-30 — pieces productionization incoming | user-assigned agent incoming | Session-only quarter-res prototype landed at app `197a5fa`. New lane: complete animated backgrounds from pieces (persistence/production polish). |
 | CUSTOM-UX | PARKED | user-scheduled | Dedicated customization UX overhaul session: color/font picking, real-context preview, compact controls, liquids reconsideration, paintbrush in/out preview idea. |
 | AVATAR-VARIANTS | BLOCKED | user | Waiting for user's avatar index and GemGem/pipeline access. |
@@ -72,6 +72,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 
 | Time | Lane | Handoff |
 |---|---|---|
+| 2026-12-30 15:36 | Home correction | User follow-up landed in app `7f9087c`: Ammonomicon restored; fixed menu is Local Run, Multiplayer where supported, Themes, Ammonomicon, with Continue still conditional. Rat Gym removed from home. Targeted `main_menu_test` 12/12 green including 320x568 budget viewport; full gate not rerun because foreign active-run header WIP is dirty in the main checkout. |
 | 2026-12-30 15:24 | Home finalization | Fixed-home slice landed in app `bf32e13`: static galaxy artwork, Brass Oath typography/palette independent of active theme, uniform rows, Themes label, no Ammonomicon or BG Lab home entries. Continue is only a normal row for a restored unfinished run; end-run remains in-run. Full gate green: analyze zero, 1319/1319 tests. Web visual pass at 390x844 confirmed fresh and restored-save states. |
 | 2026-12-30 15:04 | App audit (slot 4) | Read-only audit completed: `docs/APP_AUDIT_2026-12-30.md` (animated backgrounds deepest, interactive scene concepts, wiki formatting, full-app breadth) plus U-064–U-071 in the canonical bug tracker. No app code touched. Slot 4 released; fixes await user assignment. |
 | 2026-12-30 14:32 | Theme/coverage + home (slot 2) | T6-2 preset surgery landed `e45241a` (22 orphans excised, v4→v5 migration, 8 presets survive). FINAL-VERDICTS legwork memo at `docs/FINAL_VERDICTS_LEGWORK.md` (root `42c430c`) — awaiting user verdict. CODEX-NAV-REMAINDER verified already-shipped, row closed. Foreign HOME-REDESIGN WIP on main_menu reconciled + committed `0a2d897` (chrome reduction per user direction; home_screen_test quick-pick group removed). Full suite 1323/1323 green post-fix, analyze zero. Slot 4 audit lane found stale — marked idle. |
