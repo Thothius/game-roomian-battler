@@ -12,8 +12,8 @@ Snapshot refreshed: **2026-12-30 15:04 FLEST** at app-audit closeout.
 - Project root: `X:\Studio\Projects\GungeonMate`
 - App repo: `X:\Studio\Projects\GungeonMate\gungeon_mate`
 - App version: `4.1.0+172`
-- Root repo: `master` 101 commits ahead of origin after this audit closeout commit
-- App repo: `master` 103 commits ahead of origin
+- Root repo: `master` 113 commits ahead of origin after the board-truth correction commit
+- App repo: `master` 115 commits ahead of origin
 - Backup/push risk: **critical and user-owned** — almost the entire v4 line is local-only
 - Full app gate: **passed after home slice 1** — app `0a2d897`, `flutter analyze` zero issues, `flutter test` 1323/1323 passed per slot 2 closeout
 - BG Lab session-only visual prototype landed in app `master` at `197a5fa`; persistence or production polish would need a fresh user-approved pass.
