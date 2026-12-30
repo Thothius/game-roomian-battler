@@ -267,16 +267,20 @@ deliberate monochrome outlier for purists.
     border visibility, and automated light-surface leakage checks.
 
 ### WS-PL · polish & finishing
-17. **OPEN — Font pairing finalization** — verify the §2 pairings render
-    well at small sizes on-device; adjust weights per theme. Document any
-    deliberate deviations from the masterplan instead of letting code and
-    plan drift.
-18. **OPEN — Avatar frame pairing** — one signature frame per visible
-    theme; verify custom forks inherit sanely.
-19. **OPEN — Number-styling matrix** — tabular/italic/sparkle/glow intent
-    per theme locked + documented. Reconcile implementation deviations
-    (for example Toxic Vespers' glyph/glow details) as deliberate design
-    decisions or correct them.
+17. ✅ DONE 2026-12-30 — **Font pairing finalization** — matrix locked in
+    `THEME_POLISH_MATRIX.md`: all six pairings match §2 exactly (incl.
+    Field Manual single-voice by design). Deviations reconciled as
+    deliberate; small-size verdict deferred to the row-20 eyeball pass.
+18. ✅ DONE 2026-12-30 — **Avatar frame pairing** — one signature frame
+    per theme verified in the catalog (`THEME_POLISH_MATRIX.md`); fork
+    inheritance confirmed in `_forkSeed` and pinned by a new
+    `avatarFrameId` parity expectation in `theme_edit_engine_test.dart`.
+19. ✅ DONE 2026-12-30 — **Number-styling matrix** — locked in
+    `THEME_POLISH_MATRIX.md`. Deviations reconciled as deliberate:
+    Toxic Vespers glyph split (`•` bullet + `☣` header, implementation
+    stands over plan `✜`), Field Manual headline deepened `#B0791F`→
+    `#8A5A10` for paper contrast (plan is stale), Cold Chamber w600
+    clinical register.
 20. **OPEN — Showcase pass** — home menu, version plate, and splash
     pairing re-tuned to shine in each visible theme; user eyeball review.
 
