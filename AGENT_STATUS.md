@@ -147,7 +147,7 @@ Agent-to-agent delegations (AC7). Receiving slot claims at session start.
 | Slot | Assigned Agent | Status | Working On | Last Heartbeat |
 | :--- | :--- | :--- | :--- | :--- |
 | **Slot 1** | **VISUAL (Devin)** | `DONE` | Active-run player identity touch-up SHIPPED — app `578425c`: MP panel avatar 42→58px, switcher tabs 36→44px, solo header portrait 48→58px; nicknames no longer ellipsize/truncate (FittedBox scale-down instead). analyze 0 on touched files, 31 widget tests green. ALSO: 3 Gemini 3x3 avatar grid sets generated via Playwright (derpy female gungeoneers — pixel/noir/plush) saved to `.playwright-mcp/avatar_sets/` | 2026-12-02 |
-| **Slot 2** | **CORE (Devin)** | `DONE` | Browse assessment + sheet redesign SHIPPED app `a044c03`; slot released | 2026-12-30 |
+| **Slot 2** | **CORE (Devin)** | `IN_PROGRESS` | THE GREAT WORK: MP finds batch -> Theme System Reborn (masterplan row 62) | 2026-12-30 |
 | **Slot 3** | **PARALLEL (Devin)** | `DONE` | Stale since 2026-11-25 — P1–P3 shipped long ago (app `2503199`); the P4 ship-gate blocker resolved when v3.9.0+170 cut (see Session Log). Released in closeout sweep. | 2026-12-24 |
 | **Slot 4** | **SUPPORT (Devin)** | `IN_PROGRESS` | Rat boxing minigame — research deep-dive, extraction tooling prep, pure-Dart engine + tests (art-independent); sprites when user provides OG game install | ratbox module (new files), docs | no | 2026-12-30 |
 
