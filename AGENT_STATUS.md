@@ -23,7 +23,7 @@ Snapshot refreshed: **2026-12-30 15:36 FLEST** after home menu correction.
 | Slot | Agent / owner | Status | Heartbeat | Working on | Last known commit |
 |---|---|---|---|---|---|
 | 1 VISUAL | none | idle after home-finalization closeout | — | — | app `bf32e13` |
-| 2 CORE | Devin theme/coverage session | active | 2026-12-30 14:32 | HOME-REDESIGN slice 1 landed (`0a2d897`); continuing home surfaces + queue | app `0a2d897` |
+| 2 CORE | Devin theme/coverage session | active | 2026-12-30 16:20 | run-UX batch landed: char-select redesign (`ab2d35c`), always-on DPS capsule + damage-breakdown redesign (`4519956`), paradox per-slot DPS stat (`660d5bc`); continuing queue | app `660d5bc` |
 | 3 PARALLEL | none | idle after consolidation closeout | — | documentation and board consolidation complete | root `30ae163` |
 | 4 SUPPORT | Devin audit-fix session | active | 2026-12-30 15:12 | isolated U-064–U-071 fix lane; foreign home lane untouched | app `0a2d897` base |
 
@@ -57,6 +57,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 | AVATAR-VARIANTS | BLOCKED | user | Waiting for user's avatar index and GemGem/pipeline access. |
 | FINAL-VERDICTS | LEGWORK DONE — verdict user | user | Evidence memo at `docs/FINAL_VERDICTS_LEGWORK.md`: loadout-aware synergy hints already shipped (browse _completesFor + in-run partial panel — recommend KILL-and-document); career-stats is a genuine medium build (recommend minimal or kill). |
 | CODEX-NAV-REMAINDER | DONE — verified stale | Devin slot 2 | Re-scoped 2026-12-30: C5 caching shipped (`e9b78fd`, `_cacheParsed`/`_cacheShrines` static cache in ammonomicon_screen.dart) and C10 long-press resolved (visible GUIDE chip in quick sheet header, long-press kept as shortcut). Nothing left to implement. |
+| LEB-CROSSPLAYER | OPEN — low priority (user direction 2026-12-30) | unassigned | Gunslinger + Lich's Eye Bullets: display that LEB is activated and calculate cross-player gun synergy bonuses when applicable. Big job, explicitly deferred behind critical UX work. |
 | ONLINE-COOP-MOD | PARKED | user/future | Reference material exists in archived planning history; no current implementation lane. |
 
 ## User decisions needed
