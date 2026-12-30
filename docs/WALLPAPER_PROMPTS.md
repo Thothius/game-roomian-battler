@@ -70,7 +70,19 @@ region, only the faintest wall ribs visible. LIGHT: faint cold
 blue-white light falls from an unseen opening far above, catching only
 the rims of falling casings and the edges of architecture — thin
 brass-glint highlights, never broad illumination; the depths below are
-pure black. PALETTE: iron black, gunmetal blue-grey, aged brass,
+pure black. TECHNIQUE AND LAYERING: construct the depth in five receding rings
+of architecture — each ring half the contrast and saturation of the
+one before it, the nearest ring crisp with rivet and plate detail, the
+furthest dissolving into pure black; atmospheric haze thickens with
+depth so the eye falls rather than jumps. Falling casings obey the
+same rule: nearest are sharp with visible primer detail and rifling
+scratches, mid-depth are soft shapes, distant ones are mere glints.
+Casings tumble at varied angles — none perfectly vertical — with a
+faint rotational blur suggesting slow spin. Edge tolerance: nothing
+essential within the outermost eight percent of any edge — the frame
+may crop inward slightly in motion. The brass glints must be tiny and
+sparse, punctuation marks rather than illumination; total lit area
+stays under fifteen percent of the canvas. PALETTE: iron black, gunmetal blue-grey, aged brass,
 cold silver glints, faint teal condensation haze. STYLE: cinematic
 dark fantasy environment art, atmospheric depth haze, sharp near
 detail softening into darkness, subtle film grain. PAIRS WITH EFFECTS:
@@ -104,7 +116,20 @@ slope in the reef line, higher at the edges and dipping slightly in
 the center. LIGHT: there is no sunlight — this is the abyss — only
 bioluminescent accents in cyan, teal and dim violet emanating from the
 reef creatures, plus a very faint cold blue ambient suggestion
-diffusing from above; the upper water is pure darkness. PALETTE:
+diffusing from above; the upper water is pure darkness. TECHNIQUE AND LAYERING: the reef builds in overlapping shelves —
+a far shelf in silhouette, a middle shelf half-lit by its own
+creatures, and the nearest shelf with full encrustation detail:
+verdigris on brass, calcium crust, tiny tube worms in casing mouths,
+sand ripples catching creature-light. Marine snow drifts throughout
+but thins to almost nothing in the upper half — a few large soft
+particles near the bottom, sparse faint specks higher up, never dense
+enough to read as noise behind text. Bioluminescent glow must have
+physically-correct falloff: bright cores inside translucent tissue,
+soft halo bleeding a short distance, then nothing — no glow reaches
+the upper half of the frame. Edge tolerance: nothing essential within
+the outermost eight percent of any edge — the frame may crop inward
+slightly in motion. Water color lightens by at most five percent of
+luminance from bottom to top — this is the abyss, not the shallows. PALETTE:
 abyssal black, deep indigo water, bioluminescent cyan and teal, muted
 brass, one small warm accent of amber in a single reef anemone.
 STYLE: cinematic deep-sea concept art, soft volumetric water haze,
