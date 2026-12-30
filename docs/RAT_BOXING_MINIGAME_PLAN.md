@@ -248,9 +248,10 @@ gate after any future engine/UI change and record the new timestamp.
 
 ## 8. Remaining work, in order
 
-1. **Fix the four fidelity errata in §3** — small, objective engine
-   corrections with regression pins: tail-whip damage, box-return damage,
-   brass/pirouette instant-KO, successful-heal counting.
+1. ✅ DONE 2026-12-30 in app `d21c457` — **Fix the four fidelity errata in §3** —
+   small, objective engine corrections with regression pins: tail-whip
+   damage, box-return damage, brass/pirouette instant-KO, successful-heal
+   counting. Six pins in the U-063 test group; 83/83 ratbox suite green.
 2. **On-device feel pass** — install the debug APK, push the external
    bundle according to `ratbox-demo/README.txt`, and play full fight plus
    drills. This is the gate for feel and release polish.
