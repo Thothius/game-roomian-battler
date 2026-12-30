@@ -45,16 +45,18 @@ estimates wherever they conflict.
 - Player HP: 100 (implied by heal cap logic).
 - Player punch damage: **5**. Damage frame 1 (~instant).
 - Player super damage: **flat 15 × stars** (1★=15, 2★=30, 3★=45). NOT percentage-based — Gemini's ½-bar/⅗-bar claims are FALSE.
-- Star cap 3. Taking damage resets stars to 0 — except possibly the cheese counter-smack (3 dmg; star-reset interaction NEEDS VERIFY in player-side Hit()).
+- Star cap 3. CONFIRMED mechanic: `if (Stars > 0 && damage >= 4f) RemoveStars()` — stars reset only on hits dealing **4+ damage**. The cheese counter-smack (3 dmg) is deliberately below threshold — the ONLY hit that spares stars (corroborated by Steam community: "doesn't make you lose your supers").
 - Whiffed super (rat IsFarAway): no damage, +1 exhaust. Connected super: exhaust resets to 0.
 - Super hit survival → SuperHitState (hit_super, 909ms, CanBeHit false entire time).
   NO counter-jab found in decompile — Gemini's "post-super parryable jab" claim is UNSUBSTANTIATED (likely false).
 
 ## 3. Instant-KO rules (ShouldInstantKO, per state)
 
-- BrassKnucklesPunchState: 3★ = instant KO regardless of HP.
+- **TailWhipState: 1★+ = instant KO** — ANY super during the tail whip ends the phase (the wiki's skip, exact).
+- BrassKnucklesPunchState: 3★ = instant KO.
+- SuperTailWhipState (pirouette): 3★ = instant KO.
 - LaughTauntState: **2★+ = instant KO** (the taunt-skip!).
-- Base implementation not yet read; treat other states as needing HP depletion (or 3★).
+- Base ShouldInstantKO = false — every other state requires HP depletion.
 - If super would drop phase HP ≤ 0 OR ShouldInstantKO: phase ends. In final phase (index 2) plays super_final cinematic.
 - Instant KO → InstantKnockdownState: rat falls (rat_knockdown), then at frame 10 plays **knockdown_cheat — the Casey swing** (bat visual): impact frame 11 of cheat anim, 10 damage, duck avoids, block bonks, no dodge-out. Then next phase.
   CONFIRMS wiki: Casey counterattack only after super-ended phases.
@@ -76,7 +78,7 @@ estimates wherever they conflict.
 | punch (hook) | ✓ avoids | bonks (no dmg) | must dodge AWAY (dodge.IsLeft != attack.IsLeft) — dodging into it hits | f3–5.5 flash window = parry |
 | uppercut | ✓ avoids | bonks | dodge INTO it (matching side) hits | NOT parryable pre-impact; hittable after f8 (recovery punish) |
 | super lunge | ✓ ONLY defense | USELESS — hits through block | USELESS — CanHitOpponent is `!(state is DuckState)` | f15 exactly (1250ms) → DazeState; hittable f≥17 as punish |
-| tail whip | verify CanHitOpponent | blocks | verify | f8.5–10 no flash → TailDazeState → DazeState |
+| tail whip (20 dmg) | USELESS — hits through duck | blocks safely (bonk) | USELESS | f8.5–10 no flash → TailDazeState → DazeState |
 | brass punch | no | no | no | f24–25 MANDATORY — unblockable/unduckable per wiki + far-away design |
 | pirouette | cannot duck (multi-hit) | block all 4 spins | no | f15–17 FIRST spin only |
 | knockdown_cheat (Casey) | ✓ avoids | bonks | n/a | cannot hit back (CanBeHit false) |
@@ -108,12 +110,17 @@ estimates wherever they conflict.
 - PunchBasicComboState: punch / punch / punch / uppercut — 4-hit string, alternating sides, PunishTime 0.3f after.
 - Each component punch follows the PunchState rules (flash f3, parry window, whiff logic).
 
-## 10. AI attack selection
+## 10. AI attack selection — FULLY DECODED (GetNextState)
 
-- Per-phase slice probabilities on prefab: p1AttackChance/p2/p3 = 0.75 (per-second sliced).
-- Taunt chance p1/p2 = 1.0, p3 = 2.0 (more taunts in P3 — more heal attempts).
-- Taunt/heal gated by TauntCooldown (5.0s), set when taunt state stops.
-- GetNextState detail at lines 99–200 of PunchoutAIActor.cs — consult decompile when implementing exact AI weights.
+**NOT scripted cycles** — continuous stochastic selection: every idle frame, attack roll fires at `SliceProbability(0.75, dt)` ≈ 0.75 attacks/sec decaying rate. On success, pick from the phase pool by weighted slices; all weights 1.0 except p3TauntChance 2.0.
+
+- **P1 pool**: punch, uppercut, laugh taunt — nothing else.
+- **P2 pool**: lunge, combo, tail whip, cheese taunt. (throwAmmo weight 0.0 — disabled.)
+- **P3 pool**: lunge, combo, tail whip, ammo toss, brass knuckles, pirouette, cheese taunt.
+- Taunt slice: excluded when TauntCooldown active (5s after any taunt) or heal-capped (HP full / 2 heals used); the random range renormalizes smaller.
+- **REACTIVE DEFENSE**: if the player is in any attack state when the rat is idle, the rat enters BlockState instead of attacking — EXCEPT during a player super, when he *counter-punches* (`PunchState(random, canWhiff: true)`). This is the core "he guards when you swing" pressure.
+- `m_punishTimer` (PunishTime 0.3s after certain attacks) gates the next attack roll — brief recovery beats.
+- Engine impact: replace the scripted-cycle model with weighted-random + reactive block for full-fight mode; drill mode unaffected.
 
 ## 11. Match flow
 
@@ -155,7 +162,20 @@ estimates wherever they conflict.
 13. Dodge directionality: wrong-way dodge into hooks, right-way (matching-side) dodge into uppercuts.
 14. Input buffer 100ms (the real game already does this — match it in the "1:1" preset).
 
-## 15. Open verification items (not yet read from decompile)
+## 15. Resolved since first pass
+
+- Box return damage: **ReturnDamage = 20f** (4 punches worth — worth practicing!).
+- Tail whip damage: **20f** (not 10).
+- DazeState duration: anim-driven, exits when aiAnimator idles — rat_weak 2.25s.
+- State machine exits: states end on animation completion (IsDone when idle).
+- Player punch whiff rules: punching a blocking/CanBeHit-false rat whiffs with +1 exhaust; punching a far-away rat plays punch_miss_far.
+- Wiki attack organizer NOW matches decompile pools exactly (P3-only ammo toss corroborated 2026-12-30).
+
+## 15b. Still open (minor)
+
+- Player punch clip fps (chain cadence — mobile adaptation chooses anyway).
+- BoxCounterStartTime/ReturnTime exact roles (mechanic already implemented faithfully).
+- ExhaustState per-character durations.
 
 - Player-side Hit() star-reset interaction with cheese counter (3 dmg).
 - Base ShouldInstantKO default.
