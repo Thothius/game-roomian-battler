@@ -12,9 +12,9 @@ Snapshot refreshed: **2026-12-30 17:35 FLEST** after audit-fix closeout.
 - Project root: `X:\Studio\Projects\GungeonMate`
 - App repo: `X:\Studio\Projects\GungeonMate\gungeon_mate`
 - App version: `4.1.0+172`
-- Root repo: `master` 123 commits ahead of origin after this board update
-- App repo: `master` 133 commits ahead of origin
-- Backup/push risk: **critical and user-owned** — almost the entire v4 line is local-only
+- Root repo: `master` **in sync with origin** — pushed 2026-12-31
+- App repo: `master` **in sync with origin** — pushed 2026-12-31
+- Backup/push risk: **RESOLVED 2026-12-31** — both repos + all tags on GitHub
 - Full app gate: **passed after AUDIT-FIXES integration** — app master `92a2ed9`, `flutter analyze` zero issues, `flutter test --concurrency=2` **1380/1380 passed** in 5m19s
 - BG Lab session-only visual prototype landed in app `master` at `197a5fa`; persistence or production polish would need a fresh user-approved pass.
 
@@ -41,7 +41,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 
 | Slug | Status | Owner | Summary / next action |
 |---|---|---|---|
-| OPS-PUSH | OPEN — user decision | user | Push/back up both repos and tags or explicitly accept local-only risk. App and root are far ahead of origin. |
+| OPS-PUSH | DONE 2026-12-31 | Devin (user-authorized) | Both repos pushed: app `2503199..92a2ed9` (133 commits) + all tags through v4.1.0; root `ff10b89..cce729c` (123 commits) + data-pipeline-m1. Both verified at 0 ahead. |
 | OPS-GATE | DONE 2026-12-30 | Devin slot 4 | Full gate at app `92a2ed9` after audit-fix integration: `flutter analyze` zero issues, `flutter test --concurrency=2` 1380/1380 passed in 5m19s. |
 | APP-AUDIT | DONE 2026-12-30 | Devin slot 4 | Read-only full-app audit documented at `docs/APP_AUDIT_2026-12-30.md`; confirmed defects U-064 through U-071 are now fixed under AUDIT-FIXES. |
 | AUDIT-FIXES | DONE 2026-12-30 | Devin slot 4 | U-064 through U-071 implemented and integrated in app `92a2ed9`. Focused reconciliation suite 114/114, analyzer zero, full suite 1380/1380. Worktree and branch cleaned up. |
@@ -62,7 +62,6 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 
 | Decision | Why it matters |
 |---|---|
-| Push/back up both repos and tags? | This is the highest operational risk; local history is large and still growing. |
 | Publish/copy a current v4.x APK? | Testers do not have a current artifact; build output is stale relative to newest work. |
 | Build or kill final deferred scopes? | Run-history/career-stats and loadout-aware synergy hints need explicit closure. |
 | Schedule customization UX overhaul? | User explicitly wanted a dedicated session rather than folding it into parallel work. |
@@ -71,6 +70,7 @@ Any new dirty or untracked file not listed here is foreign by default. Do not st
 
 | Time | Lane | Handoff |
 |---|---|---|
+| 2026-12-31 | OPS-PUSH + row-20 eyeball | User-authorized big push: app `2503199..92a2ed9` (133 commits) + all tags through v4.1.0; root `ff10b89..cce729c` (123 commits) + data-pipeline-m1; both verified 0 ahead. Row 20 eyeball done via golden-render showcase (no VS toolchain for Windows build): all six themes read correctly — radii, palettes, glyph emblems; Field Manual shows dark ink on cream with zero white leakage (WS-COV payoff visible). Limitation: golden tests render Ahem placeholder font, so real-font small-size verdict still needs actual device eyes. Showcase probe artifacts deleted, not committed. |
 | 2026-12-30 17:35 | Audit-fix closeout (slot 4) | U-064 through U-071 landed in app master `92a2ed9`: curated particle identity ownership, wiki contrast/error/canonical fixes, custom wallpaper containment, fixed-step tap sparkles, BG Lab touch targets. Verification: analyzer zero, focused reconciliation 114/114, full suite 1380/1380 in 5m19s. First overlapping full run hit only the two known CPU-contention perf measurements while slot 2 was finishing; those tests passed standalone 17/17 and the quiet rerun was green. Live wiki.gg probes confirmed the three canonical targets. Slot released, isolated worktree and branch removed. |
 | 2026-12-30 17:45 | Bughunt closeout (slot 2, released) | Post-implementation bughunt, all with proof: (1) form-mode bands verified exact against `Gun.getDynamicDps` internals (Gunderfury 1-19/20-29/30-39/40-49/50-59/60, Triple 3 forms, Evolver 6 stages, Shellegun 3 modes); (2) leakage guard mutation-proven — raw-white probe file trips it, removal passes; (3) exact-name matching of the form-aware five verified against guns.json; (4) empty-loadout DPS capsule renders dimmed dash, no sprite; (5) always-on DPS logic dedupes correctly when user-pinned; (6) overflow probes at 320x568 + 1.4x text scaling clean for char-select (all pages) and breakdown (expanded armory, 6 guns incl. all form-aware, scrolled); (7) haptics verified on BACK/PICK/icon-strip. KNOWN LIMITATION documented for future lanes: `RunProvider.gunDps` is slot-blind — form-state trackers (gunderfury/triple/evolver/shellegun/chamber) are run-scoped singletons, so coop-owned form-aware guns read the shared tracker state. Pre-existing architecture, surfaced now that the paradox panel shows per-slot DPS; directly relevant to LEB-CROSSPLAYER when that lane opens. Full gate: analyze zero, 1350/1350. Slot 2 released; queue empty. |
 | 2026-12-30 17:10 | Theme polish closeout (slot 2) | WS-PL rows 17-19 closed via `docs/THEME_POLISH_MATRIX.md` audit (root repo): font pairings exact-match plan, avatar frames verified + fork-inheritance pinned (`avatarFrameId` parity test), number matrix locked, deviations reconciled (Toxic Vespers glyph split stands, Field Manual headline deepening documented). WS-COV-16 closed: component-level contrast pins across THE SIX (chip composite labels, border/divider visibility floors, stat-group accents) + `theme_leakage_guard_test.dart` regression tripwire — writing it caught 7 real sweep survivors (dashboard inactive dimming, disabled button fill), all fixed same pass. Row 20 implementation: glyph-emblem splash fallback in settings strip; per-theme home tuning superseded by fixed-home user direction. Perf-test full-suite flakes confirmed CPU-contention noise (pass standalone). THEME-REBORN is now done except the user eyeball. |
