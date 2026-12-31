@@ -1,7 +1,17 @@
-# FINAL-VERDICTS legwork — evidence memo (2026-12-30, Devin slot 2)
+# FINAL-VERDICTS — CLOSED (verdicts rendered 2026-12-31)
 
-Two scopes deferred "not now" on 2026-12-29 need a build-or-kill call.
-Evidence below; **verdict belongs to the user.**
+Two scopes deferred "not now" on 2026-12-29. Evidence gathered
+2026-12-30; **user verdicts rendered 2026-12-31:**
+
+- **Loadout-aware synergy hints → KILL & document.** The loadout-aware
+  hinting shipped in the browse rework + in-run synergy panel; the
+  proactive-nudge variant is an optional small additive feature, not a
+  missing system.
+- **Career-stats → KILL & document.** Companion app, not a stat
+  tracker; `composeRunSummary` already produces the "remember this
+  run" artifact at end-run.
+
+This memo now serves as the closed record.
 
 ---
 
